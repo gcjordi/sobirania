@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/acceptacio-pilot.yml'
       - 'lab/acceptacio_pilot.py'
+      - 'Dockerfile'
+      - 'requirements-generatiu.txt'
 permissions:
   contents: read
 jobs:

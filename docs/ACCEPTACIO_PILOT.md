@@ -51,3 +51,5 @@ La v0.6.7 ha superat nucli 49133812060, Docker 49133812052 i Chromium 4913381204
 El verificador local ha superat nucli 49134216520 i navegador 49134216547. Pilot v0.6.7: commit HF ce8a496628dbfdcb8a50f0225a2e3938517cdb1f. La nova bateria de seguretat afegeix cinc grups HTTP, manté les catorze comprovacions anteriors i conserva la ràfega local acotada. No modifica el runtime ni activa serveis. [LLANCAMENT.md](LLANCAMENT.md) defineix les portes de consolidació.
 
 Consolidació: nucli 49134524051 i seguretat HTTP 49134524057 (19 grups) superats. Els 32 fitxers operatius i de distribució examinats del Space v0.6.7 coincideixen en identificador Git amb el commit font 059129a8d7fc815ca0b6e28b2ce36a9875491a67. La comprovació de fitxers no acredita el runtime efectiu. Auditoria de dependències iniciada.
+
+Auditoria completa 49135369571: 90 components SBOM, 254 troballes, 56 altes i cap crítica; porta no superada. Actualització candidata de glibc, OpenSSL i zstd. Nova acceptació HTTP, Docker, navegador i escaneig pendents. No es distribueix la imatge candidata fins a disposar de resultats i revisar el risc residual.

@@ -25,7 +25,7 @@ jobs:
           set -eu
           mkdir -p "$RUNNER_TEMP/auditoria"
           docker build -t sobirania-auditoria:prova .
-          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova
+          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova | tee "$RUNNER_TEMP/auditoria/imatge-id.txt"
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova dpkg-query -W > "$RUNNER_TEMP/auditoria/sistema.txt"
           docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
