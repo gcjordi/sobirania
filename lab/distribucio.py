@@ -45,6 +45,7 @@ FITXERS = [
     "requirements-generatiu.txt",
     "sobirania/__init__.py",
     "sobirania/agents.py",
+    "sobirania/client.py",
     "sobirania/cobertura.json",
     "sobirania/cobertura.py",
     "sobirania/coneixement.py",
