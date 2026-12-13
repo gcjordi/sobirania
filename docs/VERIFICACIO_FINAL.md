@@ -65,3 +65,7 @@ Càlcul i visualització del simulador fiscal confirmats per captures, incloent 
 ## Acceptació B4
 
 Fitxer compacte exportat aportat per l'operador. Verificació local amb el codi del ZIP original RC.3: empremta interna, hipòtesis, resultats, corpus i referència coincidents; regeneració del contingut idèntica. Dues proves d'alteració en còpies detectades (empremta exterior inconsistent i, després de recalcular-la sola, resultats no reproduïts). No es requereix repetir la creació ni descarregar el fitxer novament. La reimportació/verificació mitjançant la interfície allotjada no s'ha observat; es conserva aquesta distinció. B5 parcial i C pendents. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md).
+
+## Proper pas operatiu
+
+[Decisió de llançament RC.3](DECISIO_LLANCAMENT_RC3.md). No repetir proves superades. Reimportar l'expedient ja descarregat a la UI allotjada i verificar Settings sense revelar valors de secrets. La documentació pública del proveïdor no acredita els controls específics del compte ni substitueix les revisions independents. No es publica cap release ni Space.

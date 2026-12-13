@@ -51,3 +51,7 @@ B2: recuperació documental amb perfil explícit confirmada a HF. Incidència UX
 B3: execució i presentació del simulador fiscal allotjat acreditades per captures; exportació disponible però fitxer no inspeccionat. Es distingeix la prova de càlcul de les dades reals i de les altres funcionalitats validades en CI. B4 pendent, B5 parcial i C pendents. Incidència UX B2 oberta. Cap canvi del runtime ni permisos, ni autorització de release o exposició.
 
 B4: exportació compacta aportada pel titular i reproducció independent local superada amb el paquet original verificat; detecció d'inconsistències en dues variants manipulades. No es dona per verificada la reimportació per la UI allotjada, sense evidència d'aquesta acció. B5 parcial, revisions humanes/jurídiques/privacitat pendents i incidència de claredat B2 oberta. Cap canvi operatiu ni d'accés; no es publica release o Space.
+
+## Decisió de llançament consolidada
+
+Vegeu [DECISIO_LLANCAMENT_RC3.md](DECISIO_LLANCAMENT_RC3.md): estat de portes, contrast del proveïdor i preguntes preparades, separació de distribució de codi i exposició del servei. No és autorització ni certificació. Cap canvi funcional ni d'accés.
