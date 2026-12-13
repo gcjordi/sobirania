@@ -57,3 +57,5 @@ Auditoria completa 49135369571: 90 components SBOM, 254 troballes, 56 altes i ca
 La correcció del contenidor ha superat nucli 49135826674, Docker 49135826672, Chromium 49135826753 i Guardian 49135826604. Auditoria 49135826666: 198 troballes, 47 altes sense fix indicat, 0 crítiques. Es prova una base Bookworm només al laboratori, sense modificar el Dockerfile operatiu ni el Space. La porta de dependències continua bloquejada.
 
 Nucli 49136320971 superat. Laboratori Bookworm 49136320953 fallit abans de construir; cap resultat de seguretat comparable. Es corregeix la generació i es fixa la base observada. Pilot v0.6.7 intacte.
+
+Bookworm 49136609184: Guardian 19/19, 349 troballes, 69 altes i 2 crítiques. Es descarta. Nucli 49136608670 superat. Es manté Trixie corregit com a candidat no distribuït. Nova comprovació local de confinament i superfície residual, sense xarxa externa; pilot v0.6.7 anterior intacte.

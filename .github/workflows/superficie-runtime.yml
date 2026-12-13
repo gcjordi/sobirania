@@ -1,0 +1,44 @@
+name: Superfície efectiva del runtime Trixie
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/superficie-runtime.yml'
+      - 'lab/superficie_runtime.py'
+permissions:
+  contents: read
+jobs:
+  superficie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Construeix el candidat Trixie corregit
+        run: docker build -t sobirania-superficie:prova .
+      - name: Execució aïllada i Guardian sense xarxa externa
+        run: |
+          set -eu
+          docker run -d --name sobirania-superficie --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges -v "$GITHUB_WORKSPACE/lab:/lab:ro" sobirania-superficie:prova
+          docker inspect --format '{{.HostConfig.NetworkMode}}' sobirania-superficie
+          for i in $(seq 1 30); do
+            if docker exec sobirania-superficie python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/api/estat',timeout=2).close()"; then break; fi
+            sleep 1
+          done
+          docker exec -w /tmp sobirania-superficie python /lab/superficie_runtime.py
+      - if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/superficie"
+          docker cp sobirania-superficie:/tmp/resultats-acceptacio-pilot.json "$RUNNER_TEMP/superficie/" || true
+          docker cp sobirania-superficie:/tmp/superficie-runtime.json "$RUNNER_TEMP/superficie/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: superficie-runtime-trixie
+          path: ${{ runner.temp }}/superficie/
+          retention-days: 7
+          if-no-files-found: warn
+      - if: always()
+        run: docker rm -f sobirania-superficie || true
