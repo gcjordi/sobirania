@@ -13,7 +13,7 @@ from .laboratori import simula, exemple
 from .fiscal import simula_fiscal, exemple_fiscal
 from .demografia import simula_demografia, exemple_demografia
 from .integrat import simula_integrat, exemple_integrat
-from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS
+from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS, Limitador, emmarcat_pilot
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class ServidorAcotat(ThreadingHTTPServer):
@@ -22,6 +22,7 @@ class ServidorAcotat(ThreadingHTTPServer):
     daemon_threads=True
     def __init__(self,address,handler,*,max_connexions=16):
         self._places=threading.BoundedSemaphore(max_connexions)
+        self.limitador=Limitador()
         super().__init__(address,handler)
     def process_request(self,request,client_address):
         if not self._places.acquire(blocking=False):
@@ -62,10 +63,11 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection=True
         self.send_header('Cache-Control','no-store')
         self.send_header('Permissions-Policy','camera=(), microphone=(), geolocation=()')
-        self.send_header('X-Frame-Options','DENY')
+        if not emmarcat_pilot(): self.send_header('X-Frame-Options','DENY')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
-        self.send_header('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        ancestres="https://huggingface.co" if emmarcat_pilot() else "'none'"
+        self.send_header('Content-Security-Policy',"default-src 'self'; frame-ancestors "+ancestres+"; base-uri 'none'; form-action 'self'")
         self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
@@ -83,6 +85,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
     def do_POST(self):
+        limitador=getattr(self.server,'limitador',None)
+        if limitador is not None and not limitador.admet():
+            return self.reply(429,{'error':'Límit global de peticions. Torna-ho a provar més tard.'})
         if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=mida_cos(self.headers)

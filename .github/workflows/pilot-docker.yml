@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/pilot-docker.yml'
+      - 'Dockerfile'
+      - 'sobirania/guardian.py'
+      - 'sobirania/server.py'
 permissions:
   contents: read
 jobs:
@@ -34,6 +37,9 @@ jobs:
                   with urllib.request.urlopen(urllib.request.Request(url+p,data=json.dumps(d).encode(),headers={'Content-Type':'application/json'}),timeout=120) as r: return r.status,json.load(r)
               except urllib.error.HTTPError as e:return e.code,json.load(e)
           assert not get('/api/estat')['generatiu_habilitat']
+          with urllib.request.urlopen(url+'/',timeout=10) as r:
+              assert r.headers.get('X-Frame-Options')=='DENY'
+              assert b'id="estat-guardian"' in r.read()
           assert get('/api/guardian/estat')['catala_estricte_configurat']
           for path,extra in [('/api/consulta',{'modul':'dret'}),('/api/agents/consulta',{'agent':'dret'}),('/api/coordinador/pla',{}),('/api/coordinador/consulta',{})]:
               ok,data=post(path,dict(extra,pregunta='On puc consultar la normativa vigent de Catalunya?'))

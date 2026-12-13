@@ -97,3 +97,27 @@ def estat_guardian():
     return {"catala_estricte_configurat":estricte(),"detector":"Lingua, probabilístic i amb abstenció",
             "cos_maxim_bytes":MAX_COS,"profunditat_maxima_json":MAX_PROFUNDITAT,
             "nodes_maxims_json":MAX_NODES,"accions_externes":False}
+
+class Limitador:
+    """Cubell de fitxes global, sense identificar ni desar usuaris."""
+    def __init__(self,ritme=4,capacitat=32,rellotge=None):
+        import time
+        self.rellotge=rellotge or time.monotonic
+        self.ritme=ritme
+        self.capacitat=capacitat
+        self.fitxes=capacitat
+        self.darrer=self.rellotge()
+        self.lock=threading.Lock()
+    def admet(self):
+        with self.lock:
+            ara=self.rellotge()
+            self.fitxes=min(self.capacitat,self.fitxes+max(0,ara-self.darrer)*self.ritme)
+            self.darrer=ara
+            if self.fitxes<1:
+                return False
+            self.fitxes-=1
+            return True
+
+def emmarcat_pilot():
+    """Excepció específica per al visor del Space privat; no permet altres orígens."""
+    return os.environ.get("SPACE_ID")=="gcjordi/SobiranIA-PILOT"
