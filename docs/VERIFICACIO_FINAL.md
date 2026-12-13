@@ -39,3 +39,7 @@ Els resultats B1 i B2 són esperats del corpus del candidat, no dictàmens de dr
 ## D. Decisió final
 
 Congelar commit i paquet, documentar portes superades amb evidència i les incidències pendents. No publicar release estable ni obrir el Space fins a les autoritzacions específiques i portes aplicables. Es distingeix l'edició del codi font obert del servei allotjat; no es presenta el perfil documental com a IA generativa operativa. Les proves de l'aplicació no acrediten la seguretat absoluta ni el compliment jurídic. No s'incrementen costos.
+
+## Seguiment administratiu — 13/12/2026
+
+A1 confirmat per captura: 0 col·laboradors i cap invitació visible. A2: lectura per defecte i creació/aprovació de PR desactivada verificades per captura; aprovació de tots els contribuïdors externs confirmada després de desar pel titular. A5 verificat per API. A3 i A4 encara oberts: només es pot confirmar la instal·lació accessible del connector autoritzat, no una enumeració exhaustiva de credencials o Apps. No cal repetir les comprovacions A1/A2 llevat de canvi de configuració. [Registre de governança](GITHUB_HARDENING.md). Les portes B i C conserven el seu estat parcial/pendent.
