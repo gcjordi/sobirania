@@ -275,3 +275,56 @@ demoExport.addEventListener('click',()=>{
     const a=document.createElement('a');a.href=url;a.download='sobirania-demografia-ficticia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 initDemo();
+
+let darrerIntegrat=null;
+const intOut=$('resultat-integrat'),intExport=$('exporta-integrat'),intCalc=$('calcula-integrat');
+async function initIntegrat(){
+    try{
+        const x=await api('/api/laboratori/integrat/exemple'),div=$('camps-integrat');
+        div.append(campPluri('int-anys','Horitzó comú (anys)',x.fiscal.anys,1,15,1));
+        const f=node('fieldset','');f.append(node('legend','Costos reals anuals hipotètics (€ per persona)'));
+        for(const [k,t] of grupsDemo)f.append(campPluri('int-salut-'+k,'Salut: '+t,x.serveis.salut_eur_per_grup[k],0,100000));
+        f.append(campPluri('int-educacio','Educació: 0–14 anys',x.serveis.educacio_eur_per_jove,0,100000),
+                 campPluri('int-proteccio','Protecció social: 65 anys o més',x.serveis.proteccio_eur_per_gran,0,100000));
+        div.append(f);intCalc.disabled=false;
+    }catch(e){intOut.textContent='No s’ha pogut preparar el model integrat.';}
+}
+function llegeixIntegrat(){
+    const val=id=>$(id).valueAsNumber,anys=val('int-anys'),demografia=llegeixDemo(),fiscal=llegeixFiscal();
+    demografia.anys=anys;fiscal.anys=anys;
+    return {demografia,fiscal,serveis:{salut_eur_per_grup:Object.fromEntries(grupsDemo.map(([k])=>[k,val('int-salut-'+k)])),
+        educacio_eur_per_jove:val('int-educacio'),proteccio_eur_per_gran:val('int-proteccio')}};
+}
+function mostraIntegrat(r){
+    const fmt=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2}),f=v=>v===null?'No definida':fmt.format(Number(v));
+    const a=r.resultats.a,b=r.resultats.b,af=a.at(-1),bf=b.at(-1);
+    const val=(t,x,y)=>[t,f(x),f(y),x===null||y===null?'—':f(Number(y)-Number(x))];
+    intOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
+        node('p','Altres despeses primàries inicials: '+f(r.altres_despeses_inicials_meur)+' M€'),
+        taulaPluri(['Indicador final','A','B','B − A'],[
+            val('Població',af.demografia.poblacio_total,bf.demografia.poblacio_total),
+            ...[['salut','Salut'],['educacio','Educació'],['proteccio_social','Protecció social']].map(([k,t])=>val(t+' (M€ reals)',af.serveis.costos_serveis_reals_meur[k],bf.serveis.costos_serveis_reals_meur[k])),
+            val('Altres despeses (M€ reals)',af.serveis.altres_despeses_reals_meur,bf.serveis.altres_despeses_reals_meur),
+            ...[['despesa_primaria_real_meur','Despesa primària (M€ reals)'],['saldo_meur','Saldo (M€ nominals)'],['deute_meur','Deute (M€ nominals)'],['deute_pib_pct','Deute/PIB (%) — diferència en punts']].map(([k,t])=>val(t,af.fiscal[k],bf.fiscal[k]))]),
+        node('h4','Trajectòria anual de despesa primària real (M€)'),
+        taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.fiscal.despesa_primaria_real_meur),f(b[i].fiscal.despesa_primaria_real_meur)])),
+        node('p','SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
+}
+function invalidaIntegrat(){darrerIntegrat=null;intExport.disabled=true;}
+for(const id of ['form-fiscal','form-demo','form-integrat'])$(id).addEventListener('input',invalidaIntegrat);
+$('form-integrat').addEventListener('submit',async e=>{
+    e.preventDefault();invalidaIntegrat();intCalc.disabled=true;
+    try{
+        if(!document.getElementById('demo-anys')||!document.getElementById('fiscal-anys'))throw Error('Cal carregar els formularis fiscal i demogràfic.');
+        const x=llegeixIntegrat(),sig=JSON.stringify(x);intOut.textContent='Calculant els escenaris integrats...';
+        const r=await api('/api/laboratori/integrat/simula',x);
+        if(sig!==JSON.stringify(llegeixIntegrat())){intOut.textContent='Hipòtesis modificades; torna a calcular.';return;}
+        mostraIntegrat(r);darrerIntegrat=r;intExport.disabled=false;
+    }catch(e){intOut.textContent=e.message;}finally{intCalc.disabled=false;}
+});
+intExport.addEventListener('click',()=>{
+    if(!darrerIntegrat)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(darrerIntegrat,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='sobirania-integrat-fictici.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+initIntegrat();

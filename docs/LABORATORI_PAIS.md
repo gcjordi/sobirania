@@ -29,3 +29,7 @@ Vegeu [FISCAL.md](FISCAL.md): model comptable independent amb deute, reserves, i
 ## Ampliació v0.4.2
 
 Vegeu [DEMOGRAFIA.md](DEMOGRAFIA.md): model demogràfic agregat independent amb fluxos anuals i dependència per edat. No modifica els mètodes previs.
+
+## Ampliació v0.4.3
+
+[Model integrat de demografia, serveis i fiscalitat](INTEGRAT.md). Costos hipotètics per grup i substitució comptable de la trajectòria de despesa primària; no és un model causal ni un bessó digital calibrat.

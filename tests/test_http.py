@@ -112,3 +112,14 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/laboratori/demografia/simula',{'anys':31})
         self.assertEqual(e.exception.code,400)
+
+    def test_integrat_api(self):
+        with self.get('/api/laboratori/integrat/exemple') as r: x=json.load(r)
+        with self.post('/api/laboratori/integrat/simula',x) as r:
+            y=json.load(r)
+            self.assertEqual(len(y['resultats']['a']),6)
+            self.assertFalse(y['dades_oficials'])
+    def test_integrat_invalid(self):
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/laboratori/integrat/simula',{'anys':16})
+        self.assertEqual(e.exception.code,400)

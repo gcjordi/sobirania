@@ -28,7 +28,10 @@ def normalitza(data):
         hip[k]={v:numero(h[v],*limits) for v,limits in RANGS.items()}
     return b,n,hip
 
-def trajectoria(b,n,h):
+def trajectoria(b,n,h,*,despesa_real_anual=None):
+    # Ús intern del model integrat; el mètode fiscal-real-1 conserva el comportament.
+    if despesa_real_anual is not None and (len(despesa_real_anual)!=n+1 or despesa_real_anual[0]!=b['despesa_primaria'] or any(not isinstance(v,Decimal) or not v.is_finite() or v<0 or v!=q(v) for v in despesa_real_anual)):
+        raise ValueError('Trajectòria de despesa real incompatible.')
     pib_real=b["pib"]
     despesa_real=b["despesa_primaria"]
     deute=b["deute"]
@@ -45,7 +48,7 @@ def trajectoria(b,n,h):
     for t in range(1,n+1):
         preus*=1+h["inflacio"]/100
         pib_real=q(pib_real*(1+h["creixement_real"]/100))
-        despesa_real=q(despesa_real*(1+h["creixement_despesa_real"]/100))
+        despesa_real=(q(despesa_real*(1+h["creixement_despesa_real"]/100)) if despesa_real_anual is None else despesa_real_anual[t])
         pib=q(pib_real*preus)
         dp=q(despesa_real*preus)
         if pib<=0:

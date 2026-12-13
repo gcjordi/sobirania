@@ -7,3 +7,5 @@ input[type=checkbox]{width:auto;display:inline-block;margin-right:.5rem}#estat-g
 #laboratori-fiscal{margin-top:1.25rem}#camps-fiscal{display:grid;gap:1rem}#camps-fiscal fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;display:grid;gap:.7rem}#resultat-fiscal p{overflow-wrap:anywhere}
 
 #laboratori-demografia{margin-top:1.25rem}#camps-demo{display:grid;gap:1rem}#camps-demo fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;display:grid;gap:.7rem}#resultat-demo p{overflow-wrap:anywhere}
+
+#laboratori-integrat{margin-top:1.25rem}#camps-integrat{display:grid;gap:1rem}#camps-integrat fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;display:grid;gap:.7rem}#resultat-integrat p{overflow-wrap:anywhere}
