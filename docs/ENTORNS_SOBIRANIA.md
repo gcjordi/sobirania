@@ -48,3 +48,5 @@ Autorització explícita del titular per als dos entorns privats en ordre. [Acta
 ## Segona fase RC.5
 
 Acceptació visual del PILOT RC.5 confirmada per captura del titular. Promoció seqüencial autoritzada executada: PILOT 966b1c6a915dd3a2ed77fb163a5f38c0c32ce28a i SobiranIA 5ccf739338f51036b9a77cc576a9d3deeca8c204, mateix paquet font ccf74f5581bfaa3c154c5df60b8739b6fc29cf67, 86/86 fitxers idèntics. Estats RUNNING/RUNNING, privats i CPU Basic. [Acta RC.5](TRANSFERENCIA_PRIVADA_RC5.md). Acceptació visual i consulta de fum de SobiranIA pendents, així com portes independents. No es modifica l'exposició ni es crea release.
+
+Visor del segon Space RC.5 confirmat per captura; consulta curta en català rebutjada pel detector estricte. Prova de recuperació amb la frase exacta de CI pendent, limitació registrada a TRANSFERENCIA_PRIVADA_RC5.md. Cap canvi operatiu.
