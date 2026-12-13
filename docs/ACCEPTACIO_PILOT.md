@@ -93,3 +93,5 @@ Candidat 0.8.0-rc.1 cb2a5d9988ef560a3308b1949895b18d4a50a999: set de vuit workfl
 Inventari aplicabilitat 49145228988 i nucli 49145229025 superats. Nova prova del perfil documental amb restriccions d'auditoria Python i Guardian sobre loopback, pendent. No es desplega cap canvi.
 
 Confinament 49146495455 i nucli 49146495428 superats: 19/19 grups Guardian, 11/11 sondes sintètiques sys.audit, zero denegacions durant la bateria i 715 mostres sense biblioteques objectiu observades. [Artefacte](https://github.com/gcjordi/sobirania/actions/runs/49146495455/artifacts/16690046771). No és una sandbox ni un control desplegat. [Expedient de decisió](DECISIO_RC_080.md): disposició individual oberta de les onze CVE, condicions d'una eventual actualització privada i bloquejos operatius. No es modifica la porta ni s'accepta risc.
+
+Laboratori Alpine 49149500870 i nucli 49149501116 superats: 19/19 grups Guardian i 0 HIGH/CRITICAL (42 components). Es prepara 0.8.0-rc.2 amb base Alpine i auditoria APK. Pilot 0.6.7 intacte; no hi ha acceptació autenticada nova.

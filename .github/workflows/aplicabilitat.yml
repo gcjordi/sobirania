@@ -1,11 +1,7 @@
-name: Inventari aplicabilitat CVE
+name: Inventari aplicabilitat CVE (històric)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'lab/aplicabilitat.py'
-      - '.github/workflows/aplicabilitat.yml'
+# Reprodueix l'experiment històric, no el candidat actual.
 permissions:
   contents: read
 jobs:
@@ -16,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: 'db043ae95706df97c1e9e9ad0ada25b761731a4e'
       - run: docker build -t sobirania-aplicabilitat:prova .
       - name: Inventari sense xarxa i sense explotacions
         run: |

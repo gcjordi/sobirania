@@ -27,10 +27,13 @@ jobs:
         run: |
           set -eu
           mkdir -p "$RUNNER_TEMP/auditoria"
+          git rev-parse HEAD > "$RUNNER_TEMP/auditoria/commit.txt"
           docker build -t sobirania-auditoria:prova .
           docker image inspect --format '{{.Id}}' sobirania-auditoria:prova | tee "$RUNNER_TEMP/auditoria/imatge-id.txt"
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
-          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova dpkg-query -W > "$RUNNER_TEMP/auditoria/sistema.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova cat /etc/os-release > "$RUNNER_TEMP/auditoria/os-release.txt"
+          grep -qx 'ID=alpine' "$RUNNER_TEMP/auditoria/os-release.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova apk --no-network info -v > "$RUNNER_TEMP/auditoria/sistema.txt"
           docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
       - name: Escaneig sense socket Docker
         run: |

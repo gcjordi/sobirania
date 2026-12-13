@@ -1,9 +1,7 @@
-name: Laboratori base Alpine
+name: Laboratori base Alpine (històric)
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/lab-alpine.yml'
+# Reprodueix l'experiment històric, no el candidat actual.
 permissions:
   contents: read
 jobs:
@@ -12,6 +10,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: '280285ba939f7469f755a09605f4f37da66165be'
       - name: Construeix alternativa amb digest registrat
         id: build
         shell: bash

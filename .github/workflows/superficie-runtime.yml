@@ -1,11 +1,7 @@
-name: Superfície efectiva del runtime Trixie
+name: Superfície efectiva del runtime Trixie (històric)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/superficie-runtime.yml'
-      - 'lab/superficie_runtime.py'
+# Reprodueix l'experiment històric, no el candidat actual.
 permissions:
   contents: read
 jobs:
@@ -16,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: '5f109cd1c9ddfcc652b0f63543d423a55e6df9da'
       - name: Construeix el candidat Trixie corregit
         run: docker build -t sobirania-superficie:prova .
       - name: Execució aïllada i Guardian sense xarxa externa

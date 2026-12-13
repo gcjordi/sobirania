@@ -35,3 +35,7 @@ Auditoria 49135369571: porta de dependències no superada. S'han identificat act
 El laboratori de superfície efectiva verifica la bateria Guardian amb el contenidor completament desconnectat de la xarxa externa, i recull evidències de confinament i inventari dels paquets residuals. Les simulacions de purga no executen canvis. Vegeu DEPENDENCIES.md. No s'afirma que el proveïdor allotjat imposi els mateixos controls.
 
 Confinament local 49137389066: verificats UID no root, capabilities buides, no-new-privileges, seccomp, arrel només lectura i network none; Guardian 19/19. La retirada candidata del paquet mount només s'executa en construcció si APT acredita una única purga no essencial. No s'atribueix aquest confinament al Space.
+
+## Candidat 0.8.0-rc.2
+
+Base Alpine fixada per digest, instal·lació de Lingua 2.2.0 només des de wheels, UID 10001, motor generatiu desactivat. El laboratori de la base ha superat Guardian i l'escaneig de dependències sense troballes HIGH/CRITICAL. Revalidació del candidat pendent; no és garantia del runtime allotjat. Les condicions de xarxa, disponibilitat, càrrega i TLS del proveïdor s'han de validar per separat.
