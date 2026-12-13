@@ -1,0 +1,30 @@
+# Criteris de llançament — candidat documental i computacional
+
+Data de definició: 13/12/2026. Abast proposat: distribució oberta del codi i demostració cívica documental/computacional, no servei públic institucional. No és una autorització de canvi de visibilitat. Els motors generatiu, semàntic i híbrid romanen experimentals i no formen part del candidat operatiu. No es declara una IA generativa validada ni una administració digital.
+
+## Portes obligatòries
+
+| Porta | Evidència exigida | Estat inicial |
+|---|---|---|
+| Codi font | Commit concret, llicència AGPL, documentació d'execució | Disponible |
+| Integritat documental | Manifest verificat; correspondència de fitxes i preguntes; fonts i limitacions visibles | CI anterior superada |
+| Càlculs i expedients | Tests unitaris, contractes HTTP, reproducció, exportació i CLI fora de línia | CI anterior superada |
+| Execució Docker | Usuari no root; prova amb read-only, sense capabilities i no-new-privileges | CI anterior superada |
+| Navegador | Fluxos funcionals en 1440 i 390 px, sense peticions externes automàtiques ni errors JS | CI anterior superada |
+| Seguretat HTTP | Bateria actualitzada sobre el mateix codi candidat, límits i aïllament | Nova execució pendent |
+| Dependències | Inventari de components, comprovació de vulnerabilitats amb data, revisió i disposició explícita de troballes | Pendent |
+| Accessibilitat | Revisió de teclat, focus, etiquetes, contrast i errors; proves automatitzades i verificació humana | Pendent |
+| Allotjament | Font/Space coherents; TLS, proxy, límits, acceptació funcional autenticada i pla de reversió | Parcial; runtime privat RUNNING no és acceptació |
+| Transparència i privacitat | Abast no institucional, simulacions fictícies, absència de persistència pròpia, límits del proveïdor i canal de vulnerabilitats | Parcial; revisar abans d'obertura |
+| Revisió editorial | Contrast de resums i adequació de les preguntes; avisos de vigència | Independent pendent |
+| Autorització | Acord explícit de l'operador sobre abast, exposició i risc residual | Pendent |
+
+No es declara una porta superada per existir una prova. Cal conservar el resultat per commit i no extrapolar validacions anteriors a canvis nous. Si hi ha una fallada, mantenir el pilot privat i corregir o documentar la limitació. No hi ha puntuació agregada que substitueixi portes.
+
+## Funcions excloses del candidat
+
+Connexions BOE i Idescat sense captures reals verificades; cap estadística oficial integrada. Simuladors exclusivament hipotètics. Cap resposta lliure generativa, cerca vectorial operativa, agent autònom, actuació administrativa, identitat digital oficial ni infraestructura federada. La manca d'aquestes funcions no s'ha d'ocultar; qualsevol activació posterior requereix una acceptació específica.
+
+## Operació
+
+Mantenir GitHub com a font de veritat i el Space privat. No publicar credencials, captures o dades personals. No canviar maquinari ni activar serveis de pagament. Abans d'una distribució, registrar l'edició del corpus, commit de codi, manifest de distribució, resultats de CI i versió anterior disponible per reversió. No es fixa data de llançament sense evidències.

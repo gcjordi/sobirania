@@ -23,3 +23,7 @@ Pendents: proves reals de Docker i del detector, prova visual, auditoria advers�
 ## Revisió v0.5.1
 
 La prova Docker 49127066352 de v0.5.0 va superar execució no root, sistema de fitxers de només lectura, capabilities eliminades, no-new-privileges, català/anglès en quatre rutes i laboratori integrat. v0.5.1 fixa el digest observat de la base Python, afegeix un cubell global de 32 peticions POST amb recàrrega de 4/s i un 429 en saturació. És compartit per instància, no per usuari; pot limitar usuaris legítims i no protegeix de DDoS ni de connexions lentes. No confia en capçaleres d'IP reenviades. Només en SPACE_ID=gcjordi/SobiranIA-PILOT es permet emmarcat des de https://huggingface.co; la resta conserva DENY. El canvi requereix comprovar el visor allotjat. No afirma que les restriccions de docker run del laboratori siguin idèntiques al runtime de Hugging Face.
+
+## Consolidació v0.6.7
+
+El pilot documental inclou ara manifest del corpus, guia tancada, agents amb candidats revisats, itineraris no executats i expedients compactes. La bateria HTTP local s'amplia de 14 a 19 grups per cobrir les noves superfícies. No és una auditoria externa; s'executa exclusivament contra Docker en bucle local. Límits i controls de transport es mantenen. El verificador local no afegeix rutes HTTP. Les rutes d'ingestió, revisió i publicació continuen inexistents. Vegeu [LLANCAMENT.md](LLANCAMENT.md) per les portes pendents abans d'exposició pública.

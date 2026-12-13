@@ -120,3 +120,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Expedients d'estudi](docs/EXPEDIENTS.md): exportació compacta i reproducció dels quatre comparadors, amb referències documentals i sense persistència al servidor.
 
 [Verificació local d'expedients](docs/EXPEDIENTS.md#verificació-independent-fora-de-línia): eina de línia d'ordres sense servidor, compte ni dependències de tercers.
+
+[Portes de llançament](docs/LLANCAMENT.md): criteris d'acceptació del candidat documental i computacional. El pilot es manté privat; els motors generatius i semàntics continuen fora de l'abast operatiu.

@@ -128,6 +128,70 @@ def simuladors():
         assert len(x["resultats"]["a"])==len(x["resultats"]["b"])
         json_ok(post(p+"/simula",{}),400)
 
+def manifest_i_guia():
+    m=json_ok(peticio("GET","/api/coneixement/manifest"))
+    assert m["integritat"]=="verificada" and m["edicio"]==2
+    assert (m["fitxes"],m["preguntes"])==(16,19)
+    assert len(m["sha256_manifest"])==64
+    g=json_ok(peticio("GET","/api/coneixement/guia"))
+    assert len(g["preguntes"])==m["preguntes"]
+    assert g["inferencies_llm"]==0
+    x=json_ok(post("/api/coneixement/guia/respon",{"id":"acces-edat"}))
+    assert x["codi"]=="fragment_revisat" and "setze anys" in x["resposta"]
+    assert x["font"]["vigencia"]=="no certificada"
+    assert len(x["sha256_fitxa"])==64
+    x=json_ok(post("/api/coneixement/guia/respon",{"id":"no-documentada"}))
+    assert x["codi"]=="sense_cobertura" and x["resposta"] is None
+    json_ok(post("/api/coneixement/guia/respon",{"id":"acces-edat","pregunta":"Una altra pregunta?"}),400)
+
+def evidencia_agents():
+    q="Quin recurs d’alçada es pot presentar davant del superior jeràrquic?"
+    x=json_ok(post("/api/agents/consulta",{"agent":"dret","pregunta":q}))
+    ev=x["evidencies"]
+    assert ev["edicio"]==2 and ev["fitxes"]
+    assert all(f["modul"]=="dret" and len(f["sha256"])==64 for f in ev["fitxes"])
+    assert "dret-alcada" in [f["id"] for f in ev["fitxes"]]
+    assert not x["accions_externes"] and not x["dades_reals_importades"]
+    assert "resposta" not in ev
+    r=json_ok(post("/api/coordinador/consulta",{"pregunta":q,"agents":["dret","economia"]}))
+    assert r["inferencies_llm"]==0 and not r["accions_externes"]
+    assert r["resultats"][0]["evidencies"]==ev
+    assert r["resultats"][1]["evidencies"]["fitxes"]==[]
+
+def itineraris_acotats():
+    q="Voldria comparar el deute, els interessos i la inflació."
+    x=json_ok(post("/api/agents/consulta",{"agent":"economia","pregunta":q}))
+    assert x["itineraris"][0]["id"]=="fiscal"
+    assert all(i["executat"] is False and i["dades_oficials"] is False and "resultats" not in i for i in x["itineraris"])
+    y=json_ok(post("/api/agents/consulta",{"agent":"dret","pregunta":q}))
+    assert y["itineraris"]==[]
+
+def expedient_complet():
+    models=[]
+    for id,ruta in (("plurianual","/api/laboratori"),("fiscal","/api/laboratori/fiscal"),
+                    ("demografia","/api/laboratori/demografia"),("integrat","/api/laboratori/integrat")):
+        models.append({"id":id,"peticio":json_ok(peticio("GET",ruta+"/exemple"))})
+    x=json_ok(post("/api/expedients/crea",{"models":models,"preguntes":["acces-edat","dret-alcada-objecte"]}))
+    e=x["expedient"]
+    assert e["dades_oficials"] is False and len(e["models"])==4
+    assert len(json.dumps(e,ensure_ascii=False,indent=2).encode())<=8192
+    y=json_ok(post("/api/expedients/verifica",e))
+    assert y["empremta_interna"] and y["resultats_reproduits"]
+    assert y["documentacio"]=="coincident" and y["resultats"]==x["resultats"]
+    assert all(m["coincident"] for m in y["models"])
+    e["models"][0]["sha256_resultat"]="0"*64
+    json_ok(post("/api/expedients/verifica",e),400)
+
+def expedient_contracte():
+    for d in ({"models":[],"preguntes":[]},
+              {"models":[{"id":"desconegut","peticio":{}}],"preguntes":[]},
+              {"models":[],"preguntes":[],"ordre":"executa"}):
+        json_ok(post("/api/expedients/crea",d),400)
+    json_ok(peticio("POST","/api/expedients/verifica",b'{"x":1,"x":2}',{"Content-Type":"application/json"}),400)
+    json_ok(peticio("POST","/api/expedients/verifica",b"x"*8193,{"Content-Type":"application/json"}),413)
+    for ruta in ("/api/expedients/desa","/api/expedients/publica","/api/ingestio","/api/revisio"):
+        json_ok(post(ruta,{}),404)
+
 def limit_global():
     # Només sobre loopback, després de les altres proves. Peticions barates.
     inici=time.monotonic()
@@ -151,8 +215,13 @@ def main():
                    ("transport_ambigu",transport),("mida_i_tipus",mida_i_tipus),
                    ("llengua_real",llengua),("aillament",aillament),("falsificacio_explicita",falsificacio),
                    ("generatiu_desactivat",generatiu_desactivat),("quarantena",corpus),
-                   ("simuladors",simuladors),("limit_global",limit_global)):
+                   ("simuladors",simuladors),("manifest_i_guia",manifest_i_guia),
+                   ("evidencia_agents",evidencia_agents),("itineraris_acotats",itineraris_acotats),
+                   ("expedient_complet",expedient_complet),("expedient_contracte",expedient_contracte),
+                   ("limit_global",limit_global)):
         cas(nom,fn)
+        # Reposició del cubell entre grups funcionals, sense variar la ràfega final.
+        if nom!="limit_global":time.sleep(2)
     resum={"entorn":"Docker local; no és el runtime allotjat",
            "superades":sum(x["passa"] for x in RESULTATS),"total":len(RESULTATS),"casos":RESULTATS}
     Path("resultats-acceptacio-pilot.json").write_text(json.dumps(resum,ensure_ascii=False,indent=2),encoding="utf-8")
