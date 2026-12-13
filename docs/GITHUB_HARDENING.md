@@ -12,3 +12,11 @@ Aquests fitxers són propostes, no configuració activa ni garantia de protecci�
 ## Fase de governança posterior
 
 Aquesta fase inicial no exigeix pull requests ni CI prèvia al merge i no és un hardening complet. Cal migrar els workflows obligatoris a validació de PR (ara la majoria només s'executen a push main o manualment), comprovar noms de checks i una PR de prova, i només llavors activar requisits de PR i checks, amb política realista de revisió per a un mantenidor individual. No habilitar ara checks que no s'executen sempre, requisits de signatures no provats o aprovacions independents inexistents. Revisar també permisos Actions, secrets scanning, dependències i procediment de publicació de release immutable. No canviar el Space.
+
+## Proteccions inicials verificades — 13/12/2026
+
+API GitHub: [29428334](https://github.com/gcjordi/sobirania/rules/29428334) i [29428359](https://github.com/gcjordi/sobirania/rules/29428359), enforcement active, deletion i non_fast_forward, filtres refs/heads/main i refs/tags/v*, bypass buit. Branca main protected=true. No s'han executat escriptures destructives. Les opcions Immutable Releases i Private Vulnerability Reporting continuen confirmades per l'operador, no per API independent.
+
+## Segona fase en validació per PR
+
+Els nou workflows de consolidació s'executen ara també en pull_request contra main, sense filtre de paths en aquest esdeveniment; els triggers push existents es mantenen. Tots tenen contents: read, checkout sense persistir credencials, runners allotjats, cap secret de desplegament ni pull_request_target. Els laboratoris històrics i experiments amb models no són checks obligatoris. El paquet i les proves executades en una PR corresponen al merge provisional de GitHub, no a una release ni al Space. Cal observar tots els checks a la PR de prova i verificar els noms i la integració abans de preparar el ruleset obligatori. No es demanen aprovacions de tercers fictícies; la revisió independent i el control de canvis de workflows són qüestions separades. Les proteccions noves encara no estan actives.
