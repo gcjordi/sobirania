@@ -87,3 +87,5 @@ Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparaci�
 Laboratori mTLS 49143633788: 11/11 grups superats, nucli 49143633798 correcte. Es prepara validació amb contenidors separats i xarxa interna, sense canvis en el pilot ni la distribució. Pendent.
 
 Laboratori multinode 49143996152: 6/6 transaccions, inspecció sense persistència, xarxa interna, zero ports publicats, claus segregades; nucli 49143996132 superat. Candidat 0.8.0-rc.1 en validació integral sobre un commit nou. Pilot intacte.
+
+Candidat 0.8.0-rc.1 cb2a5d9988ef560a3308b1949895b18d4a50a999: set de vuit workflows superats, 361 proves del nucli i 78 fitxers verificats; auditoria 49144397497 bloquejada, 43 altes, zero crítiques, cap canvi. Contrast oficial Debian de les onze CVE registrat. Cap acceptació de risc ni actualització del pilot.

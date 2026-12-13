@@ -1,0 +1,29 @@
+name: Inventari aplicabilitat CVE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/aplicabilitat.py'
+      - '.github/workflows/aplicabilitat.yml'
+permissions:
+  contents: read
+jobs:
+  inventari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t sobirania-aplicabilitat:prova .
+      - name: Inventari sense xarxa i sense explotacions
+        run: |
+          set -o pipefail
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges -v "$GITHUB_WORKSPACE/lab:/app/lab:ro" sobirania-aplicabilitat:prova python -m lab.aplicabilitat | tee aplicabilitat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventari-aplicabilitat
+          path: aplicabilitat.json
+          retention-days: 7
+          if-no-files-found: error
