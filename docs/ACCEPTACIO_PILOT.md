@@ -75,3 +75,5 @@ Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparaci�
 0.8.0-dev.1: nucli 49140743573, Docker 49140743618, Chromium 49140743774, Guardian 49140743694 i paquet 49140743623 superats. Auditoria 49140743628 no superada. 0.8.0-dev.2 incorpora client experimental local, sense canvis de rutes ni desplegament al pilot. Validació pendent.
 
 0.8.0-dev.2: nucli 49141151458, Docker 49141151480, Guardian 49141151450, Chromium 49141151459 i paquet 49141151462 superats; auditoria 49141151545 no superada. 0.8.0-dev.3 incorpora intercanvi documental fora de línia, verificació i comparació sense importació. Pilot intacte.
+
+0.8.0-dev.3: nucli 49141579978, Docker 49141580017, Guardian 49141579989, Chromium 49141580055 i paquet 49141580104 superats. Auditoria 49141580040 no superada. 0.8.0-dev.4 incorpora signatures Ed25519 CLI locals i proves amb claus efímeres. No es desplega ni es generen claus de producció.

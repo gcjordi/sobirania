@@ -8,3 +8,9 @@ __pycache__/
 /quarantena/
 *.sqlite3
 *.sqlite3-*
+
+# Claus locals: mantenir-les fora del repositori.
+*.pem
+*.key
+*.der
+/identitats/

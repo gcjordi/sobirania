@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-dev.3
+# SobiranIA · v0.8.0-dev.4
 
 Candidat de consolidació, no publicat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada.
 
@@ -140,3 +140,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Client Python local](docs/INTEROPERABILITAT.md#client-python-local): descoberta compatible, consulta documental i expedients via loopback, sense dependències noves. No és un client per a l'Space allotjat.
 
 [Intercanvi documental fora de línia](docs/INTERCANVI.md): exportació, verificació i comparació d'edicions, sense importació ni publicació automàtiques.
+
+[Identitat criptogràfica experimental](docs/IDENTITAT.md): signatures Ed25519 locals amb OpenSSL, sense confiança automàtica ni importació.

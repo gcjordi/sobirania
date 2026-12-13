@@ -9,3 +9,6 @@
 /quarantena/
 **/*.sqlite3
 **/*.sqlite3-*
+
+*.der
+/identitats/
