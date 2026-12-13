@@ -35,3 +35,7 @@ La consulta documental allotjada real ha estat confirmada amb dades sintètiques
 ## Estat RC.5 — comprovació administrativa
 
 L'acceptació funcional prevista i la inspecció visual de Settings dels dos Spaces privats han estat completades. No hi ha variables ni secrets personalitzats ni buckets muntats visibles. Aquesta observació no acredita la retenció, el tractament de dades, la ubicació o les condicions contractuals del proveïdor. Vegeu [LLANCAMENT.md](LLANCAMENT.md) i [TANCAMENT_RC5.md](TANCAMENT_RC5.md). La validació jurídica i els controls del proveïdor continuen pendents; no es declara aptitud per a un servei públic.
+
+## Decisió d'exposició RC.5
+
+[Informe de decisió pública](DECISIO_EXPOSICIO_RC5.md): revisió de documentació pública del proveïdor i requisits de privacitat, riscos residuals i opcions de distribució. El titular no vol contactar amb tercers ni sol·licitar auditories externes; no s'acrediten revisions independents. Distribució de codi publicada, exposició dels Spaces no autoritzada ni executada. Cal definir responsable i contacte efectiu i resoldre les condicions aplicables abans de l'exposició. No es modifica el candidat immutable ni s'afegeixen costos.

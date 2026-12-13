@@ -19,3 +19,7 @@ Les comunicacions rebudes s'haurien de classificar, reproduir de manera aïllada
 ## Actualització del canal — 13/12/2026
 
 L'operador ha confirmat haver activat Private Vulnerability Reporting i Immutable Releases. El connector no permet verificar independentment l'estat d'aquestes opcions. No s'ha fet cap notificació fictícia de vulnerabilitat. El canal recomanat continua sent la pestanya Security; responsable de triatge i verificació operativa pendents abans d'exposició pública.
+
+## Estat RC.5
+
+La pre-release tècnica de codi font v0.8.0-rc.5 ja està publicada i és immutable. Ambdós Spaces continuen privats. Aquesta actualització no amplia l'autorització de proves sobre l'allotjament. El titular no ha autoritzat notificacions de prova ni contacte extern. [Decisió d'exposició](docs/DECISIO_EXPOSICIO_RC5.md).
