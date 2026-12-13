@@ -7,3 +7,7 @@ Trivy 0.77.0, publicat l'1/12/2026, imatge oficial fixada per digest sha256:6c90
 Porta provisional: escaneig vàlid amb cobertura de sistema i paquets de llenguatge, inventari i SBOM no buits, zero troballes HIGH/CRITICAL sense exclusions. Qualsevol error d'escaneig o cobertura impedeix donar per superada la porta. Troballes de totes les severitats romanen a l'informe complet. Cal revisar aplicabilitat, disponibilitat de correcció, actualització de base o dependència i regressions; no ignorar globalment vulnerabilitats sense correcció. La porta no substitueix revisió de llicències, signatura de components, auditoria de codi ni actualització periòdica de les bases. El workflow és manual o quan canvia la configuració d'auditoria o dependències del pilot; no programa execucions periòdiques ni desplega res.
 
 No es modifica el Dockerfile, el maquinari ni la visibilitat del pilot en aquesta revisió. No es declara cap CVE resolta fins a observar els resultats.
+
+## Incidència de la primera execució
+
+49135108864: reconstrucció i inventari Python/dpkg superats, descàrrega de Trivy fixat per digest correcta. La base de vulnerabilitats es descarrega però falla en crear /cache/db per permisos. L'artefacte conté només els dos inventaris; no hi ha SBOM ni resultat de vulnerabilitats. Es corregeix l'UID/GID de l'escàner per coincidir amb el propietari dels directoris temporals del runner, sense ampliar privilegis, sense socket Docker i mantenint read-only i cap-drop ALL. No es modifica el contenidor del pilot. La porta d'auditoria continua pendent de resultat vàlid.

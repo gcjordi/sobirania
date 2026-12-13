@@ -34,8 +34,10 @@ jobs:
           set -eu
           docker pull "$ESCANER"
           mkdir -p "$RUNNER_TEMP/trivy-cache"
+          chmod 700 "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/auditoria"
+          chmod 644 "$RUNNER_TEMP/imatge-sobirania.tar"
           escaneja() {
-            docker run --rm --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
+            docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
           }
           escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
           escaneja --format cyclonedx --output /sortida/sbom.cdx.json
