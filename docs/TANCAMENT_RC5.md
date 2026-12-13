@@ -18,3 +18,7 @@ No es crea tag ni release, ni s'obre cap Space. No s'inicia cap altra fase de de
 Configuració administrativa B5 dels dos Spaces comprovada per captures i contrast API, sense canvis; vegeu l'actualització de [LLANCAMENT.md](LLANCAMENT.md). Resten controls del proveïdor i revisions independents, no cal repetir Settings. Decisió de pre-release tècnica separada de l'exposició i release estable.
 
 Pre-release tècnica autoritzada explícitament pel titular. [Preparació i procediment](PUBLICACIO_PRERELEASE_RC5.md), [notes de release](NOTES_PRERELEASE_RC5.md). Paquet original verificat i branca fixada al commit exacte. Tag i release encara no creats. Ambdós Spaces privats, sense canvis.
+
+## Publicació de la pre-release RC.5
+
+Publicada pel titular i verificada via API el 13/12/2026: prerelease=true, immutable=true, tag i digests dels assets correctes. Vegeu [acta de publicació](PUBLICACIO_PRERELEASE_RC5.md) i [release](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5). Tancada la distribució tècnica autoritzada. Ambdós Spaces privats; B5 del proveïdor, revisions independents, exposició i release estable continuen pendents.

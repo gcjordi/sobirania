@@ -104,3 +104,7 @@ Deu captures del titular (22:36–22:37) dels Settings dels dos Spaces i contras
 ## Autorització de pre-release tècnica RC.5
 
 Autoritzada expressament pel titular, només distribució de codi font del candidat exacte i amb limitacions explícites. [Preparació](PUBLICACIO_PRERELEASE_RC5.md) i [notes](NOTES_PRERELEASE_RC5.md). Branca de preparació creada; publicació i tag pendents d'acció del titular. No modifica les portes per a release estable o exposició.
+
+## Publicació de la pre-release RC.5
+
+Publicada pel titular i verificada via API el 13/12/2026: prerelease=true, immutable=true, tag i digests dels assets correctes. Vegeu [acta de publicació](PUBLICACIO_PRERELEASE_RC5.md) i [release](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5). Tancada la distribució tècnica autoritzada. Ambdós Spaces privats; B5 del proveïdor, revisions independents, exposició i release estable continuen pendents.
