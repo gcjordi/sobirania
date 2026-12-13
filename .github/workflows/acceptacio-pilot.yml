@@ -1,6 +1,8 @@
 name: Acceptació de seguretat del pilot
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -16,6 +18,7 @@ permissions:
   contents: read
 jobs:
   acceptacio:
+    name: sobirania-ci-guardian
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

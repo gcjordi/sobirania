@@ -59,3 +59,7 @@ Data 13/12/2026. Candidat font 074d5d3573f2ca6f475a49a70ac0083a447309ba; Space p
 | Autorització | Només actualització privada RC.2, explícitament autoritzada; no estable ni pública |
 
 No s'ha creat cap release estable ni canviat la visibilitat del Space. La validació local no substitueix els controls obligatoris humans i d'allotjament.
+
+Actualització posterior: reflow 320 px superat (49152810129); rulesets de main i tags actius i verificats per API (29428334, 29428359). Es prepara una PR de governança per comprovar els nou workflows sense filtres de paths en PR cap a main. Cap canvi al runtime, corpus o Space. La protecció de PR obligatòria no s'activa fins que els checks estiguin verificats.
+
+Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent autoritzat. Es mantenen commits fast-forward directes a main i integració autònoma de canvis propis; no s'activa PR obligatòria universal. Les contribucions externes requereixen aprovació explícita del titular i CI satisfactòria. Les autoritzacions específiques de llançament i exposició es mantenen. Vegeu [governança](GITHUB_HARDENING.md).
