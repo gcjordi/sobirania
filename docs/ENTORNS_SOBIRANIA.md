@@ -28,3 +28,7 @@ Arrencada confirmada: tots dos Spaces RUNNING, Docker, private, CPU Basic actual
 ## Promoció seqüencial RC.4 iniciada
 
 Autorització explícita del titular per als dos entorns privats en ordre. [Acta RC.4](TRANSFERENCIA_PRIVADA_RC4.md): PILOT transferit i RUNNING amb integritat verificada; SobiranIA conserva RC.3. Porta funcional real B2 pendent abans de promoció. No cal nova autorització si aquesta porta se supera i es preserven les condicions.
+
+## Segona fase RC.4
+
+Acceptació B2 al PILOT confirmada per captures. Promoció seqüencial autoritzada completada: PILOT 1fdc960cb517d08786b83887f913f721954baf00 i SobiranIA b885f5ae46b5986d4200f4a510c47c4bfc644e04, mateix paquet font e597bf4edfa8d9564454c0897f9b4721df3b2d1b, 85/85 fitxers idèntics. Estats RUNNING/RUNNING, privat i CPU Basic. [Acta RC.4](TRANSFERENCIA_PRIVADA_RC4.md). Prova de fum específica de SobiranIA i portes independents pendents. No es modifica l'exposició ni es crea release.

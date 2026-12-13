@@ -50,3 +50,7 @@ Reimportació allotjada B4 confirmada per captura del titular; vegeu TRANSFERENC
 ## Separació d'entorns executada
 
 Titular conforme amb la proposta. [Acta d'entorns](ENTORNS_SOBIRANIA.md): nou Space SobiranIA creat privat amb CPU Basic, 83 fitxers del paquet verificat i .gitattributes idèntic; PILOT intacte. Resta arrencada/acceptació específica i portes prèvies a exposició; no es publica release o servei encara.
+
+## Actualització de candidat RC.4
+
+La incidència B2 s'ha corregit i validat al PILOT allotjat. Promoció privada seqüencial a SobiranIA executada amb integritat verificada. Vegeu [acta RC.4](TRANSFERENCIA_PRIVADA_RC4.md). Aquest document conserva els antecedents RC.3; les evidències RC.4 corresponen al nou commit i paquet, no s'equiparen a la imatge allotjada. Queda la prova de fum específica del segon Space, B5, revisions independents i decisió de release/exposició. No cal repetir l'acceptació B2 del PILOT ni tornar a autoritzar la promoció ja completada.
