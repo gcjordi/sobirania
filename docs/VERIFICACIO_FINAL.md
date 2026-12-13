@@ -69,3 +69,5 @@ Fitxer compacte exportat aportat per l'operador. Verificació local amb el codi 
 ## Proper pas operatiu
 
 [Decisió de llançament RC.3](DECISIO_LLANCAMENT_RC3.md). No repetir proves superades. Reimportar l'expedient ja descarregat a la UI allotjada i verificar Settings sense revelar valors de secrets. La documentació pública del proveïdor no acredita els controls específics del compte ni substitueix les revisions independents. No es publica cap release ni Space.
+
+B4 completat en l'abast previst per captura de reimportació: resultats reproduïts, referències documentals coincidents i model plurianual coincident. Vegeu acta RC.3. No cal repetir B4. B5 i C pendents; incidències B2/B3 preservades.
