@@ -101,9 +101,9 @@ El desplegament inicial està previst a Hugging Face CPU Basic, sense GPU ni mot
 
 La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
 
-[Corpus revisat](docs/CORPUS.md): dotze resums normatius propis amb referències a articles, consulta local i empremta de contingut. No substitueix assessorament ni verifica vigència en directe.
+[Corpus revisat](docs/CORPUS.md): setze resums normatius propis amb referències a articles, consulta local i empremta de contingut. No substitueix assessorament ni verifica vigència en directe.
 
-[Guia de cobertura explícita](docs/COBERTURA.md): quinze preguntes seleccionables, fragments literals dels resums i control d'integritat. Sense interpretació de text lliure ni inferència.
+[Guia de cobertura explícita](docs/COBERTURA.md): dinou preguntes seleccionables, fragments literals dels resums i control d'integritat. Sense interpretació de text lliure ni inferència.
 
 [Registre d'edicions](docs/REGISTRE.md): manifest de fitxes i preguntes, verificació d'integritat i propostes locals de revisió no publicades automàticament.
 
@@ -118,3 +118,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Itineraris de simulació](docs/ITINERARIS.md): connexió metodològica dels agents amb els cinc simuladors existents, sense execució automàtica ni inferència d'hipòtesis.
 
 [Expedients d'estudi](docs/EXPEDIENTS.md): exportació compacta i reproducció dels quatre comparadors, amb referències documentals i sense persistència al servidor.
+
+[Verificació local d'expedients](docs/EXPEDIENTS.md#verificació-independent-fora-de-línia): eina de línia d'ordres sense servidor, compte ni dependències de tercers.

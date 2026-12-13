@@ -45,3 +45,5 @@ La v0.6.4 ha superat nucli 49132489110 i Chromium 49132489097. Distribució HF 1
 La v0.6.5 ha superat nucli 49132942521 i Chromium 49132942683. Distribució HF 4df988f2793988e6fc11409517f89ced6f9569df des de GitHub 529a7c2cb5742d0b127a0ff9fde4c3610a83dafc. La v0.6.6 afegeix itineraris i es manté en desenvolupament fins a acceptació.
 
 La v0.6.6 ha superat nucli 49133327083 i Chromium 49133327094. Distribució HF a170f5199424233a3071a276156f8250fbf5dccb des de GitHub 472fa0d841091c69b5f03bec52ba35122d19e499. La v0.6.7 incorpora expedients compactes i queda pendent de validació.
+
+La v0.6.7 ha superat nucli 49133812060, Docker 49133812052 i Chromium 49133812040. Distribució HF ce8a496628dbfdcb8a50f0225a2e3938517cdb1f des de GitHub 059129a8d7fc815ca0b6e28b2ce36a9875491a67. La verificació local posterior és una eina de distribució de codi obert; no modifica el pilot ni els formats HTTP.
