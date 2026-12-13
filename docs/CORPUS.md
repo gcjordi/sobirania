@@ -27,3 +27,7 @@ Vegeu [CONNECTOR_IDESCAT.md](CONNECTOR_IDESCAT.md). S'ha implementat la captura 
 ## Magatzem local v0.3.1
 
 El connector incorpora inventari de captures, verificació local, limitació d'intents i metadades d'estat accessibles des de la web. Cap captura real ha estat confirmada. La quarantena es manté i no s'exposen els valors ni es fan servir al recuperador. Vegeu CONNECTOR_IDESCAT.md.
+
+## Ampliació v0.3.2
+
+Vuit referències addicionals consultades documentalment el 13/12/2026: Portal Jurídic, DOGC, cercador de tràmits, Canal Empresa, catàleg ZIP de tràmits, geoinformació ICGC, Referencial Topogràfic Territorial i registre del sector públic. Total: onze referències. S'han verificat pàgines de descripció, no fitxers ni dades. Els enllaços de condicions generals són pistes per revisar, no autoritzacions específiques; en el DOGC encara falta localitzar l'avís particular. La pàgina RTT declara CC BY 4.0; la llicència concreta de cada descàrrega s'haurà de comprovar. No s'ingereixen anuncis, notificacions, expedients ni registres personals. Cap nova referència passa al motor generatiu.

@@ -2,7 +2,7 @@ import unittest
 from sobirania.corpus import cataleg,valida_cataleg
 class TestCorpus(unittest.TestCase):
     def test_registres(self):
-        self.assertEqual(len(cataleg()),3)
+        self.assertEqual(len(cataleg()),11)
     def test_duplicat(self):
         f=cataleg()[0]
         with self.assertRaises(ValueError): valida_cataleg([f,f])

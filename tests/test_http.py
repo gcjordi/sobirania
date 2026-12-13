@@ -37,7 +37,7 @@ class TestHTTP(unittest.TestCase):
     def test_corpus(self):
         with self.get('/api/corpus') as r:
             data=json.load(r)
-            self.assertEqual(len(data['recursos']),3)
+            self.assertEqual(len(data['recursos']),11)
             self.assertTrue(all(x['ingestat'] is False for x in data['recursos']))
 
     def test_corpus_estat(self):
@@ -48,3 +48,18 @@ class TestHTTP(unittest.TestCase):
                 self.assertEqual(x['estat'],'no_configurat')
                 self.assertFalse(x['publicacio'])
                 self.assertIsNone(x['darrera'])
+
+    def test_agents(self):
+        with self.get('/api/agents') as r:
+            x=json.load(r)
+            self.assertEqual(len(x),5)
+            self.assertTrue(all(not a['accions_externes'] for a in x))
+    def test_agent_consulta(self):
+        with self.post('/api/agents/consulta',{'pregunta':'On puc consultar la normativa vigent?','agent':'auto'}) as r:
+            x=json.load(r)
+            self.assertEqual(x['agent'],'dret')
+            self.assertTrue(all(f['modul']=='dret' for f in x['referencies']))
+    def test_agent_invalid(self):
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/agents/consulta',{'pregunta':'Consulta','agent':'administrador'})
+        self.assertEqual(e.exception.code,400)

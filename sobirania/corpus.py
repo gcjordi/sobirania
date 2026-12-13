@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from .core import MODULS
 
 CAMPS={"id","modul","titol","organisme","url","condicions","tipus","versio","nota","idioma","revisio","estat","drets","ingestat"}
-HOSTS={"www.idescat.cat"}
+HOSTS={"www.idescat.cat","portaljuridic.gencat.cat","dogc.gencat.cat","tramits.gencat.cat","canalempresa.gencat.cat","www.icgc.cat","analisi.transparenciacatalunya.cat","administraciodigital.gencat.cat"}
 
 def valida_cataleg(registres):
     if not isinstance(registres,list):

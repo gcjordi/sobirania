@@ -20,3 +20,30 @@ async function initCorpus(){
         out.append(node('p','Dades estadístiques no publicades ni incorporades al motor generatiu.'));
     }catch(e){out.textContent='No s’ha pogut consultar el catàleg local.';}
 }
+
+async function initAgents(){
+    const out=$('resultat-agent');
+    try{
+        const perfils=await api('/api/agents');
+        for(const p of perfils){const o=node('option',p.titol);o.value=p.id;$('agent').append(o);}
+    }catch(e){out.textContent='No s’ha pogut carregar els perfils documentals.';}
+}
+$('form-agent').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const out=$('resultat-agent');
+    out.textContent='Consultant el perfil documental...';
+    try{
+        const r=await api('/api/agents/consulta',{agent:$('agent').value,pregunta:$('pregunta-agent').value});
+        out.replaceChildren(node('h3',r.titol||r.tipus),node('p',r.resposta));
+        if(r.limit)out.append(node('p',r.limit));
+        for(const f of r.fonts){const a=node('article','');a.append(link(f),node('p',f.text));out.append(a);}
+        if(r.referencies.length){
+            out.append(node('h3','Referències catalogades — sense ingestió'));
+            const ul=node('ul','');
+            for(const f of r.referencies){const li=node('li','');li.append(link(f));ul.append(li);}
+            out.append(ul);
+        }
+        out.append(node('p',r.avis));
+    }catch(e){out.textContent=e.message;}
+});
+initAgents();

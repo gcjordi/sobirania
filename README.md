@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.3.1
+# SobiranIA · v0.3.2
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.3.1 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.3.1
+docker build -t sobirania:0.3.2 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.3.2
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -67,8 +67,12 @@ Vegeu també `docs/PRINCIPIS.md`, `docs/ARQUITECTURA.md` i `docs/SEGURETAT.md`.
 
 ## Corpus documental
 
-[Catàleg inicial i política d'ingestió](docs/CORPUS.md). L'API GET /api/corpus exposa tres referències oficials documentades, encara sense ingestió de dades ni indexació.
+[Catàleg inicial i política d'ingestió](docs/CORPUS.md). L'API GET /api/corpus exposa onze referències oficials documentades, encara sense ingestió de dades ni indexació.
 
 El [connector estadístic experimental](docs/CONNECTOR_IDESCAT.md) permet captures locals en quarantena; el motor generatiu conserva els controls de v0.2.5 i roman desactivat per defecte.
 
 El magatzem local de captures en quarantena permet consultar l'estat a GET /api/corpus/estat. La primera petició real va retornar HTTP 503; no hi ha dades oficials importades. L'accés extern és manual.
+
+## Agents documentals
+
+Cinc perfils deterministes amb encaminament automàtic o selecció explícita. GET /api/agents i POST /api/agents/consulta. Vegeu [AGENTS.md](docs/AGENTS.md). No són agents autònoms ni executen tràmits.

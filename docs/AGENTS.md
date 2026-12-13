@@ -1,0 +1,9 @@
+# Agents documentals v0.3.2
+
+Cinc perfils especialitzats: Ciutadania, Dret, Economia, Territori i Govern. Són components deterministes d'orientació, no cinc LLM independents ni agents autònoms. No disposen d'eines d'acció, credencials, xarxa, memòria d'usuaris o capacitat de decisió administrativa. Tampoc activen el motor generatiu.
+
+GET /api/agents enumera perfils i límits. POST /api/agents/consulta rep un objecte amb pregunta (1–500 caràcters) i agent (auto o un identificador de perfil). L'encaminador automàtic compta coincidències de termes normalitzats; en cas d'empat o manca de coincidències demana selecció explícita. No és comprensió semàntica; pot equivocar-se. El perfil seleccionat recupera exclusivament fitxes locals del seu mòdul i mostra les referències catalogades d'aquell àmbit, separades del resultat documental. El filtre heurístic de falsificació bloqueja indicis explícits, no tots els atacs. Les consultes documentals no tenen validació lingüística estricta.
+
+Dret: els textos consolidats del Portal Jurídic no substitueixen les publicacions oficials. No es decideix la vigència ni es dona una resolució vinculant. Ciutadania: no es tramiten sol·licituds ni s'accedeix a expedients. Economia: no es calculen indicadors oficials amb dades absents. Territori: no es determinen coordenades o classificacions urbanístiques. Govern: no es decideixen polítiques ni s'adopten actes administratius.
+
+La interfície web presenta un formulari separat per a aquests perfils. La futura connexió generativa i els fluxos multiagent queden condicionats a validació independent. Les proves inicials cobreixen encaminament, aïllament, abstenció, selecció explícita i API HTTP; no certifiquen la qualitat semàntica ni l'actualitat de les fonts.
