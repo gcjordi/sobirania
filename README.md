@@ -10,7 +10,9 @@ license: agpl-3.0
 ---
 # SobiranIA · v0.8.0-rc.5
 
-Candidat de correcció acotada del visor incrustat del segon Space. RC.4 validada al PILOT i transferida als dos entorns privats; la prova de fum de SobiranIA ha detectat un bloqueig d'emmarcat. RC.5 requereix revalidació pròpia i no està desplegada ni aprovada per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
+**Primera pre-release tècnica publicada el 13/12/2026:** [v0.8.0-rc.5 — Technical Preview](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5), immutable, commit `ccf74f5581bfaa3c154c5df60b8739b6fc29cf67`. El paquet original i el checksum estan disponibles als assets de la release. RC.5 corregeix el bloqueig del visor dels dos Spaces i ha superat les nou validacions de CI (373 proves unitàries), amb acceptació funcional dins l'abast documentat. Els dos Spaces continuen privats; no és una release estable ni un servei públic. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
+
+[Descarrega el paquet verificat](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/sobirania-v0.8.0-rc.5.zip) · [SHA256SUMS](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/SHA256SUMS.txt) · [Notes i limitacions](docs/NOTES_PRERELEASE_RC5.md).
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -41,8 +43,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.8.0-rc.3 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.8.0-rc.3
+docker build -t sobirania:0.8.0-rc.5 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.8.0-rc.5
 ```
 
 El Dockerfile està preparat per a proves de pilot, amb Lingua, usuari no root i motor generatiu desactivat. La validació Docker es fa en un workflow específic; no implica desplegament públic. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -99,7 +101,7 @@ Controls de frontera HTTP, concurrència acotada i mode documental estricte conf
 
 ## Pilot privat
 
-El pilot privat v0.8.0-rc.2 està desplegat a Hugging Face CPU Basic, sense GPU ni motor generatiu; la consulta documental real ha estat confirmada. La RC.3 no hi està desplegada ni autoritzada; l'acceptació completa allotjada continua pendent. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
+Els dos Spaces SobiranIA-PILOT i SobiranIA tenen la RC.5 desplegada privadament a Hugging Face amb CPU Basic, sense GPU ni motor generatiu habilitat. Acceptació funcional prevista i prova de fum completades; limitació lingüística residual documentada. GitHub és la font de veritat. Vegeu [entorns](docs/ENTORNS_SOBIRANIA.md), [acta RC.5](docs/TRANSFERENCIA_PRIVADA_RC5.md) i [decisió d'exposició](docs/DECISIO_EXPOSICIO_RC5.md). Les revisions independents, la informació de privacitat i les garanties operatives del proveïdor continuen pendents. No és un servei públic ni institucional.
 
 La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
 
@@ -135,7 +137,7 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 
 [Paquet candidat verificable](docs/DISTRIBUCIO.md): manifest SHA-256, verificació contra commit font i procediment de reversió. No és un desplegament automàtic.
 
-[Contracte d'API experimental](docs/INTEROPERABILITAT.md): GET `/api/contracte`, catàleg JSON versionat. El candidat 0.7.0-rc.1 resta identificat al commit 5332af16f3cd4006e483164a19e7b4d9aabdd291. Aquesta nova branca de desenvolupament a main no està distribuïda.
+[Contracte d'API experimental](docs/INTEROPERABILITAT.md): GET `/api/contracte`, catàleg JSON versionat. El candidat 0.7.0-rc.1 resta identificat al commit 5332af16f3cd4006e483164a19e7b4d9aabdd291. Aquest és un antecedent històric; la distribució actual correspon a la pre-release RC.5.
 
 [Client Python local](docs/INTEROPERABILITAT.md#client-python-local): descoberta compatible, consulta documental i expedients via loopback, sense dependències noves. No és un client per a l'Space allotjat.
 

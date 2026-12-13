@@ -1,6 +1,6 @@
 # Comunicació responsable de vulnerabilitats
 
-SobiranIA és un projecte cívic independent en desenvolupament. El repositori és de codi obert; el pilot allotjat continua privat. La versió candidata no és una distribució pública aprovada.
+SobiranIA és un projecte cívic independent en desenvolupament. El repositori és de codi obert; el pilot allotjat continua privat. La pre-release tècnica de codi font RC.5 està publicada; això no autoritza proves sobre els Spaces ni acredita una release estable.
 
 ## Comunicació
 
