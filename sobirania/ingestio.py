@@ -52,15 +52,19 @@ def metadades(raw,id):
         return xs[0].text.strip()
     if camp("identificador")!=id:raise ValueError("Identificador de font inconsistent.")
     actualitzacio=camp("fecha_actualizacion")
-    # Accepta els formats de data/data-hora documentals sense atribuir-hi zona horària.
-    if not re.fullmatch(r"\d{8}(?:\d{6})?|\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})?)?",actualitzacio):
+    # Format UTC documentat a API consolidada 2.2.1, no confondre amb publicació.
+    if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z",actualitzacio):
         raise ValueError("Data d'actualització inesperada.")
-    if actualitzacio.isdigit():
-        datetime.strptime(actualitzacio,"%Y%m%d" if len(actualitzacio)==8 else "%Y%m%d%H%M%S")
-    else:datetime.fromisoformat(actualitzacio.replace("Z","+00:00"))
+    datetime.strptime(actualitzacio,"%Y%m%dT%H%M%SZ")
     estat=camp("estado_consolidacion").casefold()
     if estat not in ("finalizado","desactualizado"):raise ValueError("Estat de consolidació inesperat.")
-    return {"identificador":id,"data_actualitzacio_original":actualitzacio,"estat_consolidacio_original":estat}
+    senyals={}
+    for k in ("estatus_derogacion","estatus_anulacion","vigencia_agotada"):
+        v=camp(k)
+        if v not in ("S","N"):raise ValueError("Indicador d'estat jurídic inesperat.")
+        senyals[k]=v
+    return {"identificador":id,"data_actualitzacio_original":actualitzacio,
+            "estat_consolidacio_original":estat,"senyals_font":senyals}
 
 def obre(path):
     c=sqlite3.connect(path,timeout=5,isolation_level=None)

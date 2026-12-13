@@ -11,3 +11,7 @@ Manteniment local: `python -m sobirania.ingestio --db quarantena/boe.sqlite3` mo
 ## Resultat de prevalidació
 
 Execució 49131487741: totes dues peticions han acabat amb error_captura i zero captures vàlides; no es pot atribuir la causa a l'API o a l'esquema amb el diagnòstic inicial. Es distingeixen les fases http (codi), connexió, contracte de transport, XML, validació i magatzem sense imprimir cossos ni excepcions externes. El workflow queda exclusivament manual i no es repeteixen peticions en aquesta revisió. No es declara cap ingestió real satisfactòria. La base temporal s'ha eliminat al final de la prova.
+
+## Correcció del contracte oficial
+
+Contrast amb la documentació tècnica del 2/09/2025, apartat 2.2.1, pàgines 9–10: https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf . L'exemple de data UTC inclou T i Z (AAAAMMDDTHHmmssZ), que la primera implementació rebutjava. El parser adopta aquest format exacte i valida calendari i hora. També exigeix els tres indicadors obligatoris S/N de derogació, anul·lació i vigència esgotada. Es conserven com a senyals declarats per la font, no es dedueix vigència de l'estat de consolidació. No es modifica el corpus registrat. Les mostres de prova són sintètiques. Aquest defecte és reproduïble però no acredita que fos la causa de les dues fallades reals: encara no hem vist els XML rebuts. No es repeteix la petició BOE dins de les 24 h següents a la prova anterior. El contracte real continua pendent.
