@@ -1,0 +1,102 @@
+name: Laboratori integritat de dependències RC.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lab-pip-integritat.yml'
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ESCANER: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 074d5d3573f2ca6f475a49a70ac0083a447309ba
+      - name: Prepara la variant amb hashes verificats
+        run: |
+          set -eu
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("Dockerfile").read_text()
+          old="RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements-generatiu.txt"
+          assert s.count(old)==1
+          new=("RUN printf '%s\\n' 'pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb' > /tmp/pip-lock.txt"
+               " && python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes --no-deps -r /tmp/pip-lock.txt"
+               " && printf '%s\\n' 'lingua-language-detector==2.2.0 --hash=sha256:362fbbc21da68c778f3521f42309d1ed6f54d4bd554a5701bf165419be9cc64b --hash=sha256:cd54fe6505b671c0d1e33bf0436e8e9308e8802112eb5ba6fb37d2c5459ab685' > /tmp/lingua-lock.txt"
+               " && python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes --no-deps -r /tmp/lingua-lock.txt"
+               " && python -m pip check && rm /tmp/pip-lock.txt /tmp/lingua-lock.txt")
+          Path("Dockerfile.pip.lab").write_text(s.replace(old,new))
+          PY
+      - name: Reconstrucció i inventari efectiu
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/auditoria"
+          git rev-parse HEAD > "$RUNNER_TEMP/auditoria/commit.txt"
+          docker build -f Dockerfile.pip.lab -t sobirania-auditoria:prova .
+          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova | tee "$RUNNER_TEMP/auditoria/imatge-id.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova cat /etc/os-release > "$RUNNER_TEMP/auditoria/os-release.txt"
+          grep -qx 'ID=alpine' "$RUNNER_TEMP/auditoria/os-release.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova apk --no-network info -v > "$RUNNER_TEMP/auditoria/sistema.txt"
+          docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
+      - name: Escaneig sense socket Docker
+        run: |
+          set -eu
+          docker pull "$ESCANER"
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          chmod 700 "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/auditoria"
+          chmod 644 "$RUNNER_TEMP/imatge-sobirania.tar"
+          escaneja() {
+            docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
+          }
+          escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
+          escaneja --format cyclonedx --output /sortida/sbom.cdx.json
+          docker run --rm --network none --cap-drop ALL "$ESCANER" --version
+          resultat=0
+          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria" || resultat=$?
+          test -s "$RUNNER_TEMP/auditoria/resum.json"
+          python lab/compara_risc.py "$RUNNER_TEMP/auditoria"
+          exit "$resultat"
+      - name: Verifica versió i troballes residuals
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"auditoria"
+          p=json.loads((d/"python.json").read_text())
+          assert any(x["name"]=="pip" and x["version"]=="26.3.1" for x in p)
+          v=json.loads((d/"vulnerabilitats.json").read_text())
+          rows=[{k:x.get(k) for k in ("VulnerabilityID","PkgName","InstalledVersion","FixedVersion","Severity")} for r in v["Results"] for x in r.get("Vulnerabilities") or []]
+          print(json.dumps({"troballes":rows,"total":len(rows)},ensure_ascii=False))
+          assert not any(x["PkgName"]=="pip" for x in rows), "Troballes pip residuals"
+          PY
+      - name: Bateria Guardian del contenidor alternatiu
+        run: |
+          set -eu
+          docker run -d --name sobirania-pip-lab --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-auditoria:prova
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --max-time 3 http://127.0.0.1:17860/api/estat
+          python lab/acceptacio_pilot.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-integritat-pip
+          path: |
+            ${{ runner.temp }}/auditoria/
+            Dockerfile.pip.lab
+            resultats-acceptacio-pilot.json
+          retention-days: 7
+          if-no-files-found: warn
+      - if: always()
+        run: |
+          docker rm -f sobirania-pip-lab || true
+          rm -f "$RUNNER_TEMP/imatge-sobirania.tar"
