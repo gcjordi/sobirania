@@ -113,6 +113,17 @@ def comprova(browser,amplada,alcada):
         f("resultat-agent").get_by_role("button",name="Obre el simulador: Deute, interessos i inflació",exact=True).click()
         expect(f("laboratori-fiscal").get_by_role("heading",name="Deute, interessos i inflació",exact=True)).to_be_focused()
         if abans is not None:assert f("fiscal-base-deute").input_value()==abans
+        expect(f("exp-pregunta").locator("option")).to_have_count(20)
+        f("exp-pregunta").select_option("acces-edat")
+        f("crea-expedient").click()
+        expect(f("resultat-expedient")).to_contain_text("Expedient calculat")
+        with page.expect_download() as info:
+            f("exporta-expedient").click()
+        fitxer=info.value.path()
+        f("fitxer-expedient").set_input_files(str(fitxer))
+        f("verifica-expedient").click()
+        expect(f("resultat-expedient")).to_contain_text("Resultats reproduïts")
+        expect(f("resultat-expedient")).to_contain_text("Referències documentals coincidents")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.

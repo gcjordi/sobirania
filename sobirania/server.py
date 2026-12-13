@@ -16,6 +16,7 @@ from .integrat import simula_integrat, exemple_integrat
 from .coneixement import cerca as cerca_revisada, estat as estat_revisat
 from .cobertura import guia, respon as respon_guia
 from .registre import estat as estat_edicio, IntegritatError
+from .expedients import crea as crea_expedient, verifica_expedient
 from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS, Limitador, emmarcat_pilot
 WEB = Path(__file__).resolve().parent.parent/'web'
 
@@ -103,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
         limitador=getattr(self.server,'limitador',None)
         if limitador is not None and not limitador.admet():
             return self.reply(429,{'error':'Límit global de peticions. Torna-ho a provar més tard.'})
-        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula','/api/coneixement/cerca','/api/coneixement/guia/respon'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula','/api/coneixement/cerca','/api/coneixement/guia/respon','/api/expedients/crea','/api/expedients/verifica'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=mida_cos(self.headers)
         except ValueError: return self.reply(400,{'error':'Longitud o transport incorrectes.'})
@@ -128,6 +129,8 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/coneixement/guia/respon':
                 if set(data)!={'id'}: raise ValueError('Cal seleccionar una pregunta de la guia.')
                 result=respon_guia(data['id'])
+            elif self.path=='/api/expedients/crea': result=crea_expedient(data)
+            elif self.path=='/api/expedients/verifica': result=verifica_expedient(data)
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
         except IntegritatError: self.reply(503,{'error':'El corpus necessita una revisió documental.'})

@@ -210,3 +210,16 @@ class TestHTTP(unittest.TestCase):
             self.assertTrue(x['evidencies']['fitxes'])
             self.assertEqual(x['evidencies']['edicio'],2)
             self.assertTrue(all(f['modul']=='govern' for f in x['evidencies']['fitxes']))
+
+    def test_expedient_reproduible(self):
+        from sobirania.fiscal import exemple_fiscal
+        with self.post('/api/expedients/crea',{'models':[{'id':'fiscal','peticio':exemple_fiscal()}],'preguntes':['acces-edat']}) as r:
+            x=json.load(r)
+        with self.post('/api/expedients/verifica',x['expedient']) as r:
+            v=json.load(r)
+            self.assertTrue(v['resultats_reproduits'])
+            self.assertEqual(v['documentacio'],'coincident')
+        x['expedient']['sha256_expedient']='0'*64
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/expedients/verifica',x['expedient'])
+        self.assertEqual(e.exception.code,400)

@@ -433,3 +433,55 @@ $('form-guia').addEventListener('submit',async e=>{
         out.textContent='Edició documental '+r.edicio+' · Integritat interna verificada · '+r.fitxes+' fitxes i '+r.preguntes+' preguntes. SHA-256: '+r.sha256_manifest+'. '+r.avis;
     }catch(e){out.textContent='No s’ha pogut verificar l’edició documental.';}
 })();
+
+let darrerExpedient=null,darrersResultatsExp=null,ocupatExp=false;
+const outExp=$('resultat-expedient'),fitxerExp=$('fitxer-expedient');
+function estatExp(){
+    $('exporta-expedient').disabled=ocupatExp||!darrerExpedient;
+    $('exporta-resultats-exp').disabled=ocupatExp||!darrersResultatsExp;
+    $('verifica-expedient').disabled=ocupatExp||!fitxerExp.files.length;
+    $('crea-expedient').disabled=ocupatExp;
+}
+function iniciaExp(){ocupatExp=true;darrerExpedient=null;darrersResultatsExp=null;estatExp();}
+function baixaExp(x,nom){
+    const u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=u;a.download=nom;a.click();URL.revokeObjectURL(u);
+}
+$('exporta-expedient').addEventListener('click',()=>{if(darrerExpedient)baixaExp(darrerExpedient,'sobirania-expedient.json');});
+$('exporta-resultats-exp').addEventListener('click',()=>{if(darrersResultatsExp)baixaExp(darrersResultatsExp,'sobirania-resultats-recalculats.json');});
+fitxerExp.addEventListener('change',estatExp);
+(async ()=>{
+    try{
+        for(const p of (await api('/api/coneixement/guia')).preguntes){
+            const o=node('option',p.pregunta);o.value=p.id;$('exp-pregunta').append(o);
+        }
+    }catch(e){outExp.textContent='Referències documentals no disponibles.';}
+    estatExp();
+})();
+$('form-expedient').addEventListener('submit',async e=>{
+    e.preventDefault();if(ocupatExp)return;
+    iniciaExp();outExp.textContent='Recalculant els models seleccionats...';
+    try{
+        const lectors={plurianual:llegeixPluri,fiscal:llegeixFiscal,demografia:llegeixDemo,integrat:llegeixIntegrat};
+        const models=Array.from($('form-expedient').querySelectorAll('input:checked'),i=>({id:i.value,peticio:lectors[i.value]()}));
+        const p=$('exp-pregunta').value;
+        const r=await api('/api/expedients/crea',{models,preguntes:p?[p]:[]});
+        darrerExpedient=r.expedient;darrersResultatsExp=r.resultats;
+        outExp.replaceChildren(node('h3','Expedient calculat'),node('p',r.expedient.models.length+' models · Edició documental '+r.expedient.documentacio.edicio),node('p','SHA-256: '+r.expedient.sha256_expedient),node('p',r.avis));
+    }catch(e){outExp.textContent='No s’ha pogut crear l’expedient. Revisa els formularis i la selecció.';}
+    finally{ocupatExp=false;estatExp();}
+});
+$('verifica-expedient').addEventListener('click',async ()=>{
+    if(ocupatExp||!fitxerExp.files.length)return;
+    const f=fitxerExp.files[0];iniciaExp();outExp.textContent='Verificant l’expedient...';
+    try{
+        if(f.size<1||f.size>8192)throw Error('Mida incorrecta.');
+        const resp=await fetch('/api/expedients/verifica',{method:'POST',headers:{'Content-Type':'application/json'},body:f});
+        const r=await resp.json();if(!resp.ok)throw Error('Expedient no vàlid.');
+        const labels={coincident:'Referències documentals coincidents',edicio_diferent:'Edició documental diferent; no es verifica la referència històrica',referencies_discrepants:'Referències documentals discrepants'};
+        outExp.replaceChildren(node('h3',r.resultats_reproduits?'Resultats reproduïts':'Resultats discrepants'),node('p',labels[r.documentacio]||'Estat documental desconegut'));
+        for(const m of r.models)outExp.append(node('p',m.id+' · '+(m.coincident?'Coincident':'Discrepant')));
+        outExp.append(node('p',r.avis));darrersResultatsExp=r.resultats;
+    }catch(e){outExp.textContent='Expedient no vàlid o no verificable.';}
+    finally{ocupatExp=false;estatExp();}
+});
