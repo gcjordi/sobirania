@@ -16,3 +16,5 @@ Text de notes proposat: SobiranIA és una iniciativa cívica independent i de co
 No es crea tag ni release, ni s'obre cap Space. No s'inicia cap altra fase de desenvolupament.
 
 Configuració administrativa B5 dels dos Spaces comprovada per captures i contrast API, sense canvis; vegeu l'actualització de [LLANCAMENT.md](LLANCAMENT.md). Resten controls del proveïdor i revisions independents, no cal repetir Settings. Decisió de pre-release tècnica separada de l'exposició i release estable.
+
+Pre-release tècnica autoritzada explícitament pel titular. [Preparació i procediment](PUBLICACIO_PRERELEASE_RC5.md), [notes de release](NOTES_PRERELEASE_RC5.md). Paquet original verificat i branca fixada al commit exacte. Tag i release encara no creats. Ambdós Spaces privats, sense canvis.
