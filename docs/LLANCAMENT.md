@@ -71,3 +71,26 @@ Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent a
 ## Actualització de portes RC.3 — 13/12/2026
 
 [Preflight RC.3](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/PREFLIGHT_RC_080_3.md): candidat be64fe3bfd99358646d98d03a4845191155b8f28, nou workflows superats, 361 proves, Guardian 19/19, 41 components SBOM i zero troballes en Trivy sense exclusions en la reconstrucció CI. [Transferència privada RC.3](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md): autoritzada explícitament i executada, 81/81 fitxers font coincidents amb el commit, PILOT privat CPU Basic RUNNING i consulta documental real confirmada per captura de l'operador. El número de versió no és visible a la captura però el commit allotjat es verifica per API. No s'ha verificat la totalitat de fluxos allotjats, la imatge allotjada, les variables efectives o els controls de proveïdor. Resten pendents la revisió humana completa d'accessibilitat, la revisió jurídica independent, privacitat i operació, permisos a tercers i autorització de distribució estable/exposició. No es declara release estable ni s'obre el Space.
+
+## Estat vigent de les portes — RC.5 (13/12/2026)
+
+Aquesta taula actualitza els estats històrics anteriors; no rebaixa cap criteri obligatori per a distribució estable o exposició. [Tancament RC.5](TANCAMENT_RC5.md), [preflight](PREFLIGHT_RC_080_5.md) i [acceptació](TRANSFERENCIA_PRIVADA_RC5.md). Candidat font ccf74f5581bfaa3c154c5df60b8739b6fc29cf67. Últim nucli documental 49166664038 success. Ambdós Spaces RUNNING, privats, CPU Basic, sense canvi de permisos ni recursos.
+
+| Porta | Disposició actual |
+|---|---|
+| Codi, corpus, càlculs i expedients | Superada en CI RC.5: 373 proves, manifest edició 2 i paquet verificat |
+| Docker, navegador i Guardian | Superada en CI RC.5: 9/9 workflows, 19/19 grups Guardian; no certificació d'entorn allotjat |
+| Dependències | Superada en reconstrucció CI RC.5: 0 troballes totes severitats, sense exclusions; no garantia d'absència de vulnerabilitats ni auditoria HF |
+| Allotjament funcional | Acceptació prevista superada (B1–B4 del PILOT, regressions RC.4/RC.5 i prova de fum SobiranIA); 86/86 fitxers coincidents en la promoció. Generatiu desactivat visible al segon Space. Fals negatiu lingüístic i descàrrega fiscal allotjada no inspeccionada documentats |
+| Configuració operativa B5 | Parcial: private, CPU Basic, RUNNING i generatiu desactivat visibles/verificats. Resten comprovació de Settings, accessos, variables/secrets (sense valors), proxy/TLS, limitació i condicions efectives del proveïdor |
+| Accessibilitat | Proves automatitzades superades; revisió humana independent pendent |
+| Revisió editorial | Contrast assistit i corpus intacte; revisió jurídica independent pendent |
+| Transparència i privacitat | Nota tècnica disponible; revisió jurídica, identificació de responsable/contacte, retenció i ubicació/contracte del proveïdor pendents |
+| Governança GitHub | Decisió administrativa registrada i rulesets verificats; no auditoria exhaustiva d'Apps. No canviar els permisos autoritzats |
+| Autorització de distribució | Només promoció privada RC.5 executada. Release estable i exposició no autoritzades. API de releases: 0 release(s) en la consulta |
+
+## Següent decisió
+
+No repetir proves funcionals ni crear un altre candidat si no hi ha incidència concreta. Primer completar inspecció de Settings amb el titular; no cal lliurar cap valor de secret. Preparar les revisions independents i aclarir condicions de privacitat amb el proveïdor segons el dossier existent. Les accions de creació de release i canvi de visibilitat no estan disponibles al connector actual.
+
+Es proposa, separadament, una pre-release tècnica de codi font RC.5 (no estable, sense obrir els Spaces ni declarar superades les revisions). El titular ha d'aprovar-ne expressament l'abast. L'artefacte temporal del paquet és [16697810944](https://github.com/gcjordi/sobirania/actions/runs/49165345031/artifacts/16697810944), caducitat indicada 2026-12-20T21:20:17Z, expired=false. Si caduca, reproduir el paquet amb el commit fixat i verificar SHA-256 interior abans d'adjuntar-lo. No confondre amb ZIP automàtic de font. Vegeu notes i hashes a TANCAMENT_RC5.md. No s'ha creat cap release ni canviat visibilitat.
