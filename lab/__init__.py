@@ -1,0 +1,1 @@
+"""Laboratori de SobiranIA."""

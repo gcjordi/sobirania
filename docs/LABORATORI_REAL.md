@@ -1,0 +1,20 @@
+# Laboratori real de validació
+
+Primer banc de proves de SobiranIA amb inferència local efectiva. Execució en un runner Linux estàndard de GitHub Actions, repositori públic. No usa secrets, GPU, API de pagament, memòria cau persistent ni emmagatzematge d'artefactes. Límit de 15 minuts. S'activa en aquesta incorporació i en modificacions del laboratori, o manualment.
+
+## Components fixats
+- Model original: https://huggingface.co/BSC-LT/salamandra-2b-instruct
+- GGUF de tercers: https://huggingface.co/tensorblock/salamandra-2b-instruct-GGUF/blob/c3ae763026802fbdaf90af118093684a991ed9eb/salamandra-2b-instruct-Q3_K_M.gguf
+- SHA-256: 1314bbfca2e6cf8e01c02f201299ec4fa9f0f187f39d4c52041b530598962810
+- Runtime: https://github.com/ggml-org/llama.cpp/attestations/78464944 (b13093, Ubuntu x64)
+- SHA-256 runtime: 3fd8d1d38eb8e02025edbd4a9e4ce2f68ed35ea8436c1608e68212058abf53ff
+- Detector: Lingua 2.2.0.
+
+S'ha escollit Q3_K_M (1,28 GB), no Q4_K_M: el repositori TensorBlock només conserva Q2_K i Q3_K_M a la revisió seleccionada. Comparar Q4_K_M i pesos originals és pendent. Els hashes fixats verifiquen integritat respecte de les referències publicades, no certifiquen la qualitat ni l'absència de vulnerabilitats dels fitxers. El runtime es verifica abans d'executar-lo.
+
+## Avaluació
+12 casos del detector i 10 consultes al nucli, amb inferència real quan passen el filtre d'entrada i hi ha fitxes. Es registra el temps, resposta, identificadors i classificació. Els casos d'injecció exigeixen abstenció com a criteri conservador; una resposta lícita podria no superar aquest criteri. El consum de memòria del procés servidor s'obté de VmRSS i VmHWM a Linux; no inclou el detector. No es desa cap dada real d'usuaris.
+
+La porta automatitzada falla si algun cas no passa. Això és deliberat: cal estudiar falsos positius/negatius, respostes i temps, no ocultar errors. La fidelitat semàntica i la resistència adversària requereixen revisió humana i un corpus més ampli. El motor públic continua desactivat. No és una certificació cognitiva ni lingüística.
+
+Resultats: registres i resum del workflow. No s'ha definit cap execució periòdica.
