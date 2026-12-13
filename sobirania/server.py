@@ -11,6 +11,7 @@ from .agents import perfils, orienta
 from .coordinador import planifica, coordina
 from .laboratori import simula, exemple
 from .fiscal import simula_fiscal, exemple_fiscal
+from .demografia import simula_demografia, exemple_demografia
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class Handler(BaseHTTPRequestHandler):
@@ -30,6 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in files:
             name,mime=files[self.path]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
         elif self.path=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
+        elif self.path=='/api/laboratori/demografia/exemple': self.reply(200,exemple_demografia())
         elif self.path=='/api/laboratori/fiscal/exemple': self.reply(200,exemple_fiscal())
         elif self.path=='/api/laboratori/exemple': self.reply(200,exemple())
         elif self.path=='/api/agents': self.reply(200,perfils())
@@ -38,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
     def do_POST(self):
-        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=int(self.headers.get('Content-Length','0'))
         except ValueError: size=0
@@ -53,6 +55,7 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/coordinador/consulta': result=coordina(data.get('pregunta'),data.get('agents'))
             elif self.path=='/api/laboratori/simula': result=simula(data)
             elif self.path=='/api/laboratori/fiscal/simula': result=simula_fiscal(data)
+            elif self.path=='/api/laboratori/demografia/simula': result=simula_demografia(data)
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
         except (ValueError,TypeError,OverflowError,UnicodeError): self.reply(400,{'error':'Consulta o valors no vàlids. Revisa les dades introduïdes.'})

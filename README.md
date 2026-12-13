@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.4.1
+# SobiranIA · v0.4.2
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.4.1 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.4.1
+docker build -t sobirania:0.4.2 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.4.2
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -86,3 +86,5 @@ Cinc perfils deterministes amb encaminament automàtic o selecció explícita. G
 [Comparador plurianual fictici](docs/LABORATORI_PAIS.md): PIB nominal, població, ingressos, despesa, saldo i assignació sectorial; exportació JSON. GET /api/laboratori/exemple i POST /api/laboratori/simula. No és un bessó digital calibrat.
 
 [Model fiscal i sensibilitat](docs/FISCAL.md): GET /api/laboratori/fiscal/exemple i POST /api/laboratori/fiscal/simula. Escenaris ficticis, sense dades externes ni recomanacions.
+
+[Model demogràfic](docs/DEMOGRAFIA.md): GET /api/laboratori/demografia/exemple i POST /api/laboratori/demografia/simula. Quatre grups d'edat, natalitat, mortalitat, migració neta i dependència. Escenaris ficticis, no projeccions oficials.

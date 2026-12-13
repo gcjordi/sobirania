@@ -220,3 +220,58 @@ fiscalExport.addEventListener('click',()=>{
     const a=document.createElement('a');a.href=url;a.download='sobirania-fiscal-fictici.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 initFiscal();
+
+let darrerDemo=null;
+const demoOut=$('resultat-demo'),demoExport=$('exporta-demo');
+const grupsDemo=[['0_14','0–14 anys'],['15_64','15–64 anys'],['65_79','65–79 anys'],['80_mes','80 anys o més']];
+async function initDemo(){
+    try{
+        const x=await api('/api/laboratori/demografia/exemple'),div=$('camps-demo'),b=node('fieldset','');
+        b.append(node('legend','Població inicial fictícia'));
+        for(const [k,t] of grupsDemo)b.append(campPluri('demo-base-'+k,t,x.base[k],0,100000000,1));
+        b.append(campPluri('demo-anys','Horitzó (anys)',x.anys,1,30,1));div.append(b);
+        const cols=node('div','');cols.className='escenaris-pluri';
+        for(const a of ['a','b']){
+            const f=node('fieldset',''),h=x.escenaris[a];
+            f.append(node('legend','Escenari '+a.toUpperCase()),campPluri('demo-'+a+'-natalitat','Natalitat bruta (‰ de població)',h.natalitat_mil,0,100));
+            f.append(node('h4','Mortalitat anual (‰ del grup)'));
+            for(const [k,t] of grupsDemo)f.append(campPluri('demo-'+a+'-morts-'+k,t,h.mortalitat_mil[k],0,1000));
+            f.append(node('h4','Migració neta anual (persones)'));
+            for(const [k,t] of grupsDemo)f.append(campPluri('demo-'+a+'-migracio-'+k,t,h.migracio_neta[k],-1000000,1000000,1));
+            cols.append(f);
+        }
+        div.append(cols);$('calcula-demo').disabled=false;
+    }catch(e){demoOut.textContent='No s’ha pogut preparar la simulació demogràfica.';}
+}
+function llegeixDemo(){
+    const val=id=>$(id).valueAsNumber,escenaris={};
+    for(const a of ['a','b'])escenaris[a]={
+        natalitat_mil:val('demo-'+a+'-natalitat'),
+        mortalitat_mil:Object.fromEntries(grupsDemo.map(([k])=>[k,val('demo-'+a+'-morts-'+k)])),
+        migracio_neta:Object.fromEntries(grupsDemo.map(([k])=>[k,val('demo-'+a+'-migracio-'+k)]))};
+    return {base:Object.fromEntries(grupsDemo.map(([k])=>[k,val('demo-base-'+k)])),anys:val('demo-anys'),escenaris};
+}
+function mostraDemo(r){
+    const fmt=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2}),f=v=>v===null?'No definida':fmt.format(Number(v));
+    const a=r.resultats.a,b=r.resultats.b,af=a.at(-1),bf=b.at(-1),d=r.diferencia_final_b_menys_a;
+    const m=[['poblacio_total','Població total'],['percentatge_65_mes','Població de 65+ (%)'],['percentatge_80_mes','Població de 80+ (%)'],['dependencia_jove','Dependència jove (per 100 de 15–64)'],['dependencia_gran','Dependència gran (per 100 de 15–64)'],['dependencia_total','Dependència total (per 100 de 15–64)']];
+    demoOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
+        taulaPluri(['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
+        node('h4','Estructura final per edats'),taulaPluri(['Grup','A','B','B − A'],grupsDemo.map(([k,t])=>[t,f(af.grups[k]),f(bf.grups[k]),f(d.grups[k])])),
+        node('h4','Trajectòria de població'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.poblacio_total),f(b[i].poblacio_total)])));
+    for(const k of ['a','b'])demoOut.append(node('h4','Moviment anual — escenari '+k.toUpperCase()),taulaPluri(['Any','Naixements','Defuncions','Migració neta','Canvi total'],r.resultats[k].slice(1).map(x=>[x.any,f(x.nascuts),f(x.defuncions),f(x.migracio_neta),f(x.canvi_total)])));
+    demoOut.append(node('p','Diferències de percentatges i ràtios en punts. SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
+}
+$('form-demo').addEventListener('input',()=>{darrerDemo=null;demoExport.disabled=true;});
+$('form-demo').addEventListener('submit',async e=>{
+    e.preventDefault();darrerDemo=null;demoExport.disabled=true;$('calcula-demo').disabled=true;
+    const x=llegeixDemo(),sig=JSON.stringify(x);demoOut.textContent='Calculant els escenaris...';
+    try{const r=await api('/api/laboratori/demografia/simula',x);if(sig!==JSON.stringify(llegeixDemo())){demoOut.textContent='Hipòtesis modificades; torna a calcular.';return;}mostraDemo(r);darrerDemo=r;demoExport.disabled=false;}
+    catch(e){demoOut.textContent=e.message;}finally{$('calcula-demo').disabled=false;}
+});
+demoExport.addEventListener('click',()=>{
+    if(!darrerDemo)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(darrerDemo,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='sobirania-demografia-ficticia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+initDemo();

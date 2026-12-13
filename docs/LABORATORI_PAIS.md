@@ -25,3 +25,7 @@ GET /api/laboratori/exemple retorna hipòtesis fictícies modificables. POST /ap
 ## Ampliació v0.4.1
 
 Vegeu [FISCAL.md](FISCAL.md): model comptable independent amb deute, reserves, interessos, inflació i sensibilitat. El mètode pressupost-plurianual-1 no ha canviat.
+
+## Ampliació v0.4.2
+
+Vegeu [DEMOGRAFIA.md](DEMOGRAFIA.md): model demogràfic agregat independent amb fluxos anuals i dependència per edat. No modifica els mètodes previs.
