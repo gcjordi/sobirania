@@ -20,3 +20,7 @@ Flux actual: navegador → servidor HTTP → validació d'entrada → recuperado
 ## Criteris de sortida de la fase generativa
 
 Avaluar llengua en entrades i sortides (incloent textos curts, noms propis i atacs), fidelitat de citacions, abstenció, temps d'inferència i memòria. No anunciar un nivell de compliment sense evidència de proves. Els resultats han de distingir explícitament dades vigents, anàlisi, propostes i simulacions.
+
+## Actualització v0.2.0
+
+S'ha incorporat l'adaptador generatiu opcional: recuperació lèxica → control d'idioma → inferència HTTP local → validació estructural, de referències i d'idioma → síntesi experimental o abstenció. No s'ha mesurat encara la qualitat del model real.

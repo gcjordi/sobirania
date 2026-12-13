@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from . import __version__
 from .core import MODULS, FONTS, consulta, pressupost
+from .generatiu import genera, habilitat
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class Handler(BaseHTTPRequestHandler):
@@ -22,11 +23,11 @@ class Handler(BaseHTTPRequestHandler):
         files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
         if self.path in files:
             name,mime=files[self.path]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
-        elif self.path=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'moduls':MODULS,'fonts':len(FONTS)})
+        elif self.path=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
         elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
     def do_POST(self):
-        if self.path not in ('/api/consulta','/api/pressupost'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in ('/api/consulta','/api/pressupost','/api/genera'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=int(self.headers.get('Content-Length','0'))
         except ValueError: size=0
@@ -35,6 +36,7 @@ class Handler(BaseHTTPRequestHandler):
             data=json.loads(self.rfile.read(size))
             if not isinstance(data,dict): raise ValueError('Format de petició incorrecte.')
             if self.path=='/api/consulta': result=consulta(data.get('modul'),data.get('pregunta'))
+            elif self.path=='/api/genera': result=genera(data.get('modul'),data.get('pregunta'))
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
         except (ValueError,TypeError,OverflowError,UnicodeError): self.reply(400,{'error':'Consulta o valors no vàlids. Revisa les dades introduïdes.'})

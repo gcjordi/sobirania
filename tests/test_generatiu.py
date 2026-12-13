@@ -1,0 +1,66 @@
+import json, unittest
+from unittest.mock import patch, Mock
+from sobirania.generatiu import genera, LOCK, inferencia
+
+class TestGeneratiu(unittest.TestCase):
+    def setUp(self):
+        self.env=patch.dict("os.environ",{"SOBIRANIA_GENERATIU":"1"})
+        self.env.start(); self.addCleanup(self.env.stop)
+        self.model=Mock(return_value=json.dumps({"resposta":"Consulta els tràmits per crear una empresa.","fonts":["ciutadania-empresa"]}))
+    def run_model(self, pregunta="Com puc crear una empresa?", valida=lambda t:True):
+        return genera("ciutadania",pregunta,model=self.model,valida=valida)
+    def test_sintesi(self):
+        r=self.run_model()
+        self.assertEqual(r["tipus"],"síntesi experimental")
+        self.assertEqual(r["fonts"][0]["id"],"ciutadania-empresa")
+        self.assertIn("fitxes",self.model.call_args.args[0][1]["content"])
+    def test_desactivat(self):
+        with patch.dict("os.environ",{"SOBIRANIA_GENERATIU":"0"}):
+            self.assertEqual(self.run_model()["tipus"],"abstenció")
+        self.model.assert_not_called()
+    def test_llengua_entrada(self):
+        self.assertEqual(self.run_model(valida=lambda t:False)["tipus"],"abstenció")
+        self.model.assert_not_called()
+    def test_llengua_sortida(self):
+        self.assertEqual(self.run_model(valida=lambda t:t.startswith("Com"))["tipus"],"abstenció")
+    def test_sense_fonts(self):
+        self.assertEqual(self.run_model("Xilòfon marcià desconegut")["tipus"],"abstenció")
+        self.model.assert_not_called()
+    def test_font_inventada(self):
+        self.model.return_value='{"resposta":"Text en català de prova.","fonts":["inventada"]}'
+        self.assertEqual(self.run_model()["tipus"],"abstenció")
+    def test_json_invalid(self):
+        self.model.return_value="text lliure"
+        self.assertEqual(self.run_model()["tipus"],"abstenció")
+    def test_html(self):
+        self.model.return_value='{"resposta":"<b>Prova</b>","fonts":["ciutadania-empresa"]}'
+        self.assertEqual(self.run_model()["tipus"],"abstenció")
+    def test_error_model(self):
+        self.model.side_effect=TimeoutError("secret intern")
+        r=self.run_model()
+        self.assertEqual(r["tipus"],"abstenció")
+        self.assertNotIn("secret",r["resposta"])
+    def test_ocupat(self):
+        LOCK.acquire()
+        try: self.assertEqual(self.run_model()["tipus"],"abstenció")
+        finally: LOCK.release()
+        self.model.assert_not_called()
+    def test_duplicats(self):
+        self.model.return_value='{"resposta":"Text en català de prova.","fonts":["ciutadania-empresa","ciutadania-empresa"]}'
+        self.assertEqual(self.run_model()["tipus"],"abstenció")
+    def test_url_inventada(self):
+        self.model.return_value='{"resposta":"Consulta https://example.com","fonts":["ciutadania-empresa"]}'
+        self.assertEqual(self.run_model()["tipus"],"abstenció")
+    def test_detector_inaccessible(self):
+        def error(text): raise ImportError("No instal·lat")
+        self.assertEqual(self.run_model(valida=error)["tipus"],"abstenció")
+        self.model.assert_not_called()
+    def test_model_local(self):
+        with patch("sobirania.generatiu.build_opener") as opener:
+            resposta=opener.return_value.open.return_value.__enter__.return_value
+            resposta.read.return_value=b'{"choices":[{"message":{"content":"prova"}}]}'
+            self.assertEqual(inferencia([]),"prova")
+            req=opener.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url,"http://127.0.0.1:8080/v1/chat/completions")
+            self.assertEqual(opener.call_args.args[0].proxies,{})
+            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"],30)

@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.1.0
+# SobiranIA · v0.2.0
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -20,7 +20,11 @@ Infraestructura cognitiva oberta per explorar el disseny de la República Catala
 - API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
 - Execució local amb Python 3.11 o posterior, sense dependències externes.
 
-No és encara un assistent generatiu. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
+Inclou un adaptador generatiu local experimental, desactivat per defecte. Encara no s'ha validat amb un LLM real. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
+
+## Motor generatiu opcional
+
+Consulta [la guia de configuració i validació](docs/MOTOR_GENERATIU.md). El mode documental continua sense dependències externes. La síntesi requereix un servidor llama.cpp local i el detector de llengua opcional; els pesos no es distribueixen amb el codi.
 
 ## Execució local
 
@@ -35,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.1.0 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.1.0
+docker build -t sobirania:0.2.0 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.2.0
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -51,6 +55,7 @@ python -m unittest discover -s tests -v
 
 - `GET /api/estat`: versió, mòduls i estat real del motor.
 - `GET /api/fonts`: directori.
+- `POST /api/genera`: síntesi experimental (mateix cos que la consulta documental).
 - `POST /api/consulta`: `{"modul":"ciutadania","pregunta":"Com puc crear una empresa?"}`.
 - `POST /api/pressupost`: `{"pib":320000,"ingressos":85000,"despeses":82000}`.
 

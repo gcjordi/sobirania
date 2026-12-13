@@ -20,6 +20,10 @@ class TestHTTP(unittest.TestCase):
         with self.post('/api/consulta',{'modul':'dret','pregunta':'normativa'}) as r: self.assertTrue(json.load(r)['fonts'])
     def test_pressupost(self):
         with self.post('/api/pressupost',{'pib':100,'ingressos':20,'despeses':25}) as r: self.assertEqual(json.load(r)['saldo'],-5)
+    def test_genera_desactivat(self):
+        from unittest.mock import patch
+        with patch.dict('os.environ',{'SOBIRANIA_GENERATIU':'0'}):
+            with self.post('/api/genera',{'modul':'dret','pregunta':'Consulta sobre normativa catalana'}) as r: self.assertEqual(json.load(r)['tipus'],'abstenció')
     def test_400(self):
         with self.assertRaises(urllib.error.HTTPError) as e: self.post('/api/pressupost',{'pib':0,'ingressos':1,'despeses':2})
         self.assertEqual(e.exception.code,400)
