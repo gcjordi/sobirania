@@ -112,3 +112,7 @@ Publicada pel titular i verificada via API el 13/12/2026: prerelease=true, immut
 ## Decisió d'exposició RC.5
 
 [Informe de decisió pública](DECISIO_EXPOSICIO_RC5.md): revisió de documentació pública del proveïdor i requisits de privacitat, riscos residuals i opcions de distribució. El titular no vol contactar amb tercers ni sol·licitar auditories externes; no s'acrediten revisions independents. Distribució de codi publicada, exposició dels Spaces no autoritzada ni executada. Cal definir responsable i contacte efectiu i resoldre les condicions aplicables abans de l'exposició. No es modifica el candidat immutable ni s'afegeixen costos.
+
+## Identificació del responsable — 13/12/2026
+
+El titular confirma la titularitat personal i autoritza publicar el nom i contacte indicats a [Privacitat i transparència](AVIS_PRIVACITAT.md). Subcontrol d'identificació i designació de contacte completat; no s'ha enviat cap missatge ni comprovat el lliurament de correu. La informació és pública al repositori, no desplegada al visor. Resten base jurídica, rols/transferències, retenció, procediment de drets, garanties d'allotjament i disposició de les portes internes. No s'autoritza obertura del Space ni es declara conformitat. No es modifica el candidat immutable.

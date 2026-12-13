@@ -131,7 +131,7 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 
 [Accessibilitat](docs/ACCESSIBILITAT.md): navegació per teclat, estructura de taules i proves automatitzades parcials del candidat. No és una declaració de conformitat.
 
-[Privacitat i transparència](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). Notes de fase pilot; no acrediten compliment jurídic ni l'existència d'un canal privat operatiu.
+[Privacitat i transparència — responsable i contacte](docs/AVIS_PRIVACITAT.md) · [Nota tècnica de privacitat](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). El servei allotjat continua privat; la informació no acredita compliment jurídic.
 
 [Registre de risc residual](docs/RISC_RESIDUAL.md): evidència històrica i comparació de troballes de seguretat. No implica acceptació de risc.
 

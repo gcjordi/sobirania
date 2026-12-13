@@ -1,0 +1,25 @@
+# Privacitat i transparència — SobiranIA
+
+13/12/2026 · Informació del projecte i preparació de la demostració allotjada RC.5. La distribució del programari és pública; els dos Spaces continuen privats. Aquesta informació no acredita compliment jurídic ni autoritza l'obertura pública.
+
+## Responsable i contacte
+
+Jordi Garcia Castillón, persona física i responsable del projecte SobiranIA. Contacte de privacitat i exercici de drets: [info@jordigarcia.eu](mailto:info@jordigarcia.eu). Identitat i contacte facilitats expressament pel titular per a publicació. El projecte és una iniciativa cívica independent i no institucional. No es publica cap altra dada personal del responsable.
+
+## Finalitat i funcionament
+
+SobiranIA proporciona una demostració documental i computacional experimental i gratuïta. Les fitxes són orientatives i els escenaris són ficticis. No executa tràmits ni pren decisions administratives. L'aplicació no demana un compte propi, no implementa historial persistent de consultes ni analítica pròpia. La consulta de text lliure i el JSON d'expedients es processen al servidor del Space; en el perfil validat no s'envien a models d'IA externs. No introduïu dades personals, confidencials o secrets.
+
+Per reduir la comunicació de consultes a un servei allotjat, podeu [descarregar la pre-release RC.5](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5) i executar-la localment. En aquest cas l'operador de la vostra infraestructura controla les seves condicions de tractament.
+
+## Allotjament i destinataris
+
+Hugging Face allotja els Spaces i rep el trànsit necessari per prestar el servei. Pot tractar IP, dades de connexió, dispositiu i altres dades segons la seva [política de privacitat](https://huggingface.co/privacy). La ubicació del runtime, la retenció específica de logs i cossos HTTP, els destinataris/subencarregats i les garanties contractuals i de transferència aplicables al pla concret no estan acreditats. Les [regions del Hub](https://huggingface.co/docs/hub/storage-regions) no garanteixen una residència exclusiva a la UE per al compte personal. No es promet anonimat ni absència de registres del proveïdor.
+
+## Drets i contacte
+
+Podeu adreçar al contacte indicat sol·licituds d'accés, rectificació, supressió, limitació, oposició i, quan sigui aplicable, portabilitat. Podeu presentar una reclamació davant l'autoritat de protecció de dades competent, com ara l'[AEPD](https://www.aepd.es/). No publiqueu dades personals en issues o discussions. Per a vulnerabilitats utilitzeu preferentment el [canal de seguretat del repositori](https://github.com/gcjordi/sobirania/security). No es demana informació identificativa excessiva.
+
+## Condicions pendents abans d'exposició
+
+Cal concretar i documentar la base jurídica de cada tractament, els rols del proveïdor, destinataris i garanties internacionals, la retenció de comunicacions i el procediment efectiu de gestió de drets. No hi ha una política de retenció concreta de la bústia verificada; les dades de contacte s'han de limitar a la resposta, gestió de drets i obligacions aplicables. No s'infereix el consentiment pel simple ús de la demo. Els requisits de l'article 13 i altres articles aplicables del [RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) no queden satisfets només amb aquesta nota. Revisió independent no realitzada. Abans d'una eventual obertura, fer aquesta informació accessible des de la interfície i completar les condicions aplicables. Vegeu [nota tècnica](PRIVACITAT.md) i [decisió d'exposició](DECISIO_EXPOSICIO_RC5.md).

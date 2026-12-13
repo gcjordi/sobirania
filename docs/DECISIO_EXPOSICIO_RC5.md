@@ -39,3 +39,7 @@ Abans de considerar-lo avís de servei públic cal completar identitat del respo
 ## Decisió actual
 
 Conservar A i preparar B, sense contacte extern ni canvi de visibilitat. Les comprovacions tècniques i administratives previstes són suficients per tancar el desenvolupament, no per declarar compliment jurídic. Revisions independents ajornades per decisió del titular de no sol·licitar-les; no es donen per superades. El següent pas concret és identificar el responsable i canal de contacte que el titular vol utilitzar per a la demo i decidir l'abast públic després de revisar els riscos i requisits restants. No es genera RC.6 ni es fan més proves funcionals redundants. No s'incrementen costos.
+
+## Identificació del responsable — 13/12/2026
+
+El titular confirma la titularitat personal i autoritza publicar el nom i contacte indicats a [Privacitat i transparència](AVIS_PRIVACITAT.md). Subcontrol d'identificació i designació de contacte completat; no s'ha enviat cap missatge ni comprovat el lliurament de correu. La informació és pública al repositori, no desplegada al visor. Resten base jurídica, rols/transferències, retenció, procediment de drets, garanties d'allotjament i disposició de les portes internes. No s'autoritza obertura del Space ni es declara conformitat. No es modifica el candidat immutable.
