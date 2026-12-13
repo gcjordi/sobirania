@@ -1,10 +1,6 @@
 name: Prevalidació documental BOE
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/boe-preflight.yml'
 permissions:
   contents: read
 jobs:

@@ -41,3 +41,13 @@ class TestIngestio(unittest.TestCase):
         self.assertEqual(i.actualitza(self.c,ID,obte=lambda _:b"<error/>",ara=ARA)["resultat"],"error_captura")
         self.assertEqual(i.actualitza(self.c,ID,obte=lambda _:self.fail("No es pot repetir"),ara=ARA)["resultat"],"interval_o_limit")
         self.assertEqual(i.inventari(self.c)["captures"],[])
+
+    def test_diagnostic(self):
+        from urllib.error import HTTPError
+        def error_http(_):raise HTTPError(i.url_font(ID),503,"No disponible",{},None)
+        r=i.actualitza(self.c,ID,obte=error_http,ara=ARA)
+        self.assertEqual((r["fase"],r["estat_http"]),("http",503))
+        r=i.actualitza(self.c,ID,obte=lambda _:b"<incomplet",ara=ARA+timedelta(days=1))
+        self.assertEqual(r["fase"],"xml")
+        r=i.actualitza(self.c,ID,obte=lambda _:b"<error/>",ara=ARA+timedelta(days=2))
+        self.assertEqual(r["fase"],"validacio")

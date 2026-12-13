@@ -7,7 +7,7 @@ import sqlite3
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from xml.etree import ElementTree as ET
 from .coneixement import ORIGENS, carrega
 
@@ -118,9 +118,20 @@ def actualitza(c,id,*,obte=descarrega,ara=None):
     ara=ara or datetime.now(timezone.utc)
     if ara.utcoffset()!=timedelta(0):raise ValueError("Cal una data UTC.")
     if not reserva(c,id,ara):return {"norma":id,"resultat":"interval_o_limit"}
-    try:return {"norma":id,"resultat":incorpora(c,id,obte(id),ara)}
-    except (OSError,URLError,ValueError,TypeError,ET.ParseError,RecursionError):
-        return {"norma":id,"resultat":"error_captura"}
+    try:raw=obte(id)
+    except HTTPError as e:
+        return {"norma":id,"resultat":"error_captura","fase":"http","estat_http":e.code}
+    except (OSError,URLError):
+        return {"norma":id,"resultat":"error_captura","fase":"connexio"}
+    except (ValueError,TypeError):
+        return {"norma":id,"resultat":"error_captura","fase":"contracte_transport"}
+    try:return {"norma":id,"resultat":incorpora(c,id,raw,ara)}
+    except ET.ParseError:
+        return {"norma":id,"resultat":"error_captura","fase":"xml"}
+    except (ValueError,TypeError,RecursionError):
+        return {"norma":id,"resultat":"error_captura","fase":"validacio"}
+    except (OSError,sqlite3.Error):
+        return {"norma":id,"resultat":"error_captura","fase":"magatzem"}
 
 def main():
     p=argparse.ArgumentParser(description="Quarantena documental local")
