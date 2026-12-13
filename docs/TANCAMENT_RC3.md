@@ -45,3 +45,5 @@ A4: el titular prefereix conservar els accessos actuals de les eines autoritzade
 ## Acceptació del ZIP i B1
 
 [Acceptació ZIP 49160296415](https://github.com/gcjordi/sobirania/actions/runs/49160296415): success, paquet original RC.3 verificat i reconstruït a partir de la distribució sola, E2E a 320 px superat. Nucli 49160296562 superat. [Acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md): B1 verificat en HF per captura, guia del corpus revisat amb resposta, font i avisos esperats. Resta B2–B4 allotjats, B5 parcial i revisions independents C. Cap canvi operatiu ni d'accés. No es crea release ni es modifica la visibilitat.
+
+B2: recuperació documental amb perfil explícit confirmada a HF. Incidència UX registrada a TRANSFERENCIA_PRIVADA_RC3.md; la selecció automàtica demana àmbit manual i el missatge de les fitxes orientatives no distingeix prou bé el resultat del corpus revisat. Es preserva l'abstenció i no s'afirma que totes les consultes es resolguin automàticament. La incidència es manté oberta per a decisió de llançament. Cap canvi al runtime, permisos o visibilitat. B3/B4/B5 i revisions independents encara no completats.

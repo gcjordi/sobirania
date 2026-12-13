@@ -53,3 +53,7 @@ El titular ha decidit conservar les Apps ja autoritzades i els seus permisos act
 ## Acceptació B1 — 13/12/2026
 
 B1 superat per captura de l'operador: resposta esperada del corpus, font, data i advertiment de vigència no certificada. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). No cal repetir B1 ni la consulta documental anterior. B2–B4 continuen pendents en HF; B5 parcial (metadades i generatiu segons visor verificats, accés efectiu i proveïdor pendents). Les proves locals del ZIP a 320 px han passat; no substitueixen aquestes portes.
+
+## Acceptació B2
+
+Recuperació de fitxa revisada per agent jurídic explícit, font article 121 i avisos documentals esperats: verificada per captures. Selecció automàtica no resol l'àmbit d'aquesta pregunta; missatge de manca de fitxa original ambigu respecte del corpus revisat. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). Incidència de claredat i cobertura registrada, no tancada. No cal repetir B2. Resten B3/B4 i B5 parcial; revisions independents pendents.
