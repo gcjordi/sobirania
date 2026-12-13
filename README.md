@@ -1,2 +1,61 @@
-# sobirania
-Infraestructura oberta d'intel·ligència artificial per a la República Catalana digital. Tecnologia sobirana, segura i exclusivament en català.
+---
+title: SobiranIA
+emoji: 🧠
+colorFrom: blue
+colorTo: yellow
+sdk: docker
+app_port: 7860
+pinned: false
+license: agpl-3.0
+---
+# SobiranIA · v0.1.0
+
+Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
+
+## Què funciona ara
+
+- Interfície web adaptable en català, deu àmbits de navegació.
+- Nou mòduls amb recuperació lèxica de dotze fitxes orientatives locals i enllaços a les fonts originals.
+- Laboratori amb simulació pressupostària determinista (imports en milions d'euros).
+- API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
+- Execució local amb Python 3.11 o posterior, sense dependències externes.
+
+No és encara un assistent generatiu. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
+
+## Execució local
+
+Descomprimeix el paquet, obre una terminal dins de la carpeta i executa:
+
+```sh
+python -m sobirania.server
+```
+
+Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
+
+## Docker
+
+```sh
+docker build -t sobirania:0.1.0 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.1.0
+```
+
+El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
+
+## Proves
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+## API
+
+- `GET /api/estat`: versió, mòduls i estat real del motor.
+- `GET /api/fonts`: directori.
+- `POST /api/consulta`: `{"modul":"ciutadania","pregunta":"Com puc crear una empresa?"}`.
+- `POST /api/pressupost`: `{"pib":320000,"ingressos":85000,"despeses":82000}`.
+
+## Llicència
+
+GNU AGPL-3.0, versió 3 exclusivament (AGPL-3.0-only). Vegeu `LICENSE`. La llicència del codi no implica cap dret de reutilització del contingut de tercers enllaçat. El text jurídic original de la llicència es conserva en anglès.
+
+Vegeu també `docs/PRINCIPIS.md`, `docs/ARQUITECTURA.md` i `docs/SEGURETAT.md`.

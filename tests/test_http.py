@@ -1,0 +1,31 @@
+import unittest, threading, json, urllib.request, urllib.error
+from http.server import ThreadingHTTPServer
+from sobirania.server import Handler
+class TestHTTP(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.s=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+        cls.url='http://127.0.0.1:'+str(cls.s.server_port)
+        cls.t=threading.Thread(target=cls.s.serve_forever,daemon=True);cls.t.start()
+    @classmethod
+    def tearDownClass(cls): cls.s.shutdown();cls.s.server_close();cls.t.join()
+    def get(self,path): return urllib.request.urlopen(self.url+path,timeout=3)
+    def post(self,path,data): return urllib.request.urlopen(urllib.request.Request(self.url+path,data=json.dumps(data).encode(),headers={'Content-Type':'application/json'}),timeout=3)
+    def test_estat(self):
+        with self.get('/api/estat') as r: self.assertFalse(json.load(r)['llm'])
+    def test_web(self):
+        with self.get('/') as r:
+            self.assertIn(b'lang="ca"',r.read());self.assertIn("default-src 'self'",r.headers['Content-Security-Policy'])
+    def test_consulta(self):
+        with self.post('/api/consulta',{'modul':'dret','pregunta':'normativa'}) as r: self.assertTrue(json.load(r)['fonts'])
+    def test_pressupost(self):
+        with self.post('/api/pressupost',{'pib':100,'ingressos':20,'despeses':25}) as r: self.assertEqual(json.load(r)['saldo'],-5)
+    def test_400(self):
+        with self.assertRaises(urllib.error.HTTPError) as e: self.post('/api/pressupost',{'pib':0,'ingressos':1,'despeses':2})
+        self.assertEqual(e.exception.code,400)
+    def test_404(self):
+        with self.assertRaises(urllib.error.HTTPError) as e: self.get('/LICENSE')
+        self.assertEqual(e.exception.code,404)
+    def test_413(self):
+        with self.assertRaises(urllib.error.HTTPError) as e: self.post('/api/consulta',{'pregunta':'a'*9000})
+        self.assertEqual(e.exception.code,413)
