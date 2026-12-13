@@ -161,3 +161,16 @@ class TestHTTP(unittest.TestCase):
             self.assertEqual(r.headers.get_content_type(),'text/html')
             self.assertGreater(int(r.headers['Content-Length']),0)
             self.assertEqual(r.read(),b'')
+
+    def test_coneixement(self):
+        with self.get('/api/coneixement/estat') as r: self.assertEqual(json.load(r)['fitxes_revisades'],6)
+        with self.post('/api/coneixement/cerca',{'pregunta':'Com puc exercir el dret d’accés a informació pública?','modul':'govern'}) as r:
+            x=json.load(r)
+            self.assertTrue(x['fitxes'])
+            self.assertEqual(x['inferencies_llm'],0)
+    def test_coneixement_llengua(self):
+        from unittest.mock import patch
+        with patch.dict('os.environ',{'SOBIRANIA_CATALA_ESTRICTE':'1'}),patch('sobirania.guardian.catala',return_value=False):
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                self.post('/api/coneixement/cerca',{'pregunta':'Where can I find public information?'})
+            self.assertEqual(e.exception.code,422)

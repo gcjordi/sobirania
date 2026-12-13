@@ -78,6 +78,10 @@ def comprova(browser,amplada,alcada):
         assert x["altres_despeses_inicials_meur"]=="45900.00"
         f("int-educacio").fill("5500")
         expect(f("exporta-integrat")).to_be_disabled()
+        expect(f("estat-revisat")).to_contain_text("6 fitxes revisades")
+        f("pregunta-revisat").fill("Com puc exercir el dret d’accés a informació pública?")
+        f("form-revisat").get_by_role("button").click()
+        expect(f("resultat-revisat")).to_contain_text("Llei 19/2014")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.

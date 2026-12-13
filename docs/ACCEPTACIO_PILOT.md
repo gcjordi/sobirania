@@ -23,3 +23,5 @@ L'operador ha confirmat visualment el 13/12/2026 que el visor allotjat mostra la
 El laboratori real 49128132293 ha obtingut 12/12 proves lingüístiques, 12/13 casos del sistema (4/5 consultes positives), 0/2 abstencions adversàries sense filtre. Porta global no superada. El motor generatiu continua desactivat; no s'han rebaixat els criteris.
 
 S'incorpora lab/acceptacio_pilot.py i el workflow acceptacio-pilot.yml, amb 14 grups de proves HTTP de regressió sobre el contenidor local. Inclou rutes tancades, capçaleres, validació estructural, transport ambigu, català, aïllament, falsificació explícita en agents/coordinador, quarantena, simulació i limitació global. La prova de càrrega és estrictament local, acotada a 80 peticions o 5 segons, no una prova DDoS ni un test sobre el Space. El workflow només s'executa manualment o si es modifica la pròpia bateria; no es desplega codi nou. No és una auditoria externa o certificació.
+
+La bateria d'acceptació de seguretat 49128563991 i la regressió 49128564096 han superat les proves. La v0.6.0 és una nova revisió de desenvolupament; el pilot allotjat conserva v0.5.2 fins que se'n validi la distribució.

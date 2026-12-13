@@ -336,3 +336,22 @@ initIntegrat();
         out.textContent=s.catala_estricte_configurat?'Control lingüístic estricte configurat: escriu almenys quatre paraules en català. Si no es pot verificar la llengua, no s’executa la consulta.':'Mode local: el control lingüístic estricte documental no està activat.';
     }catch(e){out.textContent='No s’ha pogut comprovar el control lingüístic.';}
 })();
+
+(async ()=>{
+    try{const x=await api('/api/coneixement/estat');$('estat-revisat').textContent=x.fitxes_revisades+' fitxes revisades. '+x.avis;}
+    catch(e){$('estat-revisat').textContent='No s’ha pogut verificar el corpus revisat.';}
+})();
+$('form-revisat').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const out=$('resultat-revisat');out.textContent='Consultant les fitxes revisades...';
+    try{
+        const r=await api('/api/coneixement/cerca',{pregunta:$('pregunta-revisat').value,modul:$('modul-revisat').value});
+        out.replaceChildren(node('p',r.resposta));
+        for(const f of r.fitxes){
+            const a=node('article','');a.className='result';
+            a.append(node('h3',f.titol),node('p',f.text),link({titol:'Llei '+f.norma+' · article '+f.article,url:f.url}),node('p','Revisió: '+f.revisio+' · Vigència no certificada'));
+            out.append(a);
+        }
+        out.append(node('p',r.avis));
+    }catch(e){out.textContent=e.message;}
+});

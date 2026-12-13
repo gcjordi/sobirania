@@ -11,6 +11,7 @@ MAX_PROFUNDITAT=12
 MAX_NODES=1024
 LOCK_LLENGUA=threading.BoundedSemaphore(1)
 DOCUMENTALS={
+    "/api/coneixement/cerca":({"pregunta"},{"modul"}),
     "/api/consulta":({"modul","pregunta"},set()),
     "/api/genera":({"modul","pregunta"},set()),
     "/api/agents/consulta":({"pregunta"},{"agent"}),

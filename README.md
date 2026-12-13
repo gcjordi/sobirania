@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.5.2
+# SobiranIA · v0.6.0
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.5.2 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.5.2
+docker build -t sobirania:0.6.0 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.6.0
 ```
 
 El Dockerfile està preparat per a proves de pilot, amb Lingua, usuari no root i motor generatiu desactivat. La validació Docker es fa en un workflow específic; no implica desplegament públic. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -99,4 +99,6 @@ Controls de frontera HTTP, concurrència acotada i mode documental estricte conf
 
 El desplegament inicial està previst a Hugging Face CPU Basic, sense GPU ni motor generatiu. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
 
-La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
+La revisió v0.6.0 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
+
+[Corpus revisat](docs/CORPUS.md): sis resums normatius propis amb referències a articles, consulta local i empremta de contingut. No substitueix assessorament ni verifica vigència en directe.
