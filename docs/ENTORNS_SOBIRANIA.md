@@ -32,3 +32,7 @@ Autorització explícita del titular per als dos entorns privats en ordre. [Acta
 ## Segona fase RC.4
 
 Acceptació B2 al PILOT confirmada per captures. Promoció seqüencial autoritzada completada: PILOT 1fdc960cb517d08786b83887f913f721954baf00 i SobiranIA b885f5ae46b5986d4200f4a510c47c4bfc644e04, mateix paquet font e597bf4edfa8d9564454c0897f9b4721df3b2d1b, 85/85 fitxers idèntics. Estats RUNNING/RUNNING, privat i CPU Basic. [Acta RC.4](TRANSFERENCIA_PRIVADA_RC4.md). Prova de fum específica de SobiranIA i portes independents pendents. No es modifica l'exposició ni es crea release.
+
+## Tancament final
+
+[Dossier final RC.4](DOSSIER_LLANCAMENT_RC4.md): pla de prova de fum, B5, actes independents i esborrany de release. No s'inicia una nova versió ni s'autoritza cap exposició. Ambdós Spaces RUNNING, privats, CPU Basic. Nucli 49164667555 superat.
