@@ -7,3 +7,11 @@ Protocol de laboratori: una trama de longitud de quatre bytes big endian i objec
 Onze comprovacions: TLS mutu i signatura, absència de persistència en inspecció, client sense certificat, certificat emès per la CA però no fixat, servidor no fixat, trama excessiva, signatura alterada, clau documental aliena encara que autoritzada, absència de persistència després d'errors, repetició després de registre explícit i revocació. Les claus temporals no es publiquen; només es conserva el resultat de les proves. No s'acredita transport entre màquines reals, seguretat davant càrrega, expiració i rotació operatives, revocació de certificats TLS, frescor global ni resistència a una restauració antiga del registre. No es considera federació operativa.
 
 El workflow federacio-laboratori només s'activa per canvis propis o execució manual. Es manté la porta de dependències no superada. El laboratori queda exclòs del ZIP de distribució; no es canvia la versió del programa.
+
+## Resultat del primer laboratori
+
+Execució [49143633788](https://github.com/gcjordi/sobirania/actions/runs/49143633788): 11/11 grups superats, TLSv1.3 mutu i processos separats; nucli 49143633798 superat. [Artefacte](https://github.com/gcjordi/sobirania/actions/runs/49143633788/artifacts/16688442871).
+
+## Segon laboratori: contenidors independents
+
+Es prepara una xarxa Docker `--internal` sense ports publicats, dos contenidors no root amb arrel i muntatges de configuració només lectura i capabilities retirades. Cada contenidor només rep el seu certificat, clau TLS i materials necessaris; el receptor no rep la clau privada documental, ni l'emissor el registre del receptor. La CA privada es conserva només durant la preparació efímera. Reutilitza el certificat de laboratori amb SAN localhost, verificat amb aquest nom i empremta exacta; l'àlies receptor només resol l'adreça Docker. Sis transaccions: nominal, sense certificat, certificat alternatiu, signatura alterada, repetició i revocació. Comprova l'absència d'estat de recepció abans de confirmació explícita. L'operador registra i revoca en contenidors sense xarxa; les dades de recepció només s'escriuen en aquestes operacions. No es publica cap clau ni fitxer de configuració, només el resum. Encara pendent de validació. No és una prova entre hosts ni desplegament de producció. Es manté 0.8.0-dev.6.

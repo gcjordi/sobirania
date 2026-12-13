@@ -1,0 +1,32 @@
+name: Laboratori federació multinode Docker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/federacio-nodes.yml'
+      - 'lab/federacio_nodes.py'
+      - 'lab/federacio_nodes.sh'
+permissions:
+  contents: read
+jobs:
+  multinode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t sobirania-federacio:prova .
+      - run: bash -n lab/federacio_nodes.sh
+      - name: Proves multinode amb xarxa interna
+        run: |
+          set -o pipefail
+          bash lab/federacio_nodes.sh | tee resultats-multinode.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultat-federacio-multinode
+          path: resultats-multinode.txt
+          retention-days: 7
+          if-no-files-found: warn
