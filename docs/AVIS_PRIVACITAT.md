@@ -31,3 +31,7 @@ Verificat al fitxer web/index.html del commit immutable ccf74f5581bfaa3c154c5df6
 ## Continuïtat Docker i requisits restants
 
 El titular confirma conservar Docker. Vegeu [contrast del DPA i proposta operativa pròpia](DECISIO_EXPOSICIO_RC5.md). DPA públic localitzat, però aplicabilitat a PRO/Docker Spaces no acreditada. Bases i retenció pròpies proposades, no adoptades; procediment de drets preparat pendent d'implantació. No s'ha contactat amb tercers ni autoritzat l'obertura del Space. La pre-release immutable continua intacta.
+
+## Abast de la demostració pública prevista — 13/12/2026
+
+SobiranIA Online és una demostració tècnica experimental per conèixer i provar les funcionalitats amb consultes i escenaris ficticis. No està destinada a gestionar expedients reals, dades personals, dades sensibles ni informació confidencial. No és un servei institucional, assessorament jurídic ni sistema de producció. L'allotjament temporal a Hugging Face no implica garanties de residència exclusiva a la UE ni certificació de compliment normatiu; l'aplicabilitat de les garanties contractuals específiques al compte PRO no s'ha verificat independentment. El titular preveu una revisió de les condicions d'allotjament, seguretat i privacitat abans d'una ampliació de l'abast o de l'escala. L'execució local del programari continua disponible. Contacte de privacitat: info@jordigarcia.eu.

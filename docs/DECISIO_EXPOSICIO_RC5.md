@@ -76,3 +76,19 @@ Procediment proposat de drets: recepció al contacte publicat, registre privat m
 1. Comprovar si el compte PRO disposa d'un acord aplicable a Docker Spaces ja incorporat o descarregable des de la documentació contractual del compte, sense acceptar noves condicions ni contactar amb suport. No es coneix un menú específic de DPA en PRO.
 2. Si hi ha evidència, revisar cobertura del servei, rols, transferències, retenció i informació al visitant; completar l'acceptació operativa i la disposició de les portes internes, sense simular revisions independents.
 3. Si no hi ha evidència, mantenir l'allotjament HF privat i la distribució local pública. Alternativa coherent amb Docker: avaluar, sense contractació ni desplegament automàtic, un allotjament existent que acrediti DPA, transferències i costos; requereix decisió separada. No reiterar la mateixa cerca ni declarar resolt el bloqueig per aprovació del risc.
+
+
+## Decisió del titular: demostració pública limitada — 13/12/2026
+
+El titular autoritza avançar amb l'obertura pública de SobiranIA RC.5 a Hugging Face com a demostració tècnica experimental per a persones interessades i administracions que vulguin conèixer i provar el programari. No és un servei de producció, ni una eina per tramitar casos reals, ni una infraestructura institucional. PILOT permanentment privat. Es manté Docker, CPU Basic, generatiu desactivat, zero costos addicionals i cap contacte extern. En una futura fase d'escalat es preveu migrar a una infraestructura amb condicions adequades a l'abast i reavaluar operació, privacitat i seguretat abans del canvi.
+
+El titular decideix deixar de cercar evidències contractuals en aquesta fase i operar sota la seva presumpció de compliment del contracte aplicable. Es registra com a hipòtesi del titular, no com a fet verificat, certificació, dictamen jurídic, DPA signat o garantia de residència europea. No s'han acreditat la cobertura contractual de PRO, les transferències concretes ni la retenció del proveïdor. La decisió operativa modifica la porta interna d'autorització només per a aquesta demostració acotada; no elimina obligacions legals aplicables, ni dona per superades les revisions independents, ni autoritza una release estable. Si es coneix una incompatibilitat contractual, un incident amb dades o una regressió de seguretat, suspendre l'exposició i tornar a Private. No tractar casos reals ni dades personals; l'avís no és garantia que no se'n puguin introduir accidentalment. El responsable ha de gestionar incidències i drets conforme a les obligacions aplicables.
+
+### Execució i comprovació posterior
+
+- Canviar exclusivament gcjordi/SobiranIA de Private a Public a https://huggingface.co/spaces/gcjordi/SobiranIA/settings. El connector no permet modificar la visibilitat: acció manual del titular. No canviar el PILOT, hardware, secrets ni variables.
+- Comprovar per API la visibilitat, commits esperats (SobiranIA 5ccf739338f51036b9a77cc576a9d3deeca8c204; PILOT 966b1c6a915dd3a2ed77fb163a5f38c0c32ce28a), runtime i CPU Basic.
+- Verificar des d'un context anònim l'accés al visor públic i l'absència d'accés al PILOT; consulta sintètica «On puc consultar la normativa vigent de Catalunya?» a Dret, generatiu desactivat i enllaç de privacitat existent. No repetir les bateries B1–B4. Diferenciar comprovació API de comprovació real del navegador.
+- Si falla, tornar només SobiranIA a Private i diagnosticar. Si passa, registrar acta de demostració pública, no certificació ni release estable.
+
+La pre-release immutable v0.8.0-rc.5 i els binaris publicats es preserven. No s'ha canviat encara la visibilitat.

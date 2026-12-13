@@ -124,3 +124,7 @@ Verificat al fitxer web/index.html del commit immutable ccf74f5581bfaa3c154c5df6
 ## Continuïtat Docker i requisits restants
 
 El titular confirma conservar Docker. Vegeu [contrast del DPA i proposta operativa pròpia](DECISIO_EXPOSICIO_RC5.md). DPA públic localitzat, però aplicabilitat a PRO/Docker Spaces no acreditada. Bases i retenció pròpies proposades, no adoptades; procediment de drets preparat pendent d'implantació. No s'ha contactat amb tercers ni autoritzat l'obertura del Space. La pre-release immutable continua intacta.
+
+## Autorització de demostració pública acotada
+
+El titular autoritza l'obertura de SobiranIA RC.5 com a demo experimental amb dades fictícies, PILOT privat, Docker/CPU Basic i sense costos nous. La presumpció contractual del titular no és evidència de compliment. Les revisions independents i garanties no acreditades es conserven com a limitacions; no s'autoritza release estable ni producció. Vegeu [decisió i protocol de comprovació](DECISIO_EXPOSICIO_RC5.md). El connector no permet el canvi de visibilitat; pendent d'execució manual. No es declara obert fins a verificar-ho.
