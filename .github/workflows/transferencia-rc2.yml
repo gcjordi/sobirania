@@ -1,0 +1,35 @@
+name: Preparació verificable de transferència privada RC.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/transferencia-rc2.yml'
+permissions:
+  contents: read
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 074d5d3573f2ca6f475a49a70ac0083a447309ba
+      - name: Reprodueix el paquet verificat i prepara un lot de dades públiques
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, hashlib, json
+          from lab.distribucio import contingut, paquet, FITXERS
+          commit="074d5d3573f2ca6f475a49a70ac0083a447309ba"
+          out=contingut(commit)
+          assert len(FITXERS)==79 and len(out)==81
+          assert hashlib.sha256(paquet(out)).hexdigest()=="5b1cbddad398dd7e92085de9bc7ab76ff2df953baa5e83dd89c42debfbb6c553"
+          # Només el contingut públic del paquet validat; cap secret ni dada del Space.
+          for path, data in sorted(out.items()):
+              oid=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
+              print("SOBIRANIA_TRANSFER "+json.dumps({"path":path,"oid":oid,"base64":base64.b64encode(data).decode()},separators=(",",":")))
+          print("SOBIRANIA_TRANSFER_END 81")
+          PY
