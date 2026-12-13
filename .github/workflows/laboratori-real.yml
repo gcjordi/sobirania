@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'lab/**'
+      - 'lab/prova_real.sh'
+      - 'lab/validacio.py'
+      - 'lab/__init__.py'
+      - 'sobirania/generatiu.py'
+      - 'sobirania/politica.py'
+      - 'sobirania/core.py'
+      - 'sobirania/fonts.json'
+      - 'requirements-generatiu.txt'
       - '.github/workflows/laboratori-real.yml'
 permissions:
   contents: read

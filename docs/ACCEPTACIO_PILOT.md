@@ -11,3 +11,7 @@ Workflow navegador.yml, Playwright 1.66.0 en Chromium, entorn local Docker amb l
 El connector permet consultar estat i fitxers del Space però no les rutes HTTP autenticades d'un Space Docker privat. No s'ha obert el Space públicament per evitar aquesta limitació. Amb una sessió autenticada de l'operador, obrir https://huggingface.co/spaces/gcjordi/SobiranIA-PILOT i comprovar que el visor carrega, la versió és 0.5.1, la consulta catalana funciona i un escenari fictici dona resultats. Si el visor falla, documentar el missatge i comprovar l'accés directe autenticat. La verificació local no confirma el proxy, iframe, TLS o runtime allotjat. No copiar tokens als fitxers ni a la conversa. Mantenir privat fins a una decisió explícita i una revisió de seguretat addicional.
 
 Pendents també: revisió de dependències, validació adversària del generatiu (desactivat), connexió Idescat i calibració de dades.
+
+## Incidència del visor v0.5.1
+
+Captura aportada per l'operador el 13/12/2026: RUNNING però resposta JSON «Recurs no trobat.». El servidor comparava la ruta HTTP amb la cadena completa, inclosos eventuals paràmetres del visor. Aquesta és una causa reproduïble i probable; la captura no mostra l'URL interna exacta. v0.5.2 separa la ruta literal dels paràmetres GET/HEAD, manté les rutes tancades i no reflecteix ni desa la cadena de consulta. S'afegeixen quatre proves HTTP i es modifica l'entrada Chromium per reproduir una URL amb paràmetres ficticis. L'acceptació allotjada continuarà pendent fins a una comprovació autenticada de l'operador.

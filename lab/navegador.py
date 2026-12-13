@@ -36,7 +36,9 @@ def comprova(browser,amplada,alcada):
         assert len(x["resultats"]["a"])==len(x["resultats"]["b"])
         return x
     try:
-        page.goto(URL+"/",wait_until="domcontentloaded")
+        resposta=page.goto(URL+"/?__theme=dark&embed=true",wait_until="domcontentloaded")
+        assert resposta.status==200
+        assert "text/html" in resposta.headers["content-type"]
         expect(page.locator("html")).to_have_attribute("lang","ca")
         expect(f("moduls").locator("button")).to_have_count(10)
         expect(f("fonts").locator("li")).to_have_count(12)

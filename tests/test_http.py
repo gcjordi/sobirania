@@ -137,3 +137,27 @@ class TestHTTP(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as e:
                 self.post('/api/consulta',{'modul':'dret','pregunta':'Consulta no admesa'})
             self.assertEqual(e.exception.code,422)
+
+    def test_visor_amb_parametres(self):
+        for path in ('/?__theme=dark','/?__theme=light&embed=true','/?__theme=dark&__sign=valor-fictici'):
+            with self.subTest(path=path),self.get(path) as r:
+                self.assertEqual(r.headers.get_content_type(),'text/html')
+                html=r.read()
+                self.assertIn(b'lang="ca"',html)
+                self.assertNotIn(b'valor-fictici',html)
+    def test_recursos_amb_parametres(self):
+        for path,mime in (('/app.js?v=1','text/javascript'),('/style.css?v=1','text/css'),('/api/estat?prova=1','application/json')):
+            with self.subTest(path=path),self.get(path) as r:
+                self.assertEqual(r.headers.get_content_type(),mime)
+    def test_parametres_no_amplien_rutes(self):
+        for path in ('/LICENSE?embed=true','/sobirania/server.py?x=1','/%2e%2e/LICENSE?x=1','/desconegut?x=/'):
+            with self.subTest(path=path),self.assertRaises(urllib.error.HTTPError) as e:
+                self.get(path)
+            self.assertEqual(e.exception.code,404)
+    def test_head(self):
+        req=urllib.request.Request(self.url+'/?__theme=dark',method='HEAD')
+        with urllib.request.urlopen(req,timeout=3) as r:
+            self.assertEqual(r.status,200)
+            self.assertEqual(r.headers.get_content_type(),'text/html')
+            self.assertGreater(int(r.headers['Content-Length']),0)
+            self.assertEqual(r.read(),b'')

@@ -68,21 +68,27 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy','no-referrer')
         ancestres="https://huggingface.co" if emmarcat_pilot() else "'none'"
         self.send_header('Content-Security-Policy',"default-src 'self'; frame-ancestors "+ancestres+"; base-uri 'none'; form-action 'self'")
-        self.end_headers(); self.wfile.write(data)
+        self.end_headers()
+        if self.command!='HEAD': self.wfile.write(data)
+    def do_HEAD(self):
+        self.do_GET()
     def do_GET(self):
+        # El visor allotjat pot afegir paràmetres a l'URL. No els interpretem,
+        # registrem ni reflectim. Només s'accepten les rutes literals conegudes.
+        ruta=self.path.partition('?')[0]
         files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
-        if self.path in files:
-            name,mime=files[self.path]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
-        elif self.path=='/api/guardian/estat': self.reply(200,estat_guardian())
-        elif self.path=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
-        elif self.path=='/api/laboratori/integrat/exemple': self.reply(200,exemple_integrat())
-        elif self.path=='/api/laboratori/demografia/exemple': self.reply(200,exemple_demografia())
-        elif self.path=='/api/laboratori/fiscal/exemple': self.reply(200,exemple_fiscal())
-        elif self.path=='/api/laboratori/exemple': self.reply(200,exemple())
-        elif self.path=='/api/agents': self.reply(200,perfils())
-        elif self.path=='/api/corpus/estat': self.reply(200,estat_local())
-        elif self.path=='/api/corpus': self.reply(200,{'estat':'catàleg de referències, sense ingestió','recursos':cataleg()})
-        elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
+        if ruta in files:
+            name,mime=files[ruta]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
+        elif ruta=='/api/guardian/estat': self.reply(200,estat_guardian())
+        elif ruta=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
+        elif ruta=='/api/laboratori/integrat/exemple': self.reply(200,exemple_integrat())
+        elif ruta=='/api/laboratori/demografia/exemple': self.reply(200,exemple_demografia())
+        elif ruta=='/api/laboratori/fiscal/exemple': self.reply(200,exemple_fiscal())
+        elif ruta=='/api/laboratori/exemple': self.reply(200,exemple())
+        elif ruta=='/api/agents': self.reply(200,perfils())
+        elif ruta=='/api/corpus/estat': self.reply(200,estat_local())
+        elif ruta=='/api/corpus': self.reply(200,{'estat':'catàleg de referències, sense ingestió','recursos':cataleg()})
+        elif ruta=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
     def do_POST(self):
         limitador=getattr(self.server,'limitador',None)
