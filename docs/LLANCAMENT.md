@@ -12,7 +12,7 @@ Data de definició: 13/12/2026. Abast proposat: distribució oberta del codi i d
 | Execució Docker | Usuari no root; prova amb read-only, sense capabilities i no-new-privileges | CI anterior superada |
 | Navegador | Fluxos funcionals en 1440 i 390 px, sense peticions externes automàtiques ni errors JS | CI anterior superada |
 | Seguretat HTTP | Bateria actualitzada sobre el mateix codi candidat, límits i aïllament | 19/19 grups superats: 49134524057 |
-| Dependències | Inventari de components, comprovació de vulnerabilitats amb data, revisió i disposició explícita de troballes | Imatge corregida 49135826666: 47 altes, 0 crítiques; porta no superada. Comparació alternativa en laboratori |
+| Dependències | Inventari de components, comprovació de vulnerabilitats amb data, revisió i disposició explícita de troballes | Imatge corregida 49135826666: 47 altes, 0 crítiques; porta no superada. Primera comparació fallida per configuració; nova prova amb digest fixat |
 | Accessibilitat | Revisió de teclat, focus, etiquetes, contrast i errors; proves automatitzades i verificació humana | Pendent |
 | Allotjament | Font/Space coherents; TLS, proxy, límits, acceptació funcional autenticada i pla de reversió | Parcial; runtime privat RUNNING no és acceptació |
 | Transparència i privacitat | Abast no institucional, simulacions fictícies, absència de persistència pròpia, límits del proveïdor i canal de vulnerabilitats | Parcial; revisar abans d'obertura |
