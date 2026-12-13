@@ -1,0 +1,102 @@
+name: Laboratori base Alpine
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lab-alpine.yml'
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construeix alternativa amb digest registrat
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/alpine-evidencia"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/commit.txt"
+          docker pull docker.io/library/python:3.12.16-alpine3.25
+          ref="$(docker image inspect --format '{{index .RepoDigests 0}}' docker.io/library/python:3.12.16-alpine3.25)"
+          printf '%s\n' "$ref" > "$d/base.txt"
+          python - "$ref" <<'PY'
+          import sys
+          from pathlib import Path
+          s=Path("Dockerfile").read_text()
+          marker="COPY requirements-generatiu.txt .\n"
+          assert s.count(marker)==1
+          t="FROM "+sys.argv[1]+"\nWORKDIR /app\nRUN apk upgrade --no-cache && apk add --no-cache openssl\n"+s[s.index(marker):]
+          t=t.replace("python -m pip install --no-cache-dir -r requirements-generatiu.txt","python -m pip install --no-cache-dir --only-binary=:all: -r requirements-generatiu.txt")
+          assert t.count("useradd --create-home --uid 10001 sobirania")==1
+          t=t.replace("useradd --create-home --uid 10001 sobirania","adduser -D -u 10001 sobirania")
+          Path("Dockerfile.alpine.lab").write_text(t)
+          PY
+          cp Dockerfile.alpine.lab "$d/"
+          docker build --file Dockerfile.alpine.lab --tag sobirania-alpine-lab:prova .
+          docker image inspect --format '{{.Id}}' sobirania-alpine-lab:prova > "$d/imatge-id.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-alpine-lab:prova cat /etc/os-release > "$d/os-release.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-alpine-lab:prova python -m pip list --format=json > "$d/python.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-alpine-lab:prova apk info -v > "$d/sistema.txt"
+          docker save sobirania-alpine-lab:prova -o "$RUNNER_TEMP/sobirania-alpine.tar"
+      - name: Guardian i integritat amb la base alternativa
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/alpine-evidencia"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-alpine-lab:prova python -m sobirania.registre --verifica > "$d/manifest.json"
+          docker run -d --name sobirania-alpine-guardian --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-alpine-lab:prova
+          trap 'docker logs sobirania-alpine-guardian > "$d/runtime.log" 2>&1 || true; docker rm -f sobirania-alpine-guardian >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS --max-time 5 http://127.0.0.1:17860/api/estat > "$d/estat.json"
+          trap 'cp resultats-acceptacio-pilot.json "$d/" 2>/dev/null || true; docker logs sobirania-alpine-guardian > "$d/runtime.log" 2>&1 || true; docker rm -f sobirania-alpine-guardian >/dev/null 2>&1 || true' EXIT
+          python lab/acceptacio_pilot.py
+      - name: Escaneig sense exclusions i SBOM
+        if: always() && steps.build.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/alpine-evidencia"
+          cache="$RUNNER_TEMP/alpine-trivy-cache"
+          mkdir -p "$cache"
+          scanner='ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36'
+          docker pull "$scanner"
+          printf '%s\n' "$scanner" > "$d/escanner.txt"
+          scan() {
+            docker run --rm --user "$(id -u):$(id -g)" --read-only --tmpfs /tmp:rw,nosuid,nodev --cap-drop ALL --security-opt no-new-privileges -e TRIVY_DISABLE_TELEMETRY=true -v "$cache:/cache" -v "$d:/resultats" -v "$RUNNER_TEMP/sobirania-alpine.tar:/image.tar:ro" "$scanner" --cache-dir /cache image --input /image.tar "$@"
+          }
+          scan --scanners vuln --format json --output /resultats/vulnerabilitats.json
+          scan --format cyclonedx --output /resultats/sbom.json
+          python - "$d" <<'PY'
+          import collections,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          report=json.loads((d/"vulnerabilitats.json").read_text())
+          bom=json.loads((d/"sbom.json").read_text())
+          results=report.get("Results",[])
+          os=report.get("Metadata",{}).get("OS",{})
+          assert os.get("Family")=="alpine", os
+          assert any(r.get("Class")=="os-pkgs" for r in results), "Cobertura OS absent"
+          assert any(r.get("Class")=="lang-pkgs" for r in results), "Cobertura llenguatge absent"
+          assert bom.get("components"), "SBOM buit"
+          v=[x for r in results for x in r.get("Vulnerabilities",[]) or []]
+          counts=collections.Counter(x["Severity"] for x in v)
+          blocking=[x for x in v if x["Severity"] in {"HIGH","CRITICAL"}]
+          summary={"os":os,"components":len(bom["components"]),"severitats":dict(counts),"bloquejants":len(blocking),"cve_bloquejants":sorted({x["VulnerabilityID"] for x in blocking}),"exclusions":False,"porta_superada":not blocking}
+          (d/"resum.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(summary,ensure_ascii=False))
+          if blocking: raise SystemExit("Porta HIGH/CRITICAL no superada")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-base-alpine
+          path: ${{ runner.temp }}/alpine-evidencia
+          retention-days: 7
+          if-no-files-found: error
