@@ -82,6 +82,11 @@ def comprova(browser,amplada,alcada):
         f("pregunta-revisat").fill("Com puc exercir el dret d’accés a informació pública?")
         f("form-revisat").get_by_role("button").click()
         expect(f("resultat-revisat")).to_contain_text("Llei 19/2014")
+        expect(f("pregunta-guia").locator("option")).to_have_count(10)
+        f("pregunta-guia").select_option("acces-edat")
+        f("boto-guia").click()
+        expect(f("resultat-guia")).to_contain_text("setze anys")
+        expect(f("resultat-guia")).to_contain_text("Llei 19/2014")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.

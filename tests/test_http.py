@@ -174,3 +174,16 @@ class TestHTTP(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as e:
                 self.post('/api/coneixement/cerca',{'pregunta':'Where can I find public information?'})
             self.assertEqual(e.exception.code,422)
+
+    def test_guia_cobertura(self):
+        with self.get('/api/coneixement/guia') as r:
+            x=json.load(r);self.assertEqual(len(x['preguntes']),9)
+        with self.post('/api/coneixement/guia/respon',{'id':'acces-edat'}) as r:
+            x=json.load(r);self.assertEqual(x['codi'],'fragment_revisat')
+            self.assertIn('setze anys',x['resposta'])
+        with self.post('/api/coneixement/guia/respon',{'id':'termini-resposta'}) as r:
+            x=json.load(r);self.assertEqual(x['codi'],'sense_cobertura');self.assertIsNone(x['resposta'])
+    def test_guia_no_text_lliure(self):
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/coneixement/guia/respon',{'id':'acces-edat','pregunta':'Consulta diferent'})
+        self.assertEqual(e.exception.code,400)

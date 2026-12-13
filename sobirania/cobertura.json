@@ -1,0 +1,91 @@
+[
+  {
+    "id": "acces-titulars",
+    "fitxa": "transparencia-acces",
+    "pregunta": "Qui pot exercir el dret d'accés a la informació pública?",
+    "sha256": "dcc794a70a97f1a32492b1e0f5f05fe81ea4fe42904a1f8c7401353f22f29aa6",
+    "fragments": [
+      "L'article regula el dret d'accés individual o en representació d'una persona jurídica.",
+      "Es pot exercir a partir dels setze anys.",
+      "Cal considerar els límits previstos legalment."
+    ]
+  },
+  {
+    "id": "acces-motivacio",
+    "fitxa": "transparencia-acces",
+    "pregunta": "Cal justificar o motivar una petició d'accés?",
+    "sha256": "dcc794a70a97f1a32492b1e0f5f05fe81ea4fe42904a1f8c7401353f22f29aa6",
+    "fragments": [
+      "No exigeix justificar un interès personal ni motivar la petició.",
+      "Cal considerar els límits previstos legalment."
+    ]
+  },
+  {
+    "id": "acces-edat",
+    "fitxa": "transparencia-acces",
+    "pregunta": "A partir de quina edat es pot exercir el dret d'accés?",
+    "sha256": "dcc794a70a97f1a32492b1e0f5f05fe81ea4fe42904a1f8c7401353f22f29aa6",
+    "fragments": [
+      "Es pot exercir a partir dels setze anys.",
+      "Cal considerar els límits previstos legalment."
+    ]
+  },
+  {
+    "id": "limits-fonament",
+    "fitxa": "transparencia-limits",
+    "pregunta": "Quin fonament i quina justificació han de tenir els límits d'accés?",
+    "sha256": "ccffb523beac5c58b6774d64f09f10bb49ff47b167a00f0f9fbb1d4680463de1",
+    "fragments": [
+      "Les restriccions del dret d'accés han de tenir fonament legal, interpretar-se restrictivament i justificar-se en funció de les circumstàncies concretes.",
+      "L'Administració ha d'explicar el límit aplicat i els motius."
+    ]
+  },
+  {
+    "id": "reutilitzacio-finalitat",
+    "fitxa": "transparencia-reutilitzacio",
+    "pregunta": "Amb quines condicions generals es pot reutilitzar informació pública?",
+    "sha256": "e74b8b11b32a72db6a13975ad4457f1b7cdf10e03c2a6d276a788b4cd57eeff9",
+    "fragments": [
+      "La reutilització pot servir finalitats lícites dins del marc legal.",
+      "Cal comprovar les condicions aplicables, respectar el sentit de la informació i indicar-ne la font i la data d'actualització."
+    ]
+  },
+  {
+    "id": "reutilitzacio-atribucio",
+    "fitxa": "transparencia-reutilitzacio",
+    "pregunta": "Quina informació de font i actualització cal indicar en reutilitzar dades?",
+    "sha256": "e74b8b11b32a72db6a13975ad4457f1b7cdf10e03c2a6d276a788b4cd57eeff9",
+    "fragments": [
+      "Cal comprovar les condicions aplicables, respectar el sentit de la informació i indicar-ne la font i la data d'actualització."
+    ]
+  },
+  {
+    "id": "canal-eleccio",
+    "fitxa": "administracio-electronica",
+    "pregunta": "Poden les persones físiques escollir i canviar el canal de relació administrativa?",
+    "sha256": "86afc0629b52da80b4eead9e9a36437d586702d201faf40c1fce30283372a462",
+    "fragments": [
+      "Les persones físiques poden escollir el canal de relació amb l'Administració i canviar-lo, excepte quan estiguin obligades a utilitzar mitjans electrònics.",
+      "L'article identifica col·lectius obligats i preveu altres supòsits reglamentaris."
+    ]
+  },
+  {
+    "id": "canal-obligats",
+    "fitxa": "administracio-obligats",
+    "pregunta": "Quins tipus de subjectes estan obligats a relacionar-se electrònicament?",
+    "sha256": "6df4cafea18229ce8022ca9c404f94d45e242b94632a232fe1183c2a3765e124",
+    "fragments": [
+      "Entre els subjectes obligats a relacionar-se electrònicament hi ha les persones jurídiques i les entitats sense personalitat jurídica.",
+      "També s'hi inclouen determinats professionals, representants i empleats públics en els supòsits que concreta l'article."
+    ]
+  },
+  {
+    "id": "assistencia-dret",
+    "fitxa": "administracio-assistencia",
+    "pregunta": "Quina assistència en mitjans electrònics preveu la fitxa revisada?",
+    "sha256": "4b8edffd581771e411a8c18698ec8d456615bea299e134db0dbc984ce4059b90",
+    "fragments": [
+      "L'article preveu assistència a les persones interessades no obligades a relacionar-se electrònicament que la sol·licitin, especialment per a identificació, signatura, presentació al registre electrònic i obtenció de còpies autèntiques."
+    ]
+  }
+]

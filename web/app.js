@@ -355,3 +355,26 @@ $('form-revisat').addEventListener('submit',async e=>{
         out.append(node('p',r.avis));
     }catch(e){out.textContent=e.message;}
 });
+
+(async ()=>{
+    const out=$('resultat-guia');
+    try{
+        const r=await api('/api/coneixement/guia');
+        for(const p of r.preguntes){const o=node('option',p.pregunta);o.value=p.id;$('pregunta-guia').append(o);}
+        $('boto-guia').disabled=false;
+    }catch(e){out.textContent='No s’ha pogut verificar la guia documental.';}
+})();
+$('pregunta-guia').addEventListener('change',()=>{$('resultat-guia').replaceChildren();});
+$('form-guia').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const out=$('resultat-guia'),id=$('pregunta-guia').value;
+    $('boto-guia').disabled=true;out.textContent='Consultant la guia...';
+    try{
+        const r=await api('/api/coneixement/guia/respon',{id});
+        if(id!==$('pregunta-guia').value)return;
+        if(r.codi==='fragment_revisat'){
+            out.replaceChildren(node('h3',r.pregunta),node('p',r.resposta),link({titol:'Llei '+r.font.norma+' · article '+r.font.article,url:r.font.url}),node('p','Revisió: '+r.font.revisio+' · Vigència no certificada'));
+        }else out.replaceChildren(node('p','No hi ha cobertura documental per a aquesta selecció.'));
+        out.append(node('p',r.avis));
+    }catch(e){out.textContent=e.message;}finally{$('boto-guia').disabled=false;}
+});

@@ -14,6 +14,7 @@ from .fiscal import simula_fiscal, exemple_fiscal
 from .demografia import simula_demografia, exemple_demografia
 from .integrat import simula_integrat, exemple_integrat
 from .coneixement import cerca as cerca_revisada, estat as estat_revisat
+from .cobertura import guia, respon as respon_guia
 from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS, Limitador, emmarcat_pilot
 WEB = Path(__file__).resolve().parent.parent/'web'
 
@@ -88,6 +89,9 @@ class Handler(BaseHTTPRequestHandler):
         elif ruta=='/api/laboratori/exemple': self.reply(200,exemple())
         elif ruta=='/api/agents': self.reply(200,perfils())
         elif ruta=='/api/corpus/estat': self.reply(200,estat_local())
+        elif ruta=='/api/coneixement/guia':
+            try: self.reply(200,guia())
+            except (ValueError,OSError,TypeError): self.reply(503,{'error':'La guia necessita una revisió documental.'})
         elif ruta=='/api/coneixement/estat': self.reply(200,estat_revisat())
         elif ruta=='/api/corpus': self.reply(200,{'estat':'catàleg de referències, sense ingestió','recursos':cataleg()})
         elif ruta=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
@@ -96,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
         limitador=getattr(self.server,'limitador',None)
         if limitador is not None and not limitador.admet():
             return self.reply(429,{'error':'Límit global de peticions. Torna-ho a provar més tard.'})
-        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula','/api/coneixement/cerca'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula','/api/coneixement/cerca','/api/coneixement/guia/respon'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=mida_cos(self.headers)
         except ValueError: return self.reply(400,{'error':'Longitud o transport incorrectes.'})
@@ -118,6 +122,9 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/laboratori/demografia/simula': result=simula_demografia(data)
             elif self.path=='/api/laboratori/integrat/simula': result=simula_integrat(data)
             elif self.path=='/api/coneixement/cerca': result=cerca_revisada(data.get('pregunta'),data.get('modul','tots'))
+            elif self.path=='/api/coneixement/guia/respon':
+                if set(data)!={'id'}: raise ValueError('Cal seleccionar una pregunta de la guia.')
+                result=respon_guia(data['id'])
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
         except (TimeoutError,socket.timeout): self.reply(408,{'error':'Temps de lectura superat.'})
