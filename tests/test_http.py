@@ -123,3 +123,17 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/laboratori/integrat/simula',{'anys':16})
         self.assertEqual(e.exception.code,400)
+
+    def test_guardian_estat(self):
+        with self.get('/api/guardian/estat') as r:
+            self.assertEqual(json.load(r)['cos_maxim_bytes'],8192)
+    def test_guardian_duplicats(self):
+        q=urllib.request.Request(self.url+'/api/consulta',data=b'{"modul":"dret","modul":"govern","pregunta":"normativa"}',headers={'Content-Type':'application/json'})
+        with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(q,timeout=3)
+        self.assertEqual(e.exception.code,400)
+    def test_guardian_llengua_abstencio(self):
+        from unittest.mock import patch
+        with patch.dict('os.environ',{'SOBIRANIA_CATALA_ESTRICTE':'1'}),patch('sobirania.guardian.catala',return_value=False),patch('sobirania.server.consulta',side_effect=AssertionError):
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                self.post('/api/consulta',{'modul':'dret','pregunta':'Consulta no admesa'})
+            self.assertEqual(e.exception.code,422)

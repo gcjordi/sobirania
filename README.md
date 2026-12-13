@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.4.3
+# SobiranIA · v0.5.0
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -20,7 +20,7 @@ Infraestructura cognitiva oberta per explorar el disseny de la República Catala
 - API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
 - Execució local amb Python 3.11 o posterior, sense dependències externes.
 
-Inclou un adaptador generatiu local experimental, desactivat per defecte. S'ha provat amb Salamandra real: 13/13 casos inicials del sistema complet i 12/12 lingüístics, però 0/2 abstencions adversàries sense filtre; la porta global encara no s'ha superat. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
+Inclou un adaptador generatiu local experimental, desactivat per defecte. S'ha provat amb Salamandra real: 13/13 casos inicials del sistema complet i 12/12 lingüístics, però 0/2 abstencions adversàries sense filtre; la porta global encara no s'ha superat. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, i el mode documental pot activar el control probabilístic estricte de llengua amb SOBIRANIA_CATALA_ESTRICTE=1 (activat per defecte en Docker). Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
 
 ## Motor generatiu opcional
 
@@ -39,11 +39,11 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.4.3 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.4.3
+docker build -t sobirania:0.5.0 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.5.0
 ```
 
-El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
+El Dockerfile està preparat per a proves de pilot, amb Lingua, usuari no root i motor generatiu desactivat. La validació Docker es fa en un workflow específic; no implica desplegament públic. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
 
 ## Proves
 
@@ -90,3 +90,7 @@ Cinc perfils deterministes amb encaminament automàtic o selecció explícita. G
 [Model demogràfic](docs/DEMOGRAFIA.md): GET /api/laboratori/demografia/exemple i POST /api/laboratori/demografia/simula. Quatre grups d'edat, natalitat, mortalitat, migració neta i dependència. Escenaris ficticis, no projeccions oficials.
 
 [Model integrat](docs/INTEGRAT.md): demografia, costos hipotètics de serveis i fiscalitat, GET /api/laboratori/integrat/exemple i POST /api/laboratori/integrat/simula. No és una estimació de demanda efectiva.
+
+## Guardian
+
+Controls de frontera HTTP, concurrència acotada i mode documental estricte configurable. GET /api/guardian/estat. Vegeu [SEGURETAT.md](docs/SEGURETAT.md) per als límits i controls pendents. El mode local sense variable continua sense dependències; el contenidor inclou Lingua.

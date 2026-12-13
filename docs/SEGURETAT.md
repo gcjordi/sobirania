@@ -11,3 +11,11 @@ El futur motor generatiu haurà de tractar qualsevol document recuperat com a da
 ## Actualització v0.2.0
 
 Adaptador generatiu opcional desactivat per defecte; vegeu MOTOR_GENERATIU.md. Els controls no substitueixen una auditoria adversària amb pesos reals. El mode documental no valida encara la llengua de les consultes.
+
+## SobiranIA Guardian v0.5.0
+
+Frontera HTTP: cos màxim 8192 bytes, UTF-8 estricte, rebuig de claus JSON duplicades i valors no finits, profunditat 12 i màxim 1024 nodes després de parsejar, rebuig de controls Unicode en valors de text, llista tancada de camps a les rutes documentals i pressupost bàsic. Una sola capçalera Content-Length; no s'admet Transfer-Encoding ni Expect. El servidor tanca la connexió després de respondre, limita globalment a 16 connexions actives i aplica timeout d'inactivitat del socket de 10 s. En saturació retorna 503 amb cos buit. No és un límit de temps global de petició ni un rate limiter per client; un client lent encara pot ocupar connexions. Les simulacions són acotades però no hi ha protecció DDoS ni servidor de producció. El CSP continua prohibint emmarcar la pàgina; caldrà provar la compatibilitat amb l'allotjament pilot.
+
+Control lingüístic: SOBIRANIA_CATALA_ESTRICTE=1 aplica Lingua a les quatre rutes documentals abans d'executar-les; si la llengua no s'acredita, 422; detector absent, erroni o ocupat, 503. Reutilitza el detector probabilístic existent; pot fallar amb textos curts, mixtos o amb noms propis. El mode generatiu manté els seus controls originals i es conserva desactivat. El mode local sense variable manté compatibilitat amb consultes curtes. El Dockerfile activa el control documental estricte per defecte, instal·la Lingua 2.2.0 i executa com a UID 10001. La imatge base encara usa una etiqueta mutable i la dependència no té hashes de distribució; falta auditar la cadena de subministrament. La prova Docker usa sistema de fitxers de només lectura, sense capabilities i sense nous privilegis. No s'ha desplegat públicament.
+
+Pendents: proves reals de Docker i del detector, prova visual, auditoria adversària independent (incloses les dues abstencions del model sense filtre), limitació per client, límit absolut de temps, proxy TLS, revisió de dependències i desplegament. No utilitzar informació sensible.

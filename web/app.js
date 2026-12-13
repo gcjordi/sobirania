@@ -328,3 +328,11 @@ intExport.addEventListener('click',()=>{
     const a=document.createElement('a');a.href=url;a.download='sobirania-integrat-fictici.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 initIntegrat();
+
+(async ()=>{
+    const out=$('estat-guardian');
+    try{
+        const s=await api('/api/guardian/estat');
+        out.textContent=s.catala_estricte_configurat?'Control lingüístic estricte configurat: escriu almenys quatre paraules en català. Si no es pot verificar la llengua, no s’executa la consulta.':'Mode local: el control lingüístic estricte documental no està activat.';
+    }catch(e){out.textContent='No s’ha pogut comprovar el control lingüístic.';}
+})();
