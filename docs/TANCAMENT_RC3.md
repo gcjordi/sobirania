@@ -37,3 +37,7 @@ Es congela l'abast funcional. No es creen versions o laboratoris addicionals nom
 A1, A2 i A5 registrats a [VERIFICACIO_FINAL.md](VERIFICACIO_FINAL.md) i [GITHUB_HARDENING.md](GITHUB_HARDENING.md), amb distinció entre captura, confirmació del titular i metadades API. Resta A3/A4. PILOT RC.3 privat CPU Basic RUNNING, mateix commit f255df7e615af276300690abb4a4c7043befd2c6. No s'altera el candidat, no es crea release ni es modifica exposició. No es declara superada la porta administrativa completa ni les revisions independents.
 
 Actualització administrativa: A3 superat (zero deploy keys). A4 parcial: l'inventari del compte no acredita permisos efectius sobre el repositori. No publicar inventaris privats del compte ni modificar accessos sense comprovar dependències. Es mantenen les portes d'acceptació i exposició pendents.
+
+## Decisió de governança d'integracions
+
+A4: el titular prefereix conservar els accessos actuals de les eines autoritzades al seu compte per al desenvolupament propi. Aquesta decisió no concedeix permisos a altres usuaris de les mateixes eines. Resta el risc inherent de les instal·lacions amb escriptura i de la seguretat del proveïdor; no s'han verificat tots els permisos ni la separació interna de comptes. Vegeu [GITHUB_HARDENING.md](GITHUB_HARDENING.md). Cap revocació, ampliació de permisos, canvi del PILOT o autorització pública. S'atura la revisió manual repetitiva d'Apps i es passa a les comprovacions operatives B i independents C, sense declarar-les superades.

@@ -15,3 +15,7 @@ El titular i mantenidor responsable del repositori oficial és @gcjordi. Les con
 5. Les releases i desplegaments requereixen una decisió diferenciada. No modifiquis serveis allotjats ni facis proves de càrrega o explotació sense autorització expressa.
 
 El codi de governança, workflows i CODEOWNERS també pertany al mantenidor. Les condicions de la llicència continuen vigents: aquest procediment no restringeix els usos legítims de forks independents ni impedeix que tercers publiquin les seves pròpies còpies d'acord amb la llicència. No representen una release oficial.
+
+### Eines de desenvolupament autoritzades
+
+El titular pot utilitzar diferents eines vinculades al seu compte i delegar-hi desenvolupament propi. Aquesta autorització no s'estén a altres persones que utilitzin les mateixes eines. Les contribucions externes continuen subjectes al procediment anterior, independentment de l'eina amb què s'hagin preparat. No s'autoritzen accessos compartits ni integracions automàtiques de contribucions externes sense decisió del titular.
