@@ -61,3 +61,11 @@ class TestCoordinador(unittest.TestCase):
             r=coordina("Normativa",["dret"])
         self.assertEqual(r["codi"],"error")
         self.assertFalse(r["resultats"][0]["fonts"])
+
+    def test_recurs_alcada_compartit(self):
+        r=planifica("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?")
+        self.assertEqual([x["agent"] for x in r["pla"]],["dret"])
+        self.assertEqual(planifica("Quina alçada?")["codi"],"selecciona_perfils")
+        x=coordina("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?")
+        self.assertIn("dret-alcada",[v["id"] for v in x["resultats"][0]["evidencies"]["fitxes"]])
+        self.assertEqual(x["inferencies_llm"],0)

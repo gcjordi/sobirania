@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-rc.3
+# SobiranIA · v0.8.0-rc.4
 
-Candidat de consolidació documental, computacional i d'interoperabilitat local amb runtime mínim. El laboratori sense instal·ladors ha superat Guardian i Trivy amb zero troballes; la revalidació del nou candidat operatiu és obligatòria. No desplegat al pilot ni aprovat per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
+Candidat de correcció acotada dels agents documentals. La RC.3 anterior ha superat les proves del candidat i està allotjada privadament en dos entorns. La RC.4 necessita revalidació pròpia; no està desplegada ni aprovada per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -154,3 +154,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Nou candidat 0.8.0-rc.2 i migració de base](docs/RC_080_2.md) · [Contrast editorial de l'edició 2](docs/REVISIO_EDITORIAL_ED2.md).
 
 [Notes RC.3 i runtime mínim](docs/RC_080_3.md).
+
+[Notes de correcció RC.4](docs/RC_080_4.md).

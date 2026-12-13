@@ -22,3 +22,5 @@ Estat observat després de la transferència: nou Space BUILDING, PILOT RUNNING.
 - No modificar permisos de les eines autoritzades, no contractar recursos de pagament. L'autorització de release immutable es tracta separadament.
 
 Aquesta preparació no altera el codi operatiu de la RC.3 ni implica aprovació jurídica, d'accessibilitat o de privacitat.
+
+Arrencada confirmada: tots dos Spaces RUNNING, Docker, private, CPU Basic actual i sol·licitada, mateixos commits de la taula. Nucli 49162917548 success. La sessió no disposa d'accés autenticat al navegador allotjat. No es dona per superada la prova de fum del nou entorn. Es prepara una correcció acotada B2 a GitHub sense modificar cap Space ni ampliar abast.

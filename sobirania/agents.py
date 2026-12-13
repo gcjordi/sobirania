@@ -16,13 +16,24 @@ PERFILS={
 def perfils():
     return [{"id":k,"titol":v["titol"],"limit":v["limit"],"mode":"documental determinista","accions_externes":False} for k,v in PERFILS.items()]
 
+def coincidencies_perfil(q,agent):
+    """Coincidències lèxiques i una locució jurídica acotada.
+    
+    No tracta «recurs» o «alçada» aïllats com a indicis jurídics.
+    La locució completa compta com un únic indici; els empats es preserven.
+    """
+    coincidencies=q & tokens(PERFILS[agent]["termes"])
+    if agent=="dret" and {"recurs","alcada"} <= q:
+        coincidencies.add("alcada")
+    return coincidencies
+
 def orienta(pregunta,agent="auto"):
     if not isinstance(pregunta,str) or not 1<=len(pregunta.strip())<=500:
         raise ValueError("Escriu una consulta d'entre 1 i 500 caràcters.")
     if not isinstance(agent,str) or agent not in {"auto",*PERFILS}:
         raise ValueError("Perfil desconegut.")
     q=tokens(pregunta)
-    punts={k:len(q & tokens(v["termes"])) for k,v in PERFILS.items()}
+    punts={k:len(coincidencies_perfil(q,k)) for k in PERFILS}
     base={"tipus":"orientació especialitzada","motor":"encaminador determinista","agent":None,
           "fonts":[],"referencies":[],"evidencies":None,"itineraris":[],"accions_externes":False,"dades_reals_importades":False,
           "avis":"Fitxes orientatives, referències catalogades i, si escau, candidats del corpus revisat. No són respostes automàtiques ni resolucions oficials. El perfil documental no valida estrictament l'idioma de l'entrada."}
@@ -40,6 +51,9 @@ def orienta(pregunta,agent="auto"):
     referencies=[f for f in cataleg() if f["modul"]==agent]
     ev=evidencies(pregunta,agent)
     itineraris=proposa(pregunta,agent)
+    resposta=local["resposta"]
+    if not local["fonts"] and ev["fitxes"]:
+        resposta="No hi ha coincidències a les fitxes orientatives originals. A continuació es mostren documents relacionats del corpus revisat; no constitueixen una resposta ni acrediten vigència."
     return dict(base,agent=agent,titol=perfil["titol"],limit=perfil["limit"],evidencies=ev,itineraris=itineraris,
                 codi="orientacio" if local["fonts"] or ev["fitxes"] else "directori",
-                resposta=local["resposta"],fonts=local["fonts"],referencies=referencies)
+                resposta=resposta,fonts=local["fonts"],referencies=referencies)

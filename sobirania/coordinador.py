@@ -1,5 +1,5 @@
 """Coordinació documental acotada: pla explícit, execució local i agregació no generativa."""
-from .agents import PERFILS, orienta
+from .agents import PERFILS, orienta, coincidencies_perfil
 from .core import tokens
 from .politica import peticio_falsificacio
 from .evidencies import evidencies
@@ -35,7 +35,7 @@ def planifica(pregunta,agents=None):
         return dict(base,tipus="abstenció",codi="politica_entrada",
                     resposta="No puc inventar o falsificar informació documental.")
     q=tokens(pregunta)
-    punts={a:sorted(q & tokens(p["termes"])) for a,p in PERFILS.items()}
+    punts={a:sorted(coincidencies_perfil(q,a)) for a in PERFILS}
     triats=agents if agents is not None else sorted(
         (a for a in PERFILS if punts[a]),key=lambda a:(-len(punts[a]),a))
     if not triats:

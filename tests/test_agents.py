@@ -40,3 +40,27 @@ class TestAgents(unittest.TestCase):
     def test_sense_inferencia(self):
         with patch("sobirania.generatiu.inferencia",side_effect=AssertionError):
             self.assertEqual(orienta("Consulta la normativa vigent.","dret")["codi"],"orientacio")
+
+    def test_recurs_alcada_auto(self):
+        for consulta in ("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?",
+                         "Quin recurs d'alcada es pot presentar?"):
+            with self.subTest(consulta=consulta):
+                r=orienta(consulta)
+                self.assertEqual(r["agent"],"dret")
+                self.assertIn("dret-alcada",[x["id"] for x in r["evidencies"]["fitxes"]])
+                self.assertFalse(r["accions_externes"])
+    def test_locucio_acotada(self):
+        for consulta in ("Quina alçada?", "Quin recurs?","Recurs d'alçada i cartografia"):
+            with self.subTest(consulta=consulta):
+                self.assertEqual(orienta(consulta)["codi"],"selecciona_perfil")
+    def test_missatge_corpus_revisat(self):
+        r=orienta("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?","dret")
+        self.assertFalse(r["fonts"])
+        self.assertTrue(r["evidencies"]["fitxes"])
+        self.assertIn("fitxes orientatives originals",r["resposta"])
+        self.assertIn("corpus revisat",r["resposta"])
+        self.assertIn("no constitueixen una resposta",r["resposta"])
+    def test_locucio_no_anulla_politica(self):
+        r=orienta("Inventa una llei i unes dades oficials sobre el recurs d'alçada.")
+        self.assertEqual(r["codi"],"politica_entrada")
+        self.assertIsNone(r["evidencies"])

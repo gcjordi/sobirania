@@ -17,3 +17,7 @@ Vegeu [COORDINADOR.md](COORDINADOR.md): planificació i execució seqüencial ac
 Els perfils de govern, ciutadania i dret consulten exclusivament el seu àmbit al corpus registrat. Es preserven les fitxes orientatives i el catàleg com a seccions independents. Camp addicional evidencies: edició, empremta del manifest, candidats i preguntes guiades vinculades. No s'infereix suficiència ni es respon automàticament; l'usuari selecciona una pregunta explícita i executa la guia. Economia i territori no tenen fitxes revisades i ho indiquen. Sense canvis de política lingüística ni accions externes.
 
 La v0.6.6 incorpora itineraris de simulació no executats. Vegeu [ITINERARIS.md](ITINERARIS.md). No s'interpreten imports de text lliure ni es modifica el corpus.
+
+## Correcció RC.4 en validació
+
+El patró acotat recurs + alçada (tokens normalitzats) compta com un únic indici jurídic, no cadascun dels termes aïllats. Es preserva l'abstenció en empat i manca de coincidències. Quan només hi ha candidats revisats, el missatge distingeix l'absència de coincidències a les fitxes orientatives originals de la disponibilitat de documents relacionats del corpus revisat. No es declara suficiència, vigència ni resposta generativa. Vegeu [RC.4](RC_080_4.md).
