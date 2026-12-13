@@ -25,3 +25,5 @@ L'auditoria genera ara comparacio-risc.json amb troballes afegides, no observade
 ## Distribució privada i reversió
 
 Pilot anterior: HF ce8a496628dbfdcb8a50f0225a2e3938517cdb1f, font GitHub 059129a8d7fc815ca0b6e28b2ce36a9875491a67. Mantenir privat i CPU Basic; no publicar secrets ni captures. El candidat corregit té menys troballes observades, però no s'ha acceptat la porta de dependències. Abans d'actualitzar el pilot cal un commit candidat identificat, proves funcionals i de seguretat del candidat, decisió explícita sobre el risc residual per a l'abast privat, manifest de fitxers i comprovació funcional allotjada. Conservar el commit anterior per revertir; verificar el HEAD esperat abans de qualsevol escriptura. Un estat RUNNING no acredita acceptació funcional. No s'adopta una data de llançament ni s'obre el servei automàticament.
+
+Cinquena auditoria 49139388190: cap afegida, cap absent, cap canvi, cap correcció indicada; 43 altes i 11 CVE diferents. Comparador i nucli 49139388090 superats. No s'accepta el risc. Candidat 0.7.0-rc.1 en validació.

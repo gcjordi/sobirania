@@ -1,0 +1,33 @@
+name: Paquet candidat verificable
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/distribucio-candidata.yml'
+      - 'lab/distribucio.py'
+      - 'sobirania/__init__.py'
+permissions:
+  contents: read
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Genera i verifica dues construccions
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/paquet"
+          python lab/distribucio.py crea "$GITHUB_SHA" "$RUNNER_TEMP/paquet/sobirania-candidat.zip" | tee "$RUNNER_TEMP/paquet/verificacio.json"
+          python lab/distribucio.py crea "$GITHUB_SHA" "$RUNNER_TEMP/repeticio.zip"
+          cmp "$RUNNER_TEMP/paquet/sobirania-candidat.zip" "$RUNNER_TEMP/repeticio.zip"
+          python lab/distribucio.py verifica "$GITHUB_SHA" "$RUNNER_TEMP/paquet/sobirania-candidat.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sobirania-candidat-no-aprovat
+          path: ${{ runner.temp }}/paquet/
+          retention-days: 7
+          if-no-files-found: error

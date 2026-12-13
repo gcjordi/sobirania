@@ -8,7 +8,9 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.6.7
+# SobiranIA · v0.7.0-rc.1
+
+Candidat de consolidació, no publicat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada.
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -130,3 +132,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Privacitat i transparència](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). Notes de fase pilot; no acrediten compliment jurídic ni l'existència d'un canal privat operatiu.
 
 [Registre de risc residual](docs/RISC_RESIDUAL.md): evidència històrica i comparació de troballes de seguretat. No implica acceptació de risc.
+
+[Paquet candidat verificable](docs/DISTRIBUCIO.md): manifest SHA-256, verificació contra commit font i procediment de reversió. No és un desplegament automàtic.

@@ -67,3 +67,5 @@ Retirada de mount: nucli 49137907102, Docker 49137907104, Guardian 49137907083 i
 Nucli 49138366048 superat; Chromium 49138366026 fallit al focus de taula. Correcció explícita del focus i regressió reforçada. Nota tècnica de privacitat i SECURITY.md incorporats, més comprovacions de galetes i emmagatzematge del navegador. Canal privat no verificat. No es distribueix al pilot.
 
 Nucli 49138748874 i Chromium 49138747911 superats; correcció del focus i proves de privacitat validades en els fluxos locals. Nou registre històric de les 43 troballes altes i comparació automatitzada. No s'accepta el risc residual ni es modifica el Space.
+
+Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparació sense canvis; nucli 49139388090 superat. Es prepara 0.7.0-rc.1, paquet verificable, proves del mateix commit i protocol privat. No es desplega.

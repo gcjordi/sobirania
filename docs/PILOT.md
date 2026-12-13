@@ -7,3 +7,5 @@ Proves abans d'obrir-lo: CI del nucli, contenidor real, estat del Space i CPU Ba
 No s'ha configurat sincronització automàtica; una nova distribució ha de verificar la versió i copiar únicament fitxers públics del commit revisat. La llicència AGPL s'inclou. La dependència Lingua està fixada per versió, no hashes de roda; la base Python queda fixada pel digest de la prova real i cal mantenir-la actualitzada. No hi ha una auditoria de vulnerabilitats completa.
 
 Consolidació: el candidat Trixie corregit disposa d'inventari i escaneig Trivy (49137907113), però la porta estricta no està superada. El [registre de risc residual](RISC_RESIDUAL.md) identifica les troballes i les condicions de distribució/reversió. La frase anterior sobre auditoria incompleta es refereix a l'estat inicial del pilot; no s'ha auditat el runtime allotjat. El Space continua en la versió 0.6.7 anterior.
+
+El candidat 0.7.0-rc.1 incorpora un paquet verificable i protocol de distribució/reversió (DISTRIBUCIO.md). No s'ha autoritzat desplegar-lo al pilot.

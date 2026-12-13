@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/pilot-docker.yml'
       - 'Dockerfile'
+      - 'sobirania/__init__.py'
       - 'sobirania/guardian.py'
       - 'sobirania/server.py'
 permissions:

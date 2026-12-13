@@ -30,3 +30,5 @@ Connexions BOE i Idescat sense captures reals verificades; cap estadística ofic
 Mantenir GitHub com a font de veritat i el Space privat. No publicar credencials, captures o dades personals. No canviar maquinari ni activar serveis de pagament. Abans d'una distribució, registrar l'edició del corpus, commit de codi, manifest de distribució, resultats de CI i versió anterior disponible per reversió. No es fixa data de llançament sense evidències.
 
 [Registre de risc residual](RISC_RESIDUAL.md): 43 troballes altes preservades individualment, comparació automatitzada amb nous escaneigs i disposició pendent. No implica acceptació de risc ni canvi de visibilitat.
+
+Candidat 0.7.0-rc.1: [protocol de distribució](DISTRIBUCIO.md) i verificació de paquet contra commit. No distribuït. Auditoria 49139388190: comparació sense canvis, 43 altes residuals, 0 crítiques; porta bloquejada.

@@ -9,6 +9,7 @@ on:
       - 'lab/compara_risc.py'
       - 'lab/risc_residual.json'
       - 'Dockerfile'
+      - 'sobirania/__init__.py'
       - 'requirements-generatiu.txt'
 permissions:
   contents: read
