@@ -108,3 +108,5 @@ La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté
 [Registre d'edicions](docs/REGISTRE.md): manifest de fitxes i preguntes, verificació d'integritat i propostes locals de revisió no publicades automàticament.
 
 [Ingestió documental experimental](docs/INGESTIO.md): connector de metadades BOE i quarantena SQLite local. No s'integra al servidor ni es publica contingut automàticament.
+
+[Cua de revisió documental](docs/REVISIO_DOCUMENTAL.md): informe local de fitxes i preguntes potencialment afectades per metadades externes, sense alterar el corpus ni certificar vigència.

@@ -15,3 +15,5 @@ Execució 49131487741: totes dues peticions han acabat amb error_captura i zero 
 ## Correcció del contracte oficial
 
 Contrast amb la documentació tècnica del 2/09/2025, apartat 2.2.1, pàgines 9–10: https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf . L'exemple de data UTC inclou T i Z (AAAAMMDDTHHmmssZ), que la primera implementació rebutjava. El parser adopta aquest format exacte i valida calendari i hora. També exigeix els tres indicadors obligatoris S/N de derogació, anul·lació i vigència esgotada. Es conserven com a senyals declarats per la font, no es dedueix vigència de l'estat de consolidació. No es modifica el corpus registrat. Les mostres de prova són sintètiques. Aquest defecte és reproduïble però no acredita que fos la causa de les dues fallades reals: encara no hem vist els XML rebuts. No es repeteix la petició BOE dins de les 24 h següents a la prova anterior. El contracte real continua pendent.
+
+La correcció del contracte ha superat nucli 49131824801 i navegador 49131825001. [REVISIO_DOCUMENTAL.md](REVISIO_DOCUMENTAL.md) descriu la cua de revisió local derivada de captures verificades. No es repeteixen peticions en aquesta revisió.
