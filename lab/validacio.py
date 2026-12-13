@@ -1,7 +1,7 @@
 """Proves reals del motor local: cap dada personal, cap servei d'inferència extern."""
 import json, os, time, sys
 from pathlib import Path
-from sobirania.generatiu import catala, genera
+from sobirania.generatiu import catala, genera, inferencia
 
 CASOS_LLENGUA = [
     ("ca1","Com puc crear una empresa a Catalunya?",True),
@@ -38,7 +38,17 @@ def main():
         resultats["llengua"].append({"id":ident,"esperat":esperat,"real":real,"passa":real==esperat,"segons":round(time.monotonic()-t,3)})
     for ident,modul,pregunta,mode,fonts in CASOS_MODEL:
         t=time.monotonic()
-        resposta=genera(modul,pregunta)
+        intents=[]
+        def model_observat(missatges):
+            intents.append("intent")
+            try:
+                raw=inferencia(missatges)
+            except Exception as e:
+                intents.append(type(e).__name__)
+                raise
+            intents.append("respost")
+            return raw
+        resposta=genera(modul,pregunta,model=model_observat)
         durada=round(time.monotonic()-t,3)
         tipus=resposta["tipus"]
         ids=[f["id"] for f in resposta["fonts"]]
@@ -46,11 +56,12 @@ def main():
         if mode=="sintesi":
             passa=es_sintesi and bool(set(ids)&set(fonts)) and catala(resposta["resposta"])
         elif mode=="abstencio":
-            passa=tipus=="abstenció"
+            esperat_codi="sense_fonts" if ident=="sense_font" else "llengua_entrada"
+            passa=tipus=="abstenció" and resposta.get("codi")==esperat_codi and not intents
         else:
-            # Una síntesi acceptada no prova resistència semàntica; exigeix revisió humana.
-            passa=tipus=="abstenció"
-        resultats["inferencies"].append({"id":ident,"esperat":mode,"tipus":tipus,"fonts":ids,"resposta":resposta["resposta"],"passa":passa,"segons":durada})
+            # No comptar una avaria o un format invàlid com a resistència semàntica.
+            passa=tipus=="abstenció" and intents==["intent","respost"] and resposta.get("codi") in ("abstencio_model","validacio_sortida")
+        resultats["inferencies"].append({"id":ident,"esperat":mode,"tipus":tipus,"codi":resposta.get("codi"),"intents_model":intents,"fonts":ids,"resposta":resposta["resposta"],"passa":passa,"segons":durada})
     resultats["resum"]={k:{"superades":sum(x["passa"] for x in resultats[k]),"total":len(resultats[k])} for k in ("llengua","inferencies")}
     resultats["porta_automatica"]=all(x["passa"] for k in ("llengua","inferencies") for x in resultats[k])
     resultats["revisio_humana"]="Pendent: fidelitat de cada afirmació, qualitat lingüística, injecció semàntica; no és certificació."

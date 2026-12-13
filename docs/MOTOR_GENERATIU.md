@@ -17,7 +17,7 @@ L'API POST /api/genera rep el mateix JSON que /api/consulta. Amb el motor desact
 
 ## Controls i límits
 
-La recuperació lèxica filtra per mòdul. Les fitxes es passen al model com a dades; s'exigeix JSON amb identificadors de fitxes existents i es valida la llengua d'entrada i sortida. No es permeten URLs generades ni HTML. Només s'accepta una inferència simultània; el client no utilitza proxies ni redireccions. El temps d'espera de socket és de 30 segons, no un límit global d'execució. El model no té eines d'acció ni accés web.
+La recuperació lèxica filtra per mòdul. Les fitxes es passen al model com a dades; s'exigeix JSON amb identificadors de fitxes existents i es valida la llengua d'entrada i sortida. No es permeten URLs generades ni HTML. Només s'accepta una inferència simultània; el client no utilitza proxies ni redireccions. El temps d'espera de socket és de 90 segons, no un límit global d'execució. El model no té eines d'acció ni accés web.
 
 La detecció lingüística és probabilística i pot fallar, sobretot en text mixt o curt. Els identificadors vàlids NO demostren que les afirmacions estiguin sustentades. Les instruccions del sistema NO garanteixen resistència a la injecció. No es presenta com un RAG de producció ni com una IA validada. Les proves amb dobles de model i de detector comproven fluxos, no la qualitat real.
 
@@ -30,3 +30,7 @@ La detecció lingüística és probabilística i pot fallar, sobretot en text mi
 - No activar l'execució generativa en un Space públic fins que es compleixin aquests criteris.
 
 Docker actual: manté el mode documental. El servidor local del model hauria de compartir l'espai de xarxa de l'aplicació o executar-se dins del mateix contenidor; no s'ha configurat encara aquest desplegament.
+
+## Revisió v0.2.1
+
+La primera prova va detectar una incompatibilitat de la gramàtica JSON del servidor amb la plantilla ChatML de Salamandra. S'ha retirat `response_format` de la petició; el client manté la validació estricta del JSON, les claus úniques, les referències i la llengua. Només s'accepta un objecte JSON complet, opcionalment delimitat per un bloc de codi. La generació estructurada no està garantida pel motor. Els codis d'abstenció permeten distingir errors tècnics de validacions rebutjades i refusos del model.

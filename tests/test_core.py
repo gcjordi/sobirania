@@ -21,3 +21,5 @@ class TestCore(unittest.TestCase):
     def test_fonts(self):
         self.assertEqual(len({f['id'] for f in FONTS}),len(FONTS))
         self.assertTrue(all(f['modul'] in MODULS and f['url'].startswith('https://') for f in FONTS))
+    def test_plural_estadistica(self):
+        self.assertEqual(consulta('economia','Quines fonts estadístiques públiques hi ha disponibles?')['fonts'][0]['id'],'economia-idescat')

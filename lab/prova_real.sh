@@ -32,7 +32,7 @@ for i in $(seq 1 90); do
 done
 if [[ "$ready" != 1 ]]; then tail -80 "$d/servidor.log"; exit 1; fi
 set +e
-timeout 240 python -m lab.validacio
+timeout 540 python -m lab.validacio
 rc=$?
 set -e
 if [[ -r "/proc/$pid/status" ]]; then grep -E '^(VmRSS|VmHWM):' "/proc/$pid/status" || true; fi

@@ -63,4 +63,20 @@ class TestGeneratiu(unittest.TestCase):
             req=opener.return_value.open.call_args.args[0]
             self.assertEqual(req.full_url,"http://127.0.0.1:8080/v1/chat/completions")
             self.assertEqual(opener.call_args.args[0].proxies,{})
-            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"],30)
+            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"],90)
+    def test_error_no_compta_com_abstencio_model(self):
+        self.model.side_effect=TimeoutError("secret intern")
+        r=self.run_model()
+        self.assertEqual(r["codi"],"error_tecnic")
+        self.assertFalse(r["model_respost"])
+    def test_abstencio_explicita(self):
+        self.model.return_value='{"resposta":"","fonts":[]}'
+        r=self.run_model()
+        self.assertEqual(r["codi"],"abstencio_model")
+        self.assertTrue(r["model_respost"])
+    def test_json_duplicat(self):
+        self.model.return_value='{"resposta":"Un text de prova","resposta":"Un altre text de prova","fonts":["ciutadania-empresa"]}'
+        self.assertEqual(self.run_model()["codi"],"format")
+    def test_json_delimitat(self):
+        self.model.return_value="```json\n"+self.model.return_value+"\n```"
+        self.assertEqual(self.run_model()["codi"],"acceptada")

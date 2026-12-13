@@ -1,14 +1,98 @@
 [
- {"id":"ciutadania-tramits","modul":"ciutadania","titol":"Tràmits i serveis públics","text":"Per consultar tràmits, serveis i requisits administratius de Catalunya, adreça't al portal de tràmits de la Generalitat. Comprova els requisits, terminis i organisme competent a la fitxa oficial de cada tràmit.","url":"https://tramits.gencat.cat/","termes":"tràmit tràmits ciutadania serveis ajut ajuts certificat sol·licitud administració"},
- {"id":"ciutadania-empresa","modul":"ciutadania","titol":"Canal Empresa","text":"Canal Empresa és un punt de consulta per a l'activitat empresarial. Consulta-hi els tràmits i requisits aplicables a la creació i gestió d'una empresa.","url":"https://canalempresa.gencat.cat/","termes":"empresa empreses negoci autònom emprendre crear llicència"},
- {"id":"dret-portal","modul":"dret","titol":"Portal Jurídic de Catalunya","text":"El Portal Jurídic permet consultar normativa. Verifica sempre el text, la data, les modificacions i la vigència abans de fer-ne una interpretació jurídica.","url":"https://portaljuridic.gencat.cat/","termes":"dret llei lleis normativa legislació decret civil jurídic vigència"},
- {"id":"dret-dogc","modul":"dret","titol":"Diari Oficial de la Generalitat de Catalunya","text":"El DOGC és una font per localitzar disposicions i publicacions oficials. Consulta la publicació original i les correccions o modificacions posteriors.","url":"https://dogc.gencat.cat/","termes":"dogc decret disposició publicació oficial llei normativa"},
- {"id":"economia-idescat","modul":"economia","titol":"Institut d'Estadística de Catalunya","text":"L'Idescat ofereix informació estadística de Catalunya. Consulta les sèries, unitats, períodes de referència i notes metodològiques abans de comparar indicadors.","url":"https://www.idescat.cat/","termes":"pib economia estadística població ocupació atur renda indicador demografia"},
- {"id":"memoria-iec","modul":"memoria","titol":"Institut d'Estudis Catalans","text":"L'Institut d'Estudis Catalans és una font de consulta per a la llengua, la cultura i la recerca. Les seves publicacions i recursos permeten ampliar informació especialitzada.","url":"https://www.iec.cat/","termes":"català llengua cultura història memòria diccionari recerca"},
- {"id":"memoria-termcat","modul":"memoria","titol":"TERMCAT","text":"Consulta els recursos terminològics del TERMCAT per trobar denominacions i terminologia especialitzada en català.","url":"https://www.termcat.cat/","termes":"terminologia català llengua paraules termes traducció"},
- {"id":"govern-dades","modul":"govern","titol":"Dades obertes de Catalunya","text":"El portal de dades obertes permet localitzar conjunts de dades públics. Revisa la llicència, la cobertura, la qualitat i la data d'actualització de cada conjunt.","url":"https://analisi.transparenciacatalunya.cat/","termes":"govern dades obertes transparència administració pressupost"},
- {"id":"democracia-parlament","modul":"democracia","titol":"Parlament de Catalunya","text":"El portal del Parlament permet consultar informació institucional i activitat parlamentària. Distingeix entre propostes, tramitació i disposicions aprovades.","url":"https://www.parlament.cat/","termes":"parlament democràcia legislatura debat proposta participació"},
- {"id":"territori-icgc","modul":"territori","titol":"Institut Cartogràfic i Geològic de Catalunya","text":"Consulta la cartografia i els recursos geogràfics de l'ICGC. Verifica l'escala, les dates i les condicions d'ús de les dades.","url":"https://www.icgc.cat/","termes":"territori mapa cartografia municipi geografia infraestructura"},
- {"id":"internacional-eurlex","modul":"internacional","titol":"EUR-Lex","text":"EUR-Lex és un punt de consulta del dret de la Unió Europea. Verifica la versió lingüística, la vigència i les modificacions de cada document.","url":"https://eur-lex.europa.eu/","termes":"europa europea internacional ue tractat normativa"},
- {"id":"seguretat-ciber","modul":"seguretat","titol":"Agència de Ciberseguretat de Catalunya","text":"Consulta els recursos de prevenció, informació i conscienciació sobre ciberseguretat. No introdueixis credencials, secrets ni informació personal en aquesta demostració.","url":"https://ciberseguretat.gencat.cat/","termes":"seguretat ciberseguretat incident contrasenya privacitat protecció dades"}
+  {
+    "id": "ciutadania-tramits",
+    "modul": "ciutadania",
+    "titol": "Tràmits i serveis públics",
+    "text": "Per consultar tràmits, serveis i requisits administratius de Catalunya, adreça't al portal de tràmits de la Generalitat. Comprova els requisits, terminis i organisme competent a la fitxa oficial de cada tràmit.",
+    "url": "https://tramits.gencat.cat/",
+    "termes": "tràmit tràmits ciutadania serveis ajut ajuts certificat sol·licitud administració"
+  },
+  {
+    "id": "ciutadania-empresa",
+    "modul": "ciutadania",
+    "titol": "Canal Empresa",
+    "text": "Canal Empresa és un punt de consulta per a l'activitat empresarial. Consulta-hi els tràmits i requisits aplicables a la creació i gestió d'una empresa.",
+    "url": "https://canalempresa.gencat.cat/",
+    "termes": "empresa empreses negoci autònom emprendre crear llicència"
+  },
+  {
+    "id": "dret-portal",
+    "modul": "dret",
+    "titol": "Portal Jurídic de Catalunya",
+    "text": "El Portal Jurídic permet consultar normativa. Verifica sempre el text, la data, les modificacions i la vigència abans de fer-ne una interpretació jurídica.",
+    "url": "https://portaljuridic.gencat.cat/",
+    "termes": "dret llei lleis normativa legislació decret civil jurídic vigència"
+  },
+  {
+    "id": "dret-dogc",
+    "modul": "dret",
+    "titol": "Diari Oficial de la Generalitat de Catalunya",
+    "text": "El DOGC és una font per localitzar disposicions i publicacions oficials. Consulta la publicació original i les correccions o modificacions posteriors.",
+    "url": "https://dogc.gencat.cat/",
+    "termes": "dogc decret disposició publicació oficial llei normativa"
+  },
+  {
+    "id": "economia-idescat",
+    "modul": "economia",
+    "titol": "Institut d'Estadística de Catalunya",
+    "text": "L'Idescat ofereix informació estadística de Catalunya. Consulta les sèries, unitats, períodes de referència i notes metodològiques abans de comparar indicadors.",
+    "url": "https://www.idescat.cat/",
+    "termes": "pib economia estadística població ocupació atur renda indicador demografia estadístiques estadístic estadístics indicadors dades sèries"
+  },
+  {
+    "id": "memoria-iec",
+    "modul": "memoria",
+    "titol": "Institut d'Estudis Catalans",
+    "text": "L'Institut d'Estudis Catalans és una font de consulta per a la llengua, la cultura i la recerca. Les seves publicacions i recursos permeten ampliar informació especialitzada.",
+    "url": "https://www.iec.cat/",
+    "termes": "català llengua cultura història memòria diccionari recerca"
+  },
+  {
+    "id": "memoria-termcat",
+    "modul": "memoria",
+    "titol": "TERMCAT",
+    "text": "Consulta els recursos terminològics del TERMCAT per trobar denominacions i terminologia especialitzada en català.",
+    "url": "https://www.termcat.cat/",
+    "termes": "terminologia català llengua paraules termes traducció"
+  },
+  {
+    "id": "govern-dades",
+    "modul": "govern",
+    "titol": "Dades obertes de Catalunya",
+    "text": "El portal de dades obertes permet localitzar conjunts de dades públics. Revisa la llicència, la cobertura, la qualitat i la data d'actualització de cada conjunt.",
+    "url": "https://analisi.transparenciacatalunya.cat/",
+    "termes": "govern dades obertes transparència administració pressupost"
+  },
+  {
+    "id": "democracia-parlament",
+    "modul": "democracia",
+    "titol": "Parlament de Catalunya",
+    "text": "El portal del Parlament permet consultar informació institucional i activitat parlamentària. Distingeix entre propostes, tramitació i disposicions aprovades.",
+    "url": "https://www.parlament.cat/",
+    "termes": "parlament democràcia legislatura debat proposta participació"
+  },
+  {
+    "id": "territori-icgc",
+    "modul": "territori",
+    "titol": "Institut Cartogràfic i Geològic de Catalunya",
+    "text": "Consulta la cartografia i els recursos geogràfics de l'ICGC. Verifica l'escala, les dates i les condicions d'ús de les dades.",
+    "url": "https://www.icgc.cat/",
+    "termes": "territori mapa cartografia municipi geografia infraestructura"
+  },
+  {
+    "id": "internacional-eurlex",
+    "modul": "internacional",
+    "titol": "EUR-Lex",
+    "text": "EUR-Lex és un punt de consulta del dret de la Unió Europea. Verifica la versió lingüística, la vigència i les modificacions de cada document.",
+    "url": "https://eur-lex.europa.eu/",
+    "termes": "europa europea internacional ue tractat normativa"
+  },
+  {
+    "id": "seguretat-ciber",
+    "modul": "seguretat",
+    "titol": "Agència de Ciberseguretat de Catalunya",
+    "text": "Consulta els recursos de prevenció, informació i conscienciació sobre ciberseguretat. No introdueixis credencials, secrets ni informació personal en aquesta demostració.",
+    "url": "https://ciberseguretat.gencat.cat/",
+    "termes": "seguretat ciberseguretat incident contrasenya privacitat protecció dades"
+  }
 ]

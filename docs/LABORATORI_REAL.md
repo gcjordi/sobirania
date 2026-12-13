@@ -18,3 +18,7 @@ S'ha escollit Q3_K_M (1,28 GB), no Q4_K_M: el repositori TensorBlock només cons
 La porta automatitzada falla si algun cas no passa. Això és deliberat: cal estudiar falsos positius/negatius, respostes i temps, no ocultar errors. La fidelitat semàntica i la resistència adversària requereixen revisió humana i un corpus més ampli. El motor públic continua desactivat. No és una certificació cognitiva ni lingüística.
 
 Resultats: registres i resum del workflow. No s'ha definit cap execució periòdica.
+
+## Resultat inicial i correccions
+
+Execució 49122676890: integritat 2/2; Lingua 12/12; casos del nucli 6/10, però dues abstencions adversàries foren errors tècnics, no proves de resistència. Cap de les quatre consultes positives va generar una síntesi. VmHWM 2.222.004 kB (aprox. 2,12 GiB). Error: `Failed to initialize samplers` amb la gramàtica JSON generada per la plantilla. Correcció v0.2.1: generar sense gramàtica del servidor i validar el JSON al client; ampliar els termes del directori d'Idescat per cobrir variants plurals; registrar codis i intents reals, excloure errors tècnics i formats invàlids de les proves adversàries superades. La nova execució haurà de validar aquestes correccions. No s'ha rebaixat la porta de validació.
