@@ -1,0 +1,126 @@
+name: Laboratori de base alternativa Bookworm
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/base-alternativa.yml'
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ESCANER: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstrucció i inventari efectiu
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/auditoria"
+          # Resolem l'etiqueta oficial un cop i registrem la referència immutable.
+          docker pull docker.io/library/python:3.12.16-slim-bookworm
+          ref="$(docker image inspect --format '{{index .RepoDigests 0}}' docker.io/library/python:3.12.16-slim-bookworm)"
+          printf '%s\n' "$ref" | grep -Eq '^(docker.io/library/)?python@sha256:[0-9a-f]{64}$|^library/python@sha256:[0-9a-f]{64}
+          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova | tee "$RUNNER_TEMP/auditoria/imatge-id.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova dpkg-query -W > "$RUNNER_TEMP/auditoria/sistema.txt"
+          docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
+      - name: Acceptació Guardian de la base alternativa
+        run: |
+          set -eu
+          docker run -d --name sobirania-base-lab --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-auditoria:prova
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat; then break; fi
+            sleep 1
+          done
+          python lab/acceptacio_pilot.py
+          cp resultats-acceptacio-pilot.json "$RUNNER_TEMP/auditoria/"
+      - name: Escaneig sense socket Docker
+        if: always() && !cancelled()
+        run: |
+          set -eu
+          test -s "$RUNNER_TEMP/imatge-sobirania.tar"
+          docker pull "$ESCANER"
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          chmod 700 "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/auditoria"
+          chmod 644 "$RUNNER_TEMP/imatge-sobirania.tar"
+          escaneja() {
+            docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
+          }
+          escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
+          escaneja --format cyclonedx --output /sortida/sbom.cdx.json
+          docker run --rm --network none --cap-drop ALL "$ESCANER" --version
+          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria"
+      - if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/auditoria/resum.json" ]; then
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/auditoria/resum.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-base-bookworm
+          path: ${{ runner.temp }}/auditoria/
+          retention-days: 7
+          if-no-files-found: warn
+      - if: always()
+        run: |
+          docker rm -f sobirania-base-lab || true
+          rm -f "$RUNNER_TEMP/imatge-sobirania.tar" Dockerfile.bookworm.lab
+
+          printf '%s\n' "$ref" | tee "$RUNNER_TEMP/auditoria/base.txt"
+          # Conservem la configuració operativa; només substituïm la base i l'actualització APT.
+          python - "$ref" <<'PY'
+          import sys
+          from pathlib import Path
+          s=Path("Dockerfile").read_text()
+          i=s.index("COPY requirements-generatiu.txt .")
+          t="FROM "+sys.argv[1]+"\nWORKDIR /app\nRUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*\n"+s[i:]
+          Path("Dockerfile.bookworm.lab").write_text(t)
+          PY
+          docker build -f Dockerfile.bookworm.lab -t sobirania-auditoria:prova .
+          cp Dockerfile.bookworm.lab "$RUNNER_TEMP/auditoria/Dockerfile.bookworm.lab"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -c "import sys,ssl; assert sys.version_info[:2]==(3,12); print(sys.version);print(ssl.OPENSSL_VERSION)"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova cat /etc/os-release
+          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova | tee "$RUNNER_TEMP/auditoria/imatge-id.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova dpkg-query -W > "$RUNNER_TEMP/auditoria/sistema.txt"
+          docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
+      - name: Escaneig sense socket Docker
+        run: |
+          set -eu
+          docker pull "$ESCANER"
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          chmod 700 "$RUNNER_TEMP/trivy-cache" "$RUNNER_TEMP/auditoria"
+          chmod 644 "$RUNNER_TEMP/imatge-sobirania.tar"
+          escaneja() {
+            docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
+          }
+          escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
+          escaneja --format cyclonedx --output /sortida/sbom.cdx.json
+          docker run --rm --network none --cap-drop ALL "$ESCANER" --version
+          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria"
+      - if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/auditoria/resum.json" ]; then
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/auditoria/resum.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-pilot
+          path: ${{ runner.temp }}/auditoria/
+          retention-days: 7
+          if-no-files-found: warn
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/imatge-sobirania.tar"

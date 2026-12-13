@@ -53,3 +53,5 @@ El verificador local ha superat nucli 49134216520 i navegador 49134216547. Pilot
 Consolidació: nucli 49134524051 i seguretat HTTP 49134524057 (19 grups) superats. Els 32 fitxers operatius i de distribució examinats del Space v0.6.7 coincideixen en identificador Git amb el commit font 059129a8d7fc815ca0b6e28b2ce36a9875491a67. La comprovació de fitxers no acredita el runtime efectiu. Auditoria de dependències iniciada.
 
 Auditoria completa 49135369571: 90 components SBOM, 254 troballes, 56 altes i cap crítica; porta no superada. Actualització candidata de glibc, OpenSSL i zstd. Nova acceptació HTTP, Docker, navegador i escaneig pendents. No es distribueix la imatge candidata fins a disposar de resultats i revisar el risc residual.
+
+La correcció del contenidor ha superat nucli 49135826674, Docker 49135826672, Chromium 49135826753 i Guardian 49135826604. Auditoria 49135826666: 198 troballes, 47 altes sense fix indicat, 0 crítiques. Es prova una base Bookworm només al laboratori, sense modificar el Dockerfile operatiu ni el Space. La porta de dependències continua bloquejada.
