@@ -15,3 +15,11 @@ Pendents també: revisió de dependències, validació adversària del generatiu
 ## Incidència del visor v0.5.1
 
 Captura aportada per l'operador el 13/12/2026: RUNNING però resposta JSON «Recurs no trobat.». El servidor comparava la ruta HTTP amb la cadena completa, inclosos eventuals paràmetres del visor. Aquesta és una causa reproduïble i probable; la captura no mostra l'URL interna exacta. v0.5.2 separa la ruta literal dels paràmetres GET/HEAD, manté les rutes tancades i no reflecteix ni desa la cadena de consulta. S'afegeixen quatre proves HTTP i es modifica l'entrada Chromium per reproduir una URL amb paràmetres ficticis. L'acceptació allotjada continuarà pendent fins a una comprovació autenticada de l'operador.
+
+## Verificació posterior — v0.5.2
+
+L'operador ha confirmat visualment el 13/12/2026 que el visor allotjat mostra la interfície v0.5.2 i el menú de mòduls. L'estat del Space és RUNNING, privat, CPU Basic activa. Commit HF 93272a8bdd0c6e725c64fc25815b5c2f2c80fff5, font GitHub 08ff25810ab805fb05efa61fbdbeb535f5eedbc7. Proves de nucli 49128132303, Docker 49128132376 i Chromium 49128132317: superades. La captura acredita càrrega del visor i menú; no acredita tots els fluxos interactius allotjats.
+
+El laboratori real 49128132293 ha obtingut 12/12 proves lingüístiques, 12/13 casos del sistema (4/5 consultes positives), 0/2 abstencions adversàries sense filtre. Porta global no superada. El motor generatiu continua desactivat; no s'han rebaixat els criteris.
+
+S'incorpora lab/acceptacio_pilot.py i el workflow acceptacio-pilot.yml, amb 14 grups de proves HTTP de regressió sobre el contenidor local. Inclou rutes tancades, capçaleres, validació estructural, transport ambigu, català, aïllament, falsificació explícita en agents/coordinador, quarantena, simulació i limitació global. La prova de càrrega és estrictament local, acotada a 80 peticions o 5 segons, no una prova DDoS ni un test sobre el Space. El workflow només s'executa manualment o si es modifica la pròpia bateria; no es desplega codi nou. No és una auditoria externa o certificació.

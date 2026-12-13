@@ -1,0 +1,36 @@
+name: Acceptació de seguretat del pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/acceptacio-pilot.yml'
+      - 'lab/acceptacio_pilot.py'
+permissions:
+  contents: read
+jobs:
+  acceptacio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t sobirania-acceptacio:prova .
+      - run: |
+          docker run -d --name sobirania-acceptacio --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-acceptacio:prova
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat; then break; fi
+            sleep 1
+          done
+          python lab/acceptacio_pilot.py
+      - if: always()
+        run: |
+          if [ -f resultats-acceptacio-pilot.json ]; then
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat resultats-acceptacio-pilot.json >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        run: docker rm -f sobirania-acceptacio || true
