@@ -86,7 +86,7 @@ def valida_xml(raw):
     return sorted(resultats,key=lambda x:x["id"])
 
 def descarrega():
-    req=Request(URL,headers={"Accept":"application/xml, text/xml","Accept-Encoding":"identity","User-Agent":"SobiranIA/0.3.0 (prova documental limitada)"})
+    req=Request(URL,headers={"Accept":"application/xml, text/xml","Accept-Encoding":"identity","User-Agent":"SobiranIA/0.3.1 (prova documental limitada)"})
     with build_opener(ProxyHandler({}),SenseRedireccions()).open(req,timeout=20) as r:
         if r.status!=200 or r.geturl()!=URL:
             raise ValueError("Origen de la resposta inesperat.")

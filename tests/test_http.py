@@ -39,3 +39,12 @@ class TestHTTP(unittest.TestCase):
             data=json.load(r)
             self.assertEqual(len(data['recursos']),3)
             self.assertTrue(all(x['ingestat'] is False for x in data['recursos']))
+
+    def test_corpus_estat(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ",{"SOBIRANIA_MAGATZEM":""}):
+            with self.get('/api/corpus/estat') as r:
+                x=json.load(r)
+                self.assertEqual(x['estat'],'no_configurat')
+                self.assertFalse(x['publicacio'])
+                self.assertIsNone(x['darrera'])

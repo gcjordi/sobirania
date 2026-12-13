@@ -1,10 +1,6 @@
 name: Connector Idescat - preflight
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/idescat-preflight.yml'
 permissions:
   contents: read
 concurrency:

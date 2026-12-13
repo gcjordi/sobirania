@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.3.0
+# SobiranIA · v0.3.1
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -20,7 +20,7 @@ Infraestructura cognitiva oberta per explorar el disseny de la República Catala
 - API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
 - Execució local amb Python 3.11 o posterior, sense dependències externes.
 
-Inclou un adaptador generatiu local experimental, desactivat per defecte. Encara no s'ha validat amb un LLM real. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
+Inclou un adaptador generatiu local experimental, desactivat per defecte. S'ha provat amb Salamandra real: 13/13 casos inicials del sistema complet i 12/12 lingüístics, però 0/2 abstencions adversàries sense filtre; la porta global encara no s'ha superat. Les fitxes són textos originals de caràcter orientatiu, no còpies de les fonts ni dades actualitzades en directe. Els enllaços no s'han verificat en aquesta execució. La interfície i els textos propis són en català, però no hi ha detecció estricta de l'idioma de les entrades. Les fonts externes poden oferir altres llengües. No és un servei preparat per a exposició pública a gran escala.
 
 ## Motor generatiu opcional
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.3.0 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.3.0
+docker build -t sobirania:0.3.1 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.3.1
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -70,3 +70,5 @@ Vegeu també `docs/PRINCIPIS.md`, `docs/ARQUITECTURA.md` i `docs/SEGURETAT.md`.
 [Catàleg inicial i política d'ingestió](docs/CORPUS.md). L'API GET /api/corpus exposa tres referències oficials documentades, encara sense ingestió de dades ni indexació.
 
 El [connector estadístic experimental](docs/CONNECTOR_IDESCAT.md) permet captures locals en quarantena; el motor generatiu conserva els controls de v0.2.5 i roman desactivat per defecte.
+
+El magatzem local de captures en quarantena permet consultar l'estat a GET /api/corpus/estat. La primera petició real va retornar HTTP 503; no hi ha dades oficials importades. L'accés extern és manual.

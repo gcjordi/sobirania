@@ -6,6 +6,7 @@ from . import __version__
 from .core import MODULS, FONTS, consulta, pressupost
 from .generatiu import genera, habilitat
 from .corpus import cataleg
+from .magatzem import estat_local
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class Handler(BaseHTTPRequestHandler):
@@ -25,6 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in files:
             name,mime=files[self.path]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
         elif self.path=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
+        elif self.path=='/api/corpus/estat': self.reply(200,estat_local())
         elif self.path=='/api/corpus': self.reply(200,{'estat':'catàleg de referències, sense ingestió','recursos':cataleg()})
         elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})

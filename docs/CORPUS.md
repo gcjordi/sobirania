@@ -23,3 +23,7 @@ No s'ha habilitat una ingestió automàtica ni s'han contractat recursos.
 ## Connector experimental v0.3.0
 
 Vegeu [CONNECTOR_IDESCAT.md](CONNECTOR_IDESCAT.md). S'ha implementat la captura local en quarantena de dos indicadors agregats i la verificació del manifest. Encara no hi ha ingestió activa al recuperador ni publicació de dades. El workflow inicial comprova el contracte real una vegada, sense publicar l'XML.
+
+## Magatzem local v0.3.1
+
+El connector incorpora inventari de captures, verificació local, limitació d'intents i metadades d'estat accessibles des de la web. Cap captura real ha estat confirmada. La quarantena es manté i no s'exposen els valors ni es fan servir al recuperador. Vegeu CONNECTOR_IDESCAT.md.
