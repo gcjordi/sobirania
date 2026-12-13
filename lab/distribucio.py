@@ -45,6 +45,8 @@ FITXERS = [
     "docs/PRIVACITAT.md",
     "docs/RC_080.md",
     "docs/RC_080_2.md",
+    "docs/RC_080_3.md",
+    "docs/INTEGRITAT_DEPENDENCIES_RC2.md",
     "docs/RECEPCIO.md",
     "docs/REGISTRE.md",
     "docs/REVISIO_EDITORIAL_ED2.md",

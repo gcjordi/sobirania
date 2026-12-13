@@ -63,3 +63,7 @@ No s'ha creat cap release estable ni canviat la visibilitat del Space. La valida
 Actualització posterior: reflow 320 px superat (49152810129); rulesets de main i tags actius i verificats per API (29428334, 29428359). Es prepara una PR de governança per comprovar els nou workflows sense filtres de paths en PR cap a main. Cap canvi al runtime, corpus o Space. La protecció de PR obligatòria no s'activa fins que els checks estiguin verificats.
 
 Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent autoritzat. Es mantenen commits fast-forward directes a main i integració autònoma de canvis propis; no s'activa PR obligatòria universal. Les contribucions externes requereixen aprovació explícita del titular i CI satisfactòria. Les autoritzacions específiques de llançament i exposició es mantenen. Vegeu [governança](GITHUB_HARDENING.md).
+
+## RC.3: runtime mínim
+
+[Notes del candidat](RC_080_3.md). La variant multi-stage del laboratori 49155060062 ha superat Guardian 19/19 i Trivy (41 components, zero troballes). Pip només s'actualitza al builder; el runtime desinstal·la pip i retira ensurepip, copia Lingua verificat amb hashes i conserva metadades. Inventari via importlib.metadata, cobertura OS/Python sense exclusions. Resultats de la imatge reconstruïda del candidat pendents; no es modifica el llindar HIGH/CRITICAL ni s'accepta risc. La RC.2 privada continua allotjada i no s'autoritza cap actualització ni obertura automàtica del Space. Resten les portes humanes, jurídiques i operatives.

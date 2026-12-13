@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-rc.2
+# SobiranIA · v0.8.0-rc.3
 
-Candidat de consolidació documental, computacional i d'interoperabilitat local. No desplegat al pilot ni aprovat per a exposició pública. El laboratori Alpine ha superat la porta de dependències; la revalidació del nou candidat operatiu és obligatòria i pendent. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
+Candidat de consolidació documental, computacional i d'interoperabilitat local amb runtime mínim. El laboratori sense instal·ladors ha superat Guardian i Trivy amb zero troballes; la revalidació del nou candidat operatiu és obligatòria. No desplegat al pilot ni aprovat per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -41,8 +41,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.8.0-rc.2 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.8.0-rc.2
+docker build -t sobirania:0.8.0-rc.3 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.8.0-rc.3
 ```
 
 El Dockerfile està preparat per a proves de pilot, amb Lingua, usuari no root i motor generatiu desactivat. La validació Docker es fa en un workflow específic; no implica desplegament públic. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -99,7 +99,7 @@ Controls de frontera HTTP, concurrència acotada i mode documental estricte conf
 
 ## Pilot privat
 
-El pilot privat v0.6.7 està documentat a Hugging Face CPU Basic, sense GPU ni motor generatiu. El candidat v0.8.0-rc.2 no hi està desplegat; la verificació autenticada continua pendent. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
+El pilot privat v0.8.0-rc.2 està desplegat a Hugging Face CPU Basic, sense GPU ni motor generatiu; la consulta documental real ha estat confirmada. La RC.3 no hi està desplegada ni autoritzada; l'acceptació completa allotjada continua pendent. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
 
 La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
 
@@ -152,3 +152,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Expedient de decisió del candidat 0.8.0-rc.1](docs/DECISIO_RC_080.md): evidències, riscos oberts i condicions d'acceptació privada. Document posterior al commit candidat; no modifica el paquet ja verificat.
 
 [Nou candidat 0.8.0-rc.2 i migració de base](docs/RC_080_2.md) · [Contrast editorial de l'edició 2](docs/REVISIO_EDITORIAL_ED2.md).
+
+[Notes RC.3 i runtime mínim](docs/RC_080_3.md).

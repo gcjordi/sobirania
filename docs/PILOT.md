@@ -9,3 +9,7 @@ No s'ha configurat sincronització automàtica; una nova distribució ha de veri
 Consolidació: el candidat Trixie corregit disposa d'inventari i escaneig Trivy (49137907113), però la porta estricta no està superada. El [registre de risc residual](RISC_RESIDUAL.md) identifica les troballes i les condicions de distribució/reversió. La frase anterior sobre auditoria incompleta es refereix a l'estat inicial del pilot; no s'ha auditat el runtime allotjat. El Space continua en la versió 0.6.7 anterior.
 
 El candidat 0.7.0-rc.1 incorpora un paquet verificable i protocol de distribució/reversió (DISTRIBUCIO.md). No s'ha autoritzat desplegar-lo al pilot.
+
+## RC.3: runtime mínim
+
+[Notes del candidat](RC_080_3.md). La variant multi-stage del laboratori 49155060062 ha superat Guardian 19/19 i Trivy (41 components, zero troballes). Pip només s'actualitza al builder; el runtime desinstal·la pip i retira ensurepip, copia Lingua verificat amb hashes i conserva metadades. Inventari via importlib.metadata, cobertura OS/Python sense exclusions. Resultats de la imatge reconstruïda del candidat pendents; no es modifica el llindar HIGH/CRITICAL ni s'accepta risc. La RC.2 privada continua allotjada i no s'autoritza cap actualització ni obertura automàtica del Space. Resten les portes humanes, jurídiques i operatives.

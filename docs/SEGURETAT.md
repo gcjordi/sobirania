@@ -39,3 +39,7 @@ Confinament local 49137389066: verificats UID no root, capabilities buides, no-n
 ## Candidat 0.8.0-rc.2
 
 Base Alpine fixada per digest, instal·lació de Lingua 2.2.0 només des de wheels, UID 10001, motor generatiu desactivat. El laboratori de la base ha superat Guardian i l'escaneig de dependències sense troballes HIGH/CRITICAL. Revalidació del candidat pendent; no és garantia del runtime allotjat. Les condicions de xarxa, disponibilitat, càrrega i TLS del proveïdor s'han de validar per separat.
+
+## RC.3: runtime mínim
+
+[Notes del candidat](RC_080_3.md). La variant multi-stage del laboratori 49155060062 ha superat Guardian 19/19 i Trivy (41 components, zero troballes). Pip només s'actualitza al builder; el runtime desinstal·la pip i retira ensurepip, copia Lingua verificat amb hashes i conserva metadades. Inventari via importlib.metadata, cobertura OS/Python sense exclusions. Resultats de la imatge reconstruïda del candidat pendents; no es modifica el llindar HIGH/CRITICAL ni s'accepta risc. La RC.2 privada continua allotjada i no s'autoritza cap actualització ni obertura automàtica del Space. Resten les portes humanes, jurídiques i operatives.
