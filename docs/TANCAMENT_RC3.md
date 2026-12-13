@@ -41,3 +41,7 @@ Actualització administrativa: A3 superat (zero deploy keys). A4 parcial: l'inve
 ## Decisió de governança d'integracions
 
 A4: el titular prefereix conservar els accessos actuals de les eines autoritzades al seu compte per al desenvolupament propi. Aquesta decisió no concedeix permisos a altres usuaris de les mateixes eines. Resta el risc inherent de les instal·lacions amb escriptura i de la seguretat del proveïdor; no s'han verificat tots els permisos ni la separació interna de comptes. Vegeu [GITHUB_HARDENING.md](GITHUB_HARDENING.md). Cap revocació, ampliació de permisos, canvi del PILOT o autorització pública. S'atura la revisió manual repetitiva d'Apps i es passa a les comprovacions operatives B i independents C, sense declarar-les superades.
+
+## Acceptació del ZIP i B1
+
+[Acceptació ZIP 49160296415](https://github.com/gcjordi/sobirania/actions/runs/49160296415): success, paquet original RC.3 verificat i reconstruït a partir de la distribució sola, E2E a 320 px superat. Nucli 49160296562 superat. [Acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md): B1 verificat en HF per captura, guia del corpus revisat amb resposta, font i avisos esperats. Resta B2–B4 allotjats, B5 parcial i revisions independents C. Cap canvi operatiu ni d'accés. No es crea release ni es modifica la visibilitat.

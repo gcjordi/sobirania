@@ -49,3 +49,7 @@ A3 superat per captura: cap deploy key. A4 parcial: inventari visual d'Apps del 
 ## Decisió A4 — integracions
 
 El titular ha decidit conservar les Apps ja autoritzades i els seus permisos actuals per al seu propi desenvolupament, sense ampliar-los ni donar permisos humans a contribuïdors externs. La proposta de restringir indiscriminadament totes les altres Apps queda substituïda. Vegeu [distinció d'identitat i risc residual](GITHUB_HARDENING.md). Es registra la decisió de configuració com a resolta, no una auditoria dels permisos efectius o del funcionament intern de cada servei. No cal repetir captures d'Apps per aplicar aquesta decisió. B i C continuen pendents en els apartats no comprovats.
+
+## Acceptació B1 — 13/12/2026
+
+B1 superat per captura de l'operador: resposta esperada del corpus, font, data i advertiment de vigència no certificada. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). No cal repetir B1 ni la consulta documental anterior. B2–B4 continuen pendents en HF; B5 parcial (metadades i generatiu segons visor verificats, accés efectiu i proveïdor pendents). Les proves locals del ZIP a 320 px han passat; no substitueixen aquestes portes.
