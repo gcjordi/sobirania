@@ -1,2 +1,2 @@
 """Nucli de SobiranIA."""
-__version__ = '0.8.0-dev.2'
+__version__ = '0.8.0-dev.3'

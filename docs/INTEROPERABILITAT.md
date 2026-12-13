@@ -24,3 +24,7 @@ print(r["codi"], r["resposta"])
 ```
 
 El client limita el cos a 8192 bytes mitjançant Guardian i la resposta a 2 MiB. Comprova camps de primer nivell, MIME, JSON sense duplicats ni valors no finits i complexitat de resposta. No activa inferència. Els errors HTTP es retornen com ErrorClient amb estat numèric; no hi ha reintents automàtics. Després d'un error de transport o resposta cal repetir la descoberta. La descoberta no certifica que el perfil no pugui canviar posteriorment: es pressuposa una instància local controlada. El temps és d'inactivitat de socket, no un termini absolut. Les comprovacions del client no substitueixen Guardian ni les validacions del servidor. No hi ha suport remot ni integracions amb CiberIA, CyberPulse o AIgraphStudio en aquesta fase. Proves de loopback, compatibilitat, expedient, errors i respostes simulades.
+
+## Intercanvi d'edicions documentals
+
+[Format experimental fora de línia](INTERCANVI.md), amb manifest, comparació d'edicions i cap importació automàtica. Encara no hi ha transport entre nodes ni autenticació d'origen.

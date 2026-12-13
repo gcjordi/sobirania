@@ -73,3 +73,5 @@ Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparaci�
 0.7.0-rc.1 (5332af16f3cd4006e483164a19e7b4d9aabdd291): nucli 306/306, Docker, Chromium, Guardian 19/19 i paquet 64 fitxers verificats superats; auditoria 49139942148 no superada (43 altes). Es conserva el candidat i s'inicia 0.8.0-dev.1, contracte de descoberta experimental. No es desplega al pilot.
 
 0.8.0-dev.1: nucli 49140743573, Docker 49140743618, Chromium 49140743774, Guardian 49140743694 i paquet 49140743623 superats. Auditoria 49140743628 no superada. 0.8.0-dev.2 incorpora client experimental local, sense canvis de rutes ni desplegament al pilot. Validació pendent.
+
+0.8.0-dev.2: nucli 49141151458, Docker 49141151480, Guardian 49141151450, Chromium 49141151459 i paquet 49141151462 superats; auditoria 49141151545 no superada. 0.8.0-dev.3 incorpora intercanvi documental fora de línia, verificació i comparació sense importació. Pilot intacte.
