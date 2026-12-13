@@ -1,0 +1,403 @@
+{
+  "esquema": 1,
+  "commit": "a10330e8507cb22a7b9cb8dc757a97f7ba790b9e",
+  "execucio": 49137907113,
+  "instant_utc": "2026-12-13T17:03:51.851559+00:00",
+  "estat": "risc_no_acceptat",
+  "troballes_per_severitat": {
+    "CRITICAL": 0,
+    "HIGH": 43,
+    "MEDIUM": 63,
+    "LOW": 70,
+    "UNKNOWN": 16
+  },
+  "altes_i_critiques": [
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "bsdutils",
+      "instal·lada": "1:2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "bsdutils",
+      "instal·lada": "1:2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "bsdutils",
+      "instal·lada": "1:2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "bsdutils",
+      "instal·lada": "1:2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-54369",
+      "paquet": "libacl1",
+      "instal·lada": "2.3.2-2+b1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "libblkid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "libblkid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "libblkid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "libblkid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "liblastlog2-2",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "liblastlog2-2",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "liblastlog2-2",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "liblastlog2-2",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "libmount1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "libmount1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "libmount1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "libmount1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "paquet": "libncursesw6",
+      "instal·lada": "6.5+20250216-2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "libsmartcols1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "libsmartcols1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "libsmartcols1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "libsmartcols1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-119373",
+      "paquet": "libsqlite3-0",
+      "instal·lada": "3.46.1-7+deb13u2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-119374",
+      "paquet": "libsqlite3-0",
+      "instal·lada": "3.46.1-7+deb13u2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-119379",
+      "paquet": "libsqlite3-0",
+      "instal·lada": "3.46.1-7+deb13u2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-16742",
+      "paquet": "libsystemd0",
+      "instal·lada": "257.13-1~deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "paquet": "libtinfo6",
+      "instal·lada": "6.5+20250216-2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-16742",
+      "paquet": "libudev1",
+      "instal·lada": "257.13-1~deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "libuuid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "libuuid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "libuuid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "libuuid1",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "login",
+      "instal·lada": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "login",
+      "instal·lada": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "login",
+      "instal·lada": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "login",
+      "instal·lada": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "paquet": "ncurses-base",
+      "instal·lada": "6.5+20250216-2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "paquet": "ncurses-bin",
+      "instal·lada": "6.5+20250216-2",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "paquet": "perl-base",
+      "instal·lada": "5.40.1-6+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "paquet": "util-linux",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78408",
+      "paquet": "util-linux",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78409",
+      "paquet": "util-linux",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    },
+    {
+      "id": "CVE-2026-78410",
+      "paquet": "util-linux",
+      "instal·lada": "2.41.5-0+deb13u1",
+      "corregida": null,
+      "severitat": "HIGH",
+      "classe": "os-pkgs",
+      "objectiu": "/entrada/imatge.tar (debian 13.8)"
+    }
+  ]
+}

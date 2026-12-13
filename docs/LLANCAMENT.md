@@ -13,7 +13,7 @@ Data de definició: 13/12/2026. Abast proposat: distribució oberta del codi i d
 | Navegador | Fluxos funcionals en 1440 i 390 px, sense peticions externes automàtiques ni errors JS | CI anterior superada |
 | Seguretat HTTP | Bateria actualitzada sobre el mateix codi candidat, límits i aïllament | 19/19 grups superats: 49134524057 |
 | Dependències | Inventari de components, comprovació de vulnerabilitats amb data, revisió i disposició explícita de troballes | Imatge corregida 49135826666: 47 altes, 0 crítiques; porta no superada. Bookworm descartat (69 altes, 2 crítiques); Trixie corregit mantingut. Confinament local 49137389066 superat; retirada de mount validada: 43 altes residuals, 0 crítiques; porta no superada |
-| Accessibilitat | Revisió de teclat, focus, etiquetes, contrast i errors; proves automatitzades i verificació humana | Regressió de focus detectada a 49138366026; correcció en validació; revisió humana pendent |
+| Accessibilitat | Revisió de teclat, focus, etiquetes, contrast i errors; proves automatitzades i verificació humana | Correcció i proves automatitzades superades: 49138747911; revisió humana pendent |
 | Allotjament | Font/Space coherents; TLS, proxy, límits, acceptació funcional autenticada i pla de reversió | Parcial; runtime privat RUNNING no és acceptació |
 | Transparència i privacitat | Abast no institucional, simulacions fictícies, absència de persistència pròpia, límits del proveïdor i canal de vulnerabilitats | Nota tècnica i SECURITY.md incorporats; comprovació del proveïdor, contacte privat efectiu i revisió jurídica pendents |
 | Revisió editorial | Contrast de resums i adequació de les preguntes; avisos de vigència | Independent pendent |
@@ -28,3 +28,5 @@ Connexions BOE i Idescat sense captures reals verificades; cap estadística ofic
 ## Operació
 
 Mantenir GitHub com a font de veritat i el Space privat. No publicar credencials, captures o dades personals. No canviar maquinari ni activar serveis de pagament. Abans d'una distribució, registrar l'edició del corpus, commit de codi, manifest de distribució, resultats de CI i versió anterior disponible per reversió. No es fixa data de llançament sense evidències.
+
+[Registre de risc residual](RISC_RESIDUAL.md): 43 troballes altes preservades individualment, comparació automatitzada amb nous escaneigs i disposició pendent. No implica acceptació de risc ni canvi de visibilitat.

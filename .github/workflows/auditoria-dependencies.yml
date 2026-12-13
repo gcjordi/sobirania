@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/auditoria-dependencies.yml'
       - 'lab/resum_auditoria.py'
+      - 'lab/compara_risc.py'
+      - 'lab/risc_residual.json'
       - 'Dockerfile'
       - 'requirements-generatiu.txt'
 permissions:
@@ -42,7 +44,11 @@ jobs:
           escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
           escaneja --format cyclonedx --output /sortida/sbom.cdx.json
           docker run --rm --network none --cap-drop ALL "$ESCANER" --version
-          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria"
+          resultat=0
+          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria" || resultat=$?
+          test -s "$RUNNER_TEMP/auditoria/resum.json"
+          python lab/compara_risc.py "$RUNNER_TEMP/auditoria"
+          exit "$resultat"
       - if: always()
         run: |
           if [ -f "$RUNNER_TEMP/auditoria/resum.json" ]; then
