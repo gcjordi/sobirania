@@ -106,3 +106,66 @@ async function initCoord(){
     }catch(e){outCoord.textContent='No s’han pogut carregar els perfils.';}
 }
 initCoord();
+
+let darrerPluri=null;
+const pluriOut=$('resultat-pluri'),exportaPluri=$('exporta-pluri');
+const campsBase=[['pib','PIB inicial (M€)',1,10000000],['poblacio','Població inicial (habitants)',1000,100000000],['ingressos','Ingressos inicials (M€)',0,10000000],['despeses','Despeses inicials (M€)',0,10000000]];
+const campsHip=[['creixement_pib','Creixement nominal anual del PIB (%)',-20,20],['creixement_poblacio','Creixement anual de població (%)',-10,10],['pressio_ingressos','Ingressos sobre el PIB (%)',0,100],['creixement_despeses','Creixement nominal anual de despesa (%)',-20,20]];
+const catsPluri=[['salut','Salut'],['educacio','Educació'],['proteccio_social','Protecció social'],['infraestructures','Infraestructures'],['altres','Altres']];
+function campPluri(id,t,v,min,max,step=.01){
+    const l=node('label',t),i=document.createElement('input');
+    i.id=id;i.type='number';i.value=v;i.min=min;i.max=max;i.step=step;i.required=true;l.append(i);return l;
+}
+async function initPluri(){
+    try{
+        const x=await api('/api/laboratori/exemple'),div=$('camps-pluri'),base=node('fieldset','');
+        base.append(node('legend','Punt de partida comú — fictici'));
+        for(const [k,t,min,max] of campsBase)base.append(campPluri('pluri-base-'+k,t,x.base[k],min,max,k==='poblacio'?1:.01));
+        base.append(campPluri('pluri-anys','Horitzó (anys)',x.anys,1,15,1));div.append(base);
+        const cols=node('div','');cols.className='escenaris-pluri';
+        for(const a of ['a','b']){
+            const f=node('fieldset','');f.append(node('legend','Escenari '+a.toUpperCase()));
+            for(const [k,t,min,max] of campsHip)f.append(campPluri('pluri-'+a+'-'+k,t,x.escenaris[a][k],min,max));
+            f.append(node('p','Distribució de despesa (%) — suma 100'));
+            for(const [k,t] of catsPluri)f.append(campPluri('pluri-'+a+'-'+k,t,x.escenaris[a].repartiment[k],0,100));
+            cols.append(f);
+        }
+        div.append(cols);$('calcula-pluri').disabled=false;
+    }catch(e){pluriOut.textContent='No s’ha pogut preparar la simulació.';}
+}
+function llegeixPluri(){
+    const val=id=>$(id).valueAsNumber,base=Object.fromEntries(campsBase.map(([k])=>[k,val('pluri-base-'+k)])),escenaris={};
+    for(const a of ['a','b']){
+        escenaris[a]=Object.fromEntries(campsHip.map(([k])=>[k,val('pluri-'+a+'-'+k)]));
+        escenaris[a].repartiment=Object.fromEntries(catsPluri.map(([k])=>[k,val('pluri-'+a+'-'+k)]));
+    }
+    return {base,anys:val('pluri-anys'),escenaris};
+}
+function taulaPluri(caps,files){
+    const wrap=node('div','');wrap.className='taula-pluri';
+    const table=node('table',''),head=node('thead',''),tr=node('tr','');
+    for(const c of caps){const th=node('th',c);th.scope='col';tr.append(th);}
+    head.append(tr);table.append(head);
+    const body=node('tbody','');for(const f of files){const row=node('tr','');for(const c of f)row.append(node('td',c));body.append(row);}
+    table.append(body);wrap.append(table);return wrap;
+}
+function mostraPluri(r){
+    const fmt=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2}),f=v=>fmt.format(Number(v));
+    pluriOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis));
+    const a=r.resultats.a,b=r.resultats.b,af=a[a.length-1],bf=b[b.length-1],d=r.diferencia_final_b_menys_a;
+    const met=[['pib_meur','PIB (M€)'],['poblacio','Població'],['ingressos_meur','Ingressos (M€)'],['despeses_meur','Despeses (M€)'],['saldo_meur','Saldo (M€)'],['saldo_pib_pct','Saldo / PIB (%) — diferència en punts'],['saldo_acumulat_meur','Saldo acumulat (M€)'],['pib_per_habitant_eur','PIB per habitant (€)'],['despesa_per_habitant_eur','Despesa per habitant (€)']];
+    pluriOut.append(node('h4','Comparació al final de l’horitzó'),taulaPluri(['Indicador','A','B','B − A'],met.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),node('h4','Evolució del saldo anual (M€)'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.saldo_meur),f(b[i].saldo_meur)])),node('h4','Assignació final de la despesa (M€)'),taulaPluri(['Àmbit','A','B'],catsPluri.map(([k,t])=>[t,f(af.assignacio_meur[k]),f(bf.assignacio_meur[k])])),node('p','SHA-256 de les hipòtesis i el mètode: '+r.sha256_hipotesis));
+}
+$('form-pluri').addEventListener('input',()=>{darrerPluri=null;exportaPluri.disabled=true;});
+$('form-pluri').addEventListener('submit',async e=>{
+    e.preventDefault();darrerPluri=null;exportaPluri.disabled=true;$('calcula-pluri').disabled=true;
+    const x=llegeixPluri(),sig=JSON.stringify(x);pluriOut.textContent='Calculant els escenaris...';
+    try{const r=await api('/api/laboratori/simula',x);if(sig!==JSON.stringify(llegeixPluri())){pluriOut.textContent='Hipòtesis modificades; torna a calcular.';return;}mostraPluri(r);darrerPluri=r;exportaPluri.disabled=false;}
+    catch(e){pluriOut.textContent=e.message;}finally{$('calcula-pluri').disabled=false;}
+});
+exportaPluri.addEventListener('click',()=>{
+    if(!darrerPluri)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(darrerPluri,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='sobirania-escenaris-ficticis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+initPluri();

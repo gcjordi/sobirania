@@ -78,3 +78,14 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/coordinador/consulta',{'pregunta':'Normativa','agents':['root']})
         self.assertEqual(e.exception.code,400)
+
+    def test_laboratori_exemple_i_simulacio(self):
+        with self.get('/api/laboratori/exemple') as r: x=json.load(r)
+        with self.post('/api/laboratori/simula',x) as r:
+            y=json.load(r)
+            self.assertEqual(len(y['resultats']['a']),6)
+            self.assertFalse(y['dades_oficials'])
+    def test_laboratori_invalid(self):
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/laboratori/simula',{'anys':100})
+        self.assertEqual(e.exception.code,400)
