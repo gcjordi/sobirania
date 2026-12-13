@@ -7,3 +7,11 @@ Indexa exclusivament els sis resums revisats de v0.6.0; mai captures en quarante
 Mostra inicial: dotze consultes positives reformulades, sis fora de cobertura; comparem top-1 i top-3 amb cerca lèxica, i comparem la similitud mínima positiva i màxima negativa. Porta experimental definida abans d'execució: almenys 9/12 top-1, 12/12 top-3, separació de positius i negatius en aquesta mostra, aïllament i bloqueig heurístic de falsificació. No és un conjunt independent de validació jurídica, i les preguntes negatives inclouen consultes administratives no cobertes. Encara que passi, no autoritza l'activació. No es fixa un llindar de producció amb aquesta mostra. Cal ampliar corpus, preparar un conjunt reservat de validació, calibrar abstenció i revisar cadena de subministrament abans de desplegar.
 
 Workflow únic, manual o quan canvia el laboratori, sense GPU ni servei de pagament. Temps màxim 12 minuts. La v0.6.0 allotjada segueix sense embeddings.
+
+## Resultats E5 i segona prova híbrida
+
+Execució 49129404965: E5 top-1 7/12, top-3 10/12; lèxic top-1 i top-3 1/12; lèxic abstenció 6/6 negatives. Càrrega 1,52 s. Mínima similitud positiva 0,8040684 i màxima negativa 0,8306437; no separables per un únic llindar. Porta inicial no superada. El laboratori conserva els resultats originals i no els reinterpreta com a aprovació.
+
+Segona prova: vocabulari editorial de dos eixos per fitxa, selecció d'una única fitxa corroborada i presència al top-3 vectorial. En cas d'ambigüitat, discrepància o falta de conceptes, abstenció. No verifica que la fitxa respongui una pregunta específica; la prova nova inclou preguntes amb conceptes coincidents però informació absent (terminis, horaris, sancions, etc.). No es retorna text ni es publica cap candidat al pilot. Es repeteix la mostra original i es mesuren 12 positives i 12 negatives noves, redactades pel mateix equip; no són una validació independent. Criteri exploratori preestablert: >=9/12 positives correctes, zero seleccions errònies en positives i 12/12 negatives rebutjades; encara que passi, no és permís de desplegament.
+
+La descàrrega passa a verificar les empremtes SHA-256 observades a 49129404965 (trust on first use, no autenticació independent). El workflow conserva els fitxers temporals únicament durant l'execució. El PILOT v0.6.0 no es modifica.
