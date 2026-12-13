@@ -30,11 +30,29 @@ def catala(text):
                           if len(re.findall(r"[^\W\d_]+", s, re.UNICODE)) >= 5]
     return all(d.detect_language_of(s) == Language.CATALAN for s in fragments)
 
+GRAMATICA = r'''root ::= "{" ws "\"resposta\"" ws ":" ws string ws "," ws "\"fonts\"" ws ":" ws array ws "}"
+array ::= "[" ws (identifier (ws "," ws identifier){0,2})? ws "]"
+identifier ::= "\"" [a-z0-9-]{1,64} "\""
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+ws ::= [ \t\n\r]{0,8}'''
+
+def prompt_chatml(missatges):
+    if [m["role"] for m in missatges] != ["system","user"]:
+        raise ValueError("Seqüència de rols no admesa.")
+    # El contingut no pot introduir delimitadors de la plantilla.
+    parts=[]
+    for m in missatges:
+        contingut=m["content"].replace("<",r"\u003c").replace(">",r"\u003e")
+        parts.append("<|im_start|>"+m["role"]+"\n"+contingut+"<|im_end|>\n")
+    return "".join(parts)+"<|im_start|>assistant\n"
+
 def inferencia(missatges):
-    """Només bucle local; no admet URLs de l'usuari, proxies o redireccions."""
-    peticio = Request("http://127.0.0.1:8080/v1/chat/completions",
-        data=json.dumps({"messages":missatges,"temperature":0.1,"max_tokens":220,
-                         "stream":False},
+    """Endpoint natiu: plantilla explícita i gramàtica independent del xat."""
+    peticio = Request("http://127.0.0.1:8080/completion",
+        data=json.dumps({"prompt":prompt_chatml(missatges),"temperature":0.0,
+                         "n_predict":350,"stream":False,"grammar":GRAMATICA,
+                         "stop":["<|im_end|>","<|im_start|>"],"cache_prompt":False},
                         ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type":"application/json"})
     with build_opener(ProxyHandler({}), SenseRedireccions()).open(peticio, timeout=90) as resposta:
@@ -42,7 +60,7 @@ def inferencia(missatges):
     if len(raw) > LIMIT:
         raise ValueError("Resposta massa gran.")
     obj = json.loads(raw)
-    return obj["choices"][0]["message"]["content"]
+    return obj["content"]
 
 def abstencio(motiu, fonts=None, *, codi="error_tecnic", model_respost=False):
     return {"tipus":"abstenció","motor":"generatiu experimental",

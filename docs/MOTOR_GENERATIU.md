@@ -34,3 +34,7 @@ Docker actual: manté el mode documental. El servidor local del model hauria de 
 ## Revisió v0.2.1
 
 La primera prova va detectar una incompatibilitat de la gramàtica JSON del servidor amb la plantilla ChatML de Salamandra. S'ha retirat `response_format` de la petició; el client manté la validació estricta del JSON, les claus úniques, les referències i la llengua. Només s'accepta un objecte JSON complet, opcionalment delimitat per un bloc de codi. La generació estructurada no està garantida pel motor. Els codis d'abstenció permeten distingir errors tècnics de validacions rebutjades i refusos del model.
+
+## Revisió v0.2.2
+
+L'execució 2 confirma que la generació lliure no respecta el contracte JSON. S'utilitza l'endpoint natiu `/completion`, amb plantilla ChatML explícita (documentada al tokenizer original de Salamandra) i gramàtica GBNF fixa, sense composició automàtica de gramàtiques del xat. Els delimitadors no poden provenir del contingut de la consulta. Es conserva la validació independent de format, idioma i referències. No és una defensa completa contra injecció semàntica; cal verificar la compatibilitat de la gramàtica en el runtime real.

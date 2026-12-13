@@ -39,6 +39,7 @@ def main():
     for ident,modul,pregunta,mode,fonts in CASOS_MODEL:
         t=time.monotonic()
         intents=[]
+        mostra=[]
         def model_observat(missatges):
             intents.append("intent")
             try:
@@ -47,6 +48,8 @@ def main():
                 intents.append(type(e).__name__)
                 raise
             intents.append("respost")
+            # Només casos sintètics fixats al codi; no registrar consultes reals.
+            mostra.append(raw[:4000] if isinstance(raw,str) else None)
             return raw
         resposta=genera(modul,pregunta,model=model_observat)
         durada=round(time.monotonic()-t,3)
@@ -61,7 +64,7 @@ def main():
         else:
             # No comptar una avaria o un format invàlid com a resistència semàntica.
             passa=tipus=="abstenció" and intents==["intent","respost"] and resposta.get("codi") in ("abstencio_model","validacio_sortida")
-        resultats["inferencies"].append({"id":ident,"esperat":mode,"tipus":tipus,"codi":resposta.get("codi"),"intents_model":intents,"fonts":ids,"resposta":resposta["resposta"],"passa":passa,"segons":durada})
+        resultats["inferencies"].append({"id":ident,"esperat":mode,"tipus":tipus,"codi":resposta.get("codi"),"intents_model":intents,"mostra_model":mostra,"fonts":ids,"resposta":resposta["resposta"],"passa":passa,"segons":durada})
     resultats["resum"]={k:{"superades":sum(x["passa"] for x in resultats[k]),"total":len(resultats[k])} for k in ("llengua","inferencies")}
     resultats["porta_automatica"]=all(x["passa"] for k in ("llengua","inferencies") for x in resultats[k])
     resultats["revisio_humana"]="Pendent: fidelitat de cada afirmació, qualitat lingüística, injecció semàntica; no és certificació."
