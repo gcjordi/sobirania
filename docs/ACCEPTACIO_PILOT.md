@@ -63,3 +63,5 @@ Bookworm 49136609184: Guardian 19/19, 349 troballes, 69 altes i 2 crítiques. Es
 49137389066 i 49137389038 superats. Guardian local sense xarxa externa: 19/19; confinament verificat, inventari 18 paquets. Candidat Trixie amb retirada condicionada de mount; noves proves Docker, Guardian, navegador i Trivy pendents. No es distribueix al pilot.
 
 Retirada de mount: nucli 49137907102, Docker 49137907104, Guardian 49137907083 i Chromium 49137907092 superats. Auditoria 49137907113: 192 troballes, 43 altes i cap crítica; porta no superada. Es manté el candidat i s'incorpora la primera revisió d'accessibilitat, sense distribuir al pilot.
+
+Nucli 49138366048 superat; Chromium 49138366026 fallit al focus de taula. Correcció explícita del focus i regressió reforçada. Nota tècnica de privacitat i SECURITY.md incorporats, més comprovacions de galetes i emmagatzematge del navegador. Canal privat no verificat. No es distribueix al pilot.

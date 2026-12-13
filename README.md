@@ -126,3 +126,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Auditoria de dependències](docs/DEPENDENCIES.md): inventari efectiu, SBOM CycloneDX i escaneig de vulnerabilitats de la imatge reconstruïda. No desplega cap canvi al Space.
 
 [Accessibilitat](docs/ACCESSIBILITAT.md): navegació per teclat, estructura de taules i proves automatitzades parcials del candidat. No és una declaració de conformitat.
+
+[Privacitat i transparència](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). Notes de fase pilot; no acrediten compliment jurídic ni l'existència d'un canal privat operatiu.

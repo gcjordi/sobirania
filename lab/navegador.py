@@ -47,7 +47,7 @@ def comprova(browser,amplada,alcada):
         page.keyboard.press("Enter")
         expect(f("contingut")).to_be_focused()
         nav=page.get_by_role("navigation",name="Navegació ràpida per seccions")
-        expect(nav.get_by_role("link")).to_have_count(12)
+        expect(nav.get_by_role("link")).to_have_count(13)
         nav.get_by_role("link",name="Expedients",exact=True).focus()
         page.keyboard.press("Enter")
         expect(f("expedients")).to_be_focused()
@@ -143,8 +143,14 @@ def comprova(browser,amplada,alcada):
         assert taules.evaluate_all("(xs)=>xs.every(w=>w.tabIndex===0 && w.getAttribute('role')==='region' && w.getAttribute('aria-label') && w.querySelector('caption').textContent.trim() && Array.from(w.querySelectorAll('thead th')).every(h=>h.scope==='col') && Array.from(w.querySelectorAll('tbody tr')).every(r=>r.firstElementChild.tagName==='TH' && r.firstElementChild.scope==='row'))")
         taules.first.focus()
         expect(taules.first).to_be_focused()
-        assert taules.first.evaluate("(e)=>getComputedStyle(e).outlineStyle !== 'none'")
+        assert taules.first.evaluate("(e)=>getComputedStyle(e).outlineStyle !== 'none' && parseFloat(getComputedStyle(e).outlineWidth)>=3")
         assert page.locator("input:not([type=hidden]),textarea,select").evaluate_all("(xs)=>xs.filter(e=>e.getClientRects().length&&!e.disabled).every(e=>e.labels&&Array.from(e.labels).some(l=>l.textContent.trim()))")
+        # Privacitat pròpia: comprovació del navegador, no del proveïdor.
+        expect(f("privacitat")).to_contain_text("No hi introdueixis dades personals")
+        expect(f("privacitat")).to_contain_text("no controla ni acredita la seva retenció")
+        assert not context.cookies()
+        assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+        assert "set-cookie" not in resposta.headers
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.

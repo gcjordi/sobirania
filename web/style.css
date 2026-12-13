@@ -21,5 +21,5 @@ form{grid-template-columns:minmax(0,1fr)}form>*{min-width:0;max-width:100%}selec
 .index-seccions p{margin:0;font-weight:700}.index-seccions ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.3rem .9rem}.index-seccions a{display:block;padding:.35rem 0}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 main:focus,section[tabindex]:focus,aside[tabindex]:focus{outline:3px solid var(--gold);outline-offset:3px}
-.taula-pluri:focus-visible{outline-offset:0}.taula-pluri th[scope=row]{font-weight:500}
+.taula-pluri:focus{outline:3px solid #fff;outline-offset:0}.taula-pluri th[scope=row]{font-weight:500}
 .panel + .panel{margin-top:1.25rem}input[type=file]{min-width:0;max-width:100%}

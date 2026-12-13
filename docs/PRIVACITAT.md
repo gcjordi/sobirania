@@ -1,0 +1,27 @@
+# Nota tècnica de privacitat — candidat documental i computacional
+
+**Abast:** SobiranIA és un projecte cívic independent en fase de pilot privat, no un servei institucional. Aquesta nota descriu l'arquitectura pròpia, no constitueix una declaració de compliment jurídic ni una política completa de tractament d'un servei públic.
+
+## Flux de dades
+
+| Dada | Tractament propi | Persistència pròpia prevista |
+|---|---|---|
+| Consulta lliure | POST JSON al servidor; detecció lingüística local en mode estricte, cerca documental | Cap historial implementat |
+| Hipòtesis numèriques | POST JSON; càlcul determinista | Cap historial implementat |
+| Expedient JSON | Enviament del fitxer compacte en verificar-lo; límit de cos de 8192 bytes | Cap registre persistent d'expedients |
+| Resultats descarregats | Descàrrega al dispositiu de la persona usuària | Fitxers sota el seu control |
+| Control de trànsit | Comptador global en memòria; no identifica usuaris | Cap perfil individual |
+| Corpus | Fitxes, manifest i guia distribuïts amb el codi | Fitxers del projecte |
+| Quarantena experimental | Captures de fonts públiques per operació local explícita, separades de les consultes | Magatzem local opcional |
+
+Els formularis no demanen identitat, correu, document d'identitat ni credencials. No introduïu dades personals, secrets o informació confidencial en consultes o expedients. El codi del servidor no implementa historial persistent de consultes ni registre HTTP propi de peticions; això no impedeix que el sistema operatiu, el proxy, el proveïdor o el navegador conservin dades. Els resultats i hipòtesis continuen en memòria mentre són necessaris; no s'acredita esborrament físic de memòria ni del dispositiu.
+
+El perfil documental provat no envia consultes a models remots. Lingua s'executa localment. L'adaptador generatiu experimental es manté desactivat. Els enllaços externs són opcionals i poden aplicar les seves pròpies condicions. No hi ha JavaScript de tercers, galetes pròpies ni emmagatzematge persistent de navegador implementat en aquest perfil. Les proves de navegador comproven absència de galetes, localStorage i sessionStorage després dels fluxos provats i absència de peticions externes automàtiques; no equivalen a una auditoria de tots els fluxos.
+
+## Allotjament i operació
+
+El Space privat usa un proveïdor extern. No s'ha verificat la configuració efectiva dels registres, retenció, ubicació de tractament, subencarregats ni controls d'accés del proveïdor. La validació local no substitueix aquesta comprovació. Abans d'obrir un servei públic cal identificar l'operador responsable, les finalitats, el règim jurídic aplicable, les condicions del proveïdor, la retenció, els drets i el contacte efectiu. No s'atribueixen garanties jurídiques no verificades.
+
+Per a execució pròpia es recomana un entorn aïllat, només lectura, usuari no root i sense xarxa externa quan no sigui necessària. Les descàrregues queden sota control local. El fitxer de quarantena només es genera per ordre explícita i no incorpora consultes. No s'activa cap captura automàtica des de la web.
+
+La nota es revisarà quan canviïn els fluxos de dades, l'allotjament o l'abast. La porta de privacitat resta pendent de validació jurídica i operativa.

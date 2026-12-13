@@ -1,0 +1,17 @@
+# Comunicació responsable de vulnerabilitats
+
+SobiranIA és un projecte cívic independent en desenvolupament. El repositori és de codi obert; el pilot allotjat continua privat. La versió candidata no és una distribució pública aprovada.
+
+## Comunicació
+
+Si detecteu una vulnerabilitat, consulteu la pestanya [Seguretat del repositori](https://github.com/gcjordi/sobirania/security). Utilitzeu la comunicació privada de vulnerabilitats de GitHub si està habilitada. Si no hi ha cap canal privat disponible, podeu obrir una incidència pública que **només** demani un canal de contacte privat, sense descriure la vulnerabilitat ni adjuntar secrets, dades personals, captures sensibles o proves d'explotació.
+
+Incloeu en el canal privat, quan estigui disponible: versió o commit, component afectat, impacte estimat, condicions prèvies, passos mínims de reproducció en entorn local propi i proposta de mitigació, si en disposeu. No compartiu dades de tercers ni credencials.
+
+## Abast i límits
+
+Proveu només una còpia pròpia del codi o un entorn per al qual tingueu autorització expressa. Aquesta política no autoritza proves sobre el Space allotjat, serveis de tercers, altres usuaris ni accés a dades. Eviteu proves destructives, càrrega excessiva i divulgació prematura. No hi ha programa de recompenses ni compromisos de termini de resposta establerts.
+
+Les comunicacions rebudes s'haurien de classificar, reproduir de manera aïllada, corregir i verificar abans de publicar un avís coordinat. No es declara una vulnerabilitat resolta sense evidència. Les dependències de tercers s'han d'adreçar també als seus responsables pels canals oficials. Vegeu [seguretat tècnica](docs/SEGURETAT.md) i [auditoria de dependències](docs/DEPENDENCIES.md).
+
+**Pendent abans d'obertura pública:** verificar l'habilitació del canal privat de GitHub o establir un contacte privat operatiu i definir el responsable de triatge. Aquesta política no acredita que el canal privat estigui habilitat.
