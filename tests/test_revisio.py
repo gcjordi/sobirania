@@ -17,8 +17,8 @@ class TestRevisio(unittest.TestCase):
     def test_sense_captura(self):
         x=r.informe(ara=ARA)
         self.assertEqual(x["captures_verificades"],0)
-        self.assertEqual(x["recompte"],{"alta":0,"mitjana":12,"ordinaria":0})
-        self.assertEqual(sum(len(f["preguntes_afectades"]) for f in x["fitxes"]),15)
+        self.assertEqual(x["recompte"],{"alta":0,"mitjana":16,"ordinaria":0})
+        self.assertEqual(sum(len(f["preguntes_afectades"]) for f in x["fitxes"]),19)
         self.assertTrue(all(f["motius"]==["sense_captura_verificada"] and f["captura"] is None for f in x["fitxes"]))
     def test_actualitzacio(self):
         i.incorpora(self.c,ID,xml(),ARA)

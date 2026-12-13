@@ -39,3 +39,5 @@ La v0.6.3 ha superat nucli 49131048201, Docker 49131048200 i Chromium 4913104816
 El connector corregit ha superat nucli 49131824801 i Chromium 49131825001. El pilot continua v0.6.3, sense connector BOE ni eina de revisió local desplegats.
 
 Knowledge Lifecycle ha superat nucli 49132179286 i Chromium 49132179313. v0.6.4 integra candidats del corpus revisat a agents i coordinador, amb selecció manual de preguntes de guia. El pilot v0.6.3 es manté fins a validar la nova versió. No es repeteixen peticions externes en aquesta revisió.
+
+La v0.6.4 ha superat nucli 49132489110 i Chromium 49132489097. Distribució HF 1c1328b0677a0fd6e3cba116f8682ef2f7521367, des de GitHub 8f6119d2af6e7ce71f05244846e339442d18bc83. La v0.6.5 introdueix l'edició documental 2 i queda pendent de validació abans de distribuir.

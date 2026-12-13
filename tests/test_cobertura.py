@@ -9,7 +9,7 @@ class TestCobertura(unittest.TestCase):
         return json.loads(Path(cobertura.__file__).with_name("cobertura.json").read_bytes())
     def test_guia(self):
         r=cobertura.guia()
-        self.assertEqual(len(r["preguntes"]),15)
+        self.assertEqual(len(r["preguntes"]),19)
         self.assertEqual(r["inferencies_llm"],0)
         self.assertTrue(all(set(x)=={"id","pregunta","modul"} for x in r["preguntes"]))
     def test_respostes_literals(self):
@@ -53,3 +53,12 @@ class TestCobertura(unittest.TestCase):
         r=cobertura.respon("documents-existents")
         self.assertIn("oposició",r["resposta"])
         self.assertEqual(r["font"]["article"],"28.2")
+
+    def test_recurs_alcada(self):
+        r=cobertura.respon("dret-alcada-objecte")
+        self.assertEqual(r["font"]["article"],"121")
+        self.assertIn("no esgoten la via administrativa",r["resposta"])
+    def test_recurs_reposicio(self):
+        r=cobertura.respon("dret-reposicio-objecte")
+        self.assertEqual(r["font"]["article"],"123")
+        self.assertIn("mateix òrgan",r["resposta"])

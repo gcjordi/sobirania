@@ -23,3 +23,5 @@ Execució 49129783563: mostra original 7/12 positives, 6/6 negatives; mostra nov
 ## Corpus v0.6.2
 
 El corpus augmenta a dotze fitxes. Els resultats E5 i híbrids anteriors corresponen exclusivament a les sis originals i no es recalculen ni s'utilitzen com a validació del corpus nou. Una futura execució sobre dotze fitxes canviarà la població de candidats i la cobertura (per exemple, el termini de resolució ara té una fitxa); cal redissenyar i versionar la bateria abans d'interpretar-ne els resultats. El motor híbrid encara només té vocabulari per a les sis originals. No es desplega cap embedding ni LLM.
+
+Edició 2: 16 fitxes. Les bateries E5 i híbrida històriques continuen referides a les sis fitxes originals; els seus resultats no validen l'edició actual. No es desplega el motor semàntic.

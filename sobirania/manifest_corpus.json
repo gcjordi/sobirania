@@ -1,6 +1,6 @@
 {
   "esquema": 1,
-  "edicio": 1,
+  "edicio": 2,
   "fitxes": [
     {
       "id": "administracio-assistencia",
@@ -25,6 +25,22 @@
     {
       "id": "administracio-seguiment",
       "sha256": "b5b16d388658efe28877e302ad8b3cb292178a24fc94b7c0fe5a2a6961f1b372"
+    },
+    {
+      "id": "dret-alcada",
+      "sha256": "ed6bc65331dacd603d899603b2f946d5ec0f47cbc89c4a393d2b1d814ddd3433"
+    },
+    {
+      "id": "dret-notificacio",
+      "sha256": "9177934e7b155e76c4423351ad4aa611640edf9be2854a39b71f24cc33a822d7"
+    },
+    {
+      "id": "dret-reposicio",
+      "sha256": "adbc1606903245c673b7cf407b85454a8ddb4624acc8a250e43520b67259d575"
+    },
+    {
+      "id": "dret-resolucio",
+      "sha256": "cfc70f5ef6583c28770767dc778ac39b4e2ee648f7fa133b96fa9b6da1c45692"
     },
     {
       "id": "transparencia-acces",
@@ -87,6 +103,22 @@
     {
       "id": "documents-existents",
       "sha256": "4645285f842788fdc63cf940cc31bede860bd6976d87e7d6cbc8229ac737b437"
+    },
+    {
+      "id": "dret-alcada-objecte",
+      "sha256": "7b41c1a536aa91a182f0078043726d2951c05394577bb57fa44270f395de3fdd"
+    },
+    {
+      "id": "dret-notificacio-contingut",
+      "sha256": "61ac6cc5f15833477d1e6cd688d5097fc7798a47b4b6e07fd0ef62badb782ebb"
+    },
+    {
+      "id": "dret-reposicio-objecte",
+      "sha256": "2ef38c669adee97d664bdb8876be513a36446025daeef7a36859cd9444261e53"
+    },
+    {
+      "id": "dret-resolucio-obligacio",
+      "sha256": "416005a0f5e113c50b5a28d93edf25cec155408081ebd358199036273f557e54"
     },
     {
       "id": "drets-generals",

@@ -62,8 +62,8 @@ def comprova(browser,amplada,alcada):
         f("agent").select_option("govern")
         f("pregunta-agent").fill("Com puc exercir el dret d’accés a informació pública?")
         f("form-agent").get_by_role("button").click()
-        expect(f("resultat-agent")).to_contain_text("Corpus revisat · edició 1")
-        expect(f("pregunta-guia").locator("option")).to_have_count(16)
+        expect(f("resultat-agent")).to_contain_text("Corpus revisat · edició 2")
+        expect(f("pregunta-guia").locator("option")).to_have_count(20)
         f("resultat-agent").get_by_role("button",name="Obre la guia: A partir de quina edat es pot exercir el dret d'accés?",exact=True).click()
         expect(f("pregunta-guia")).to_have_value("acces-edat")
         f("boto-guia").click()
@@ -87,12 +87,12 @@ def comprova(browser,amplada,alcada):
         assert x["altres_despeses_inicials_meur"]=="45900.00"
         f("int-educacio").fill("5500")
         expect(f("exporta-integrat")).to_be_disabled()
-        expect(f("estat-revisat")).to_contain_text("12 fitxes revisades")
+        expect(f("estat-revisat")).to_contain_text("16 fitxes revisades")
         expect(f("estat-edicio")).to_contain_text("Integritat interna verificada")
         f("pregunta-revisat").fill("Com puc exercir el dret d’accés a informació pública?")
         f("form-revisat").get_by_role("button").click()
         expect(f("resultat-revisat")).to_contain_text("Llei 19/2014")
-        expect(f("pregunta-guia").locator("option")).to_have_count(16)
+        expect(f("pregunta-guia").locator("option")).to_have_count(20)
         f("pregunta-guia").select_option("acces-edat")
         f("boto-guia").click()
         expect(f("resultat-guia")).to_contain_text("setze anys")
@@ -100,6 +100,11 @@ def comprova(browser,amplada,alcada):
         f("pregunta-guia").select_option("acces-termini-resolucio")
         f("boto-guia").click()
         expect(f("resultat-guia")).to_contain_text("un mes")
+        f("agent").select_option("dret")
+        f("pregunta-agent").fill("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?")
+        f("form-agent").get_by_role("button").click()
+        expect(f("resultat-agent")).to_contain_text("Recurs d'alçada")
+        expect(f("resultat-agent")).to_contain_text("article 121")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.

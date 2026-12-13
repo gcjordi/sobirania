@@ -11,9 +11,9 @@ class TestRegistre(unittest.TestCase):
         self.fs,self.ps=registre.dades_candidatures()
         self.m=registre.carrega_manifest()
     def test_edicio(self):
-        self.assertEqual(registre.construeix(self.fs,self.ps,1),self.m)
+        self.assertEqual(registre.construeix(self.fs,self.ps,2),self.m)
         r=registre.estat()
-        self.assertEqual((r["edicio"],r["fitxes"],r["preguntes"]),(1,12,15))
+        self.assertEqual((r["edicio"],r["fitxes"],r["preguntes"]),(2,16,19))
         self.assertEqual(r["integritat"],"verificada")
     def test_ordres(self):
         self.assertEqual(registre.entrades(self.fs[::-1]),self.m["fitxes"])
@@ -35,7 +35,7 @@ class TestRegistre(unittest.TestCase):
     def test_diff(self):
         fs=deepcopy(self.fs);fs[0]["text"]+=" Canvi."
         ps=deepcopy(self.ps);ps.pop()
-        nou=registre.construeix(fs,ps,2)
+        nou=registre.construeix(fs,ps,3)
         r=registre.canvis(self.m,nou)
         self.assertEqual(r["fitxes"]["modificacions"],[fs[0]["id"]])
         self.assertEqual(r["preguntes"]["baixes"],[self.ps[-1]["id"]])
@@ -45,7 +45,7 @@ class TestRegistre(unittest.TestCase):
             p=Path(d)/"proposta.json"
             r=registre.proposa(p)
             self.assertFalse(r["publicada"])
-            self.assertEqual(json.loads(p.read_bytes())["edicio"],2)
+            self.assertEqual(json.loads(p.read_bytes())["edicio"],3)
             self.assertEqual(registre.carrega_manifest(),self.m)
             with self.assertRaises(FileExistsError):registre.proposa(p)
     def test_sense_canvis(self):

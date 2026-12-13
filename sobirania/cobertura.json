@@ -147,5 +147,44 @@
       "Les persones interessades poden conèixer l'estat del seu procediment, l'òrgan competent, el sentit del silenci administratiu i els actes de tràmit dictats.",
       "També poden consultar i obtenir còpies dels documents del procediment."
     ]
+  },
+  {
+    "id": "dret-resolucio-obligacio",
+    "fitxa": "dret-resolucio",
+    "pregunta": "L'Administració té l'obligació de resoldre expressament?",
+    "sha256": "cfc70f5ef6583c28770767dc778ac39b4e2ee648f7fa133b96fa9b6da1c45692",
+    "fragments": [
+      "Com a regla general, l'Administració ha d'adoptar una resolució expressa i notificar-la.",
+      "Se n'exceptuen la terminació per pacte o conveni i els procediments sotmesos únicament a declaració responsable o comunicació."
+    ]
+  },
+  {
+    "id": "dret-notificacio-contingut",
+    "fitxa": "dret-notificacio",
+    "pregunta": "Quina informació ha de contenir una notificació administrativa?",
+    "sha256": "9177934e7b155e76c4423351ad4aa611640edf9be2854a39b71f24cc33a822d7",
+    "fragments": [
+      "La notificació ha d'incloure la resolució completa, si esgota la via administrativa i, quan correspongui, els recursos administratius o judicials disponibles, l'òrgan competent i el termini per presentar-los."
+    ]
+  },
+  {
+    "id": "dret-alcada-objecte",
+    "fitxa": "dret-alcada",
+    "pregunta": "Quins actes es poden recórrer en alçada i davant de quin òrgan?",
+    "sha256": "ed6bc65331dacd603d899603b2f946d5ec0f47cbc89c4a393d2b1d814ddd3433",
+    "fragments": [
+      "Les resolucions i els actes recurribles segons l'article 112.1 que no esgoten la via administrativa es poden impugnar en alçada davant del superior jeràrquic.",
+      "Es pot presentar el recurs davant de l'òrgan que va dictar l'acte o del competent per resoldre'l."
+    ]
+  },
+  {
+    "id": "dret-reposicio-objecte",
+    "fitxa": "dret-reposicio",
+    "pregunta": "Què és el recurs potestatiu de reposició i com es relaciona amb la via judicial?",
+    "sha256": "adbc1606903245c673b7cf407b85454a8ddb4624acc8a250e43520b67259d575",
+    "fragments": [
+      "Els actes que esgoten la via administrativa poden ser objecte de reposició voluntària davant del mateix òrgan o d'impugnació judicial contenciosa administrativa directa.",
+      "Si s'opta per la reposició, cal esperar la resolució expressa o la desestimació presumpta abans del recurs judicial."
+    ]
   }
 ]

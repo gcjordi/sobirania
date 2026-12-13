@@ -10,7 +10,7 @@ class TestSemantic(unittest.TestCase):
         def enc(texts):return [v(i) for i in range(len(texts))]
         index=IndexSemantic(enc)
         r=index.classifica("On puc consultar la informació pública?")
-        self.assertEqual(len(r),12)
+        self.assertEqual(len(r),16)
         self.assertAlmostEqual(r[0]["similitud"],1.)
         self.assertTrue(all(f["modul"]=="govern" for f in index.classifica("Consulta de dades públiques","govern")))
     def test_politica(self):

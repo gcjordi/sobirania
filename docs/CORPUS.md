@@ -51,3 +51,7 @@ Primera edició registrada amb 12 fitxes i 15 preguntes. No canvia cap contingut
 ## Ingestió de metadades
 
 [INGESTIO.md](INGESTIO.md): prevalidació BOE de les dues normes ja catalogades, magatzem SQLite local en quarantena, integritat i detecció de duplicats. No altera l'edició registrada ni importa text legal al motor.
+
+## Edició 2 — v0.6.5
+
+Quatre fitxes pròpies i quatre preguntes de Dret, contrastades el 13/12/2026 amb https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565 (arts. 21.1, 40.2, 121 i 123). Resums parcials, no resolucions oficials, no assessorament jurídic per a casos individuals. No s'infereixen terminis ni vies de recurs d'un expedient concret. Total: 16 fitxes i 19 preguntes; s'han preservat els 27 registres de l'edició 1 amb les mateixes empremtes i s'han afegit 8 registres. El manifest passa a l'edició 2. Revisió editorial de desenvolupament, no revisió jurídica independent. El selector documental admet Dret. No s'han importat estadístiques ni captures oficials noves.

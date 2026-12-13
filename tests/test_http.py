@@ -163,7 +163,7 @@ class TestHTTP(unittest.TestCase):
             self.assertEqual(r.read(),b'')
 
     def test_coneixement(self):
-        with self.get('/api/coneixement/estat') as r: self.assertEqual(json.load(r)['fitxes_revisades'],12)
+        with self.get('/api/coneixement/estat') as r: self.assertEqual(json.load(r)['fitxes_revisades'],16)
         with self.post('/api/coneixement/cerca',{'pregunta':'Com puc exercir el dret d’accés a informació pública?','modul':'govern'}) as r:
             x=json.load(r)
             self.assertTrue(x['fitxes'])
@@ -177,7 +177,7 @@ class TestHTTP(unittest.TestCase):
 
     def test_guia_cobertura(self):
         with self.get('/api/coneixement/guia') as r:
-            x=json.load(r);self.assertEqual(len(x['preguntes']),15)
+            x=json.load(r);self.assertEqual(len(x['preguntes']),19)
         with self.post('/api/coneixement/guia/respon',{'id':'acces-edat'}) as r:
             x=json.load(r);self.assertEqual(x['codi'],'fragment_revisat')
             self.assertIn('setze anys',x['resposta'])
@@ -192,8 +192,8 @@ class TestHTTP(unittest.TestCase):
         with self.get('/api/coneixement/manifest') as r:
             x=json.load(r)
             self.assertEqual(x['integritat'],'verificada')
-            self.assertEqual(x['edicio'],1)
-            self.assertEqual((x['fitxes'],x['preguntes']),(12,15))
+            self.assertEqual(x['edicio'],2)
+            self.assertEqual((x['fitxes'],x['preguntes']),(16,19))
     def test_manifest_error_tancat(self):
         from unittest.mock import patch
         from sobirania.registre import IntegritatError
@@ -208,5 +208,5 @@ class TestHTTP(unittest.TestCase):
         with self.post('/api/agents/consulta',{'agent':'govern','pregunta':'Com puc exercir el dret d’accés a informació pública?'}) as r:
             x=json.load(r)
             self.assertTrue(x['evidencies']['fitxes'])
-            self.assertEqual(x['evidencies']['edicio'],1)
+            self.assertEqual(x['evidencies']['edicio'],2)
             self.assertTrue(all(f['modul']=='govern' for f in x['evidencies']['fitxes']))

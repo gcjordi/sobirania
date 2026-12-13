@@ -11,7 +11,7 @@ class TestEvidencies(unittest.TestCase):
     def test_agent(self):
         r=orienta(Q,"govern")
         ev=r["evidencies"]
-        self.assertEqual(ev["edicio"],1)
+        self.assertEqual(ev["edicio"],2)
         self.assertTrue(ev["fitxes"])
         self.assertIn("acces-edat",[p["id"] for p in ev["preguntes"]])
         self.assertTrue(all(f["modul"]=="govern" for f in ev["fitxes"]))
@@ -54,3 +54,11 @@ class TestEvidencies(unittest.TestCase):
         with patch("sobirania.coordinador.orienta",return_value=r):
             x=coordina(Q,["govern"])
         self.assertEqual(x["codi"],"error")
+
+    def test_agent_juridic(self):
+        r=orienta("Quin recurs d’alçada es pot presentar davant del superior jeràrquic?","dret")
+        ev=r["evidencies"]
+        self.assertEqual(ev["edicio"],2)
+        self.assertIn("dret-alcada",[f["id"] for f in ev["fitxes"]])
+        self.assertTrue(all(f["modul"]=="dret" for f in ev["fitxes"]))
+        self.assertIn("dret-alcada-objecte",[p["id"] for p in ev["preguntes"]])
