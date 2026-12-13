@@ -49,3 +49,5 @@ Es prova retirar només mount (Essential=no, Priority=required), paquet associat
 [Registre de risc residual](RISC_RESIDUAL.md): s'afegeix una comparació estructurada a partir de l'informe 49137907113. La porta estricta i els inventaris no es modifiquen; cap troballa és exclosa.
 
 0.8.0-rc.1: auditoria 49144397497 sense canvis, 43 altes residuals. Les onze CVE s'han contrastat amb Debian Security Tracker; vegeu RISC_RESIDUAL.md. L'aplicabilitat resta pendent, no s'apliquen exclusions. Laboratori d'inventari específic en validació.
+
+Inventari 49145228988 superat: SQLite amb FTS5 i SESSION, no importat inicialment; nsenter, infocmp i perl presents. Es prepara prova de compatibilitat del perfil HTTP amb restriccions d'auditoria Python i mostreig de mapes durant Guardian. No modifica Dockerfile, servei, llindar ni versió candidata.
