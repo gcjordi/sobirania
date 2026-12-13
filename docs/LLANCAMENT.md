@@ -36,3 +36,5 @@ Candidat 0.7.0-rc.1: [protocol de distribució](DISTRIBUCIO.md) i verificació d
 ## Candidat 0.8.0-rc.1
 
 Vegeu [notes i portes de la versió](RC_080.md). El contracte API, client local, intercanvi documental, signatures, confiança i recepció monotònica s'inclouen com a eines experimentals locals; els dos laboratoris de transport queden exclosos del paquet. El commit candidat exigeix noves proves de nucli, Docker, Guardian, navegador, paquet, dependències i els dos laboratoris. Cap acceptació de risc, exposició ni actualització del pilot. La federació entre hosts i la gestió operativa de certificats continuen pendents.
+
+Confinament 49146495455 i nucli 49146495428 superats: 19/19 grups Guardian, 11/11 sondes sintètiques sys.audit, zero denegacions durant la bateria i 715 mostres sense biblioteques objectiu observades. [Artefacte](https://github.com/gcjordi/sobirania/actions/runs/49146495455/artifacts/16690046771). No és una sandbox ni un control desplegat. [Expedient de decisió](DECISIO_RC_080.md): disposició individual oberta de les onze CVE, condicions d'una eventual actualització privada i bloquejos operatius. No es modifica la porta ni s'accepta risc.

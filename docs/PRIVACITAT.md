@@ -25,3 +25,5 @@ El Space privat usa un proveïdor extern. No s'ha verificat la configuració efe
 Per a execució pròpia es recomana un entorn aïllat, només lectura, usuari no root i sense xarxa externa quan no sigui necessària. Les descàrregues queden sota control local. El fitxer de quarantena només es genera per ordre explícita i no incorpora consultes. No s'activa cap captura automàtica des de la web.
 
 La nota es revisarà quan canviïn els fluxos de dades, l'allotjament o l'abast. La porta de privacitat resta pendent de validació jurídica i operativa.
+
+La comprovació funcional autenticada del Space resta pendent: el context del navegador connectat no està disponible. La revisió del proveïdor i les dades d'accés no es poden deduir de l'arquitectura local. Vegeu [expedient de decisió](DECISIO_RC_080.md).

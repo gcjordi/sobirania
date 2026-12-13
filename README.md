@@ -148,3 +148,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Recepció documental monotònica](docs/RECEPCIO.md): detecció de repeticions, regressions i conflictes per clau, amb confirmació explícita i estat persistent local.
 
 [Notes de la versió candidata 0.8.0-rc.1](docs/RC_080.md) · [Laboratoris de federació](docs/FEDERACIO_LAB.md). La validació del commit candidat és independent de l'evidència històrica.
+
+[Expedient de decisió del candidat 0.8.0-rc.1](docs/DECISIO_RC_080.md): evidències, riscos oberts i condicions d'acceptació privada. Document posterior al commit candidat; no modifica el paquet ja verificat.
