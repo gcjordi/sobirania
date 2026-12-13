@@ -33,3 +33,5 @@ La bateria ampliada ha superat 19/19 grups (49134524057), sobre Docker local. La
 Auditoria 49135369571: porta de dependències no superada. S'han identificat actualitzacions de sis paquets per a nou troballes altes; s'apliquen a una imatge candidata, amb mínims de versió verificats durant la construcció i nou escaneig. No s'han resolt encara les troballes sense correcció indicada. El pilot segueix privat, sense canvi de runtime.
 
 El laboratori de superfície efectiva verifica la bateria Guardian amb el contenidor completament desconnectat de la xarxa externa, i recull evidències de confinament i inventari dels paquets residuals. Les simulacions de purga no executen canvis. Vegeu DEPENDENCIES.md. No s'afirma que el proveïdor allotjat imposi els mateixos controls.
+
+Confinament local 49137389066: verificats UID no root, capabilities buides, no-new-privileges, seccomp, arrel només lectura i network none; Guardian 19/19. La retirada candidata del paquet mount només s'executa en construcció si APT acredita una única purga no essencial. No s'atribueix aquest confinament al Space.

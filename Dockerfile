@@ -11,6 +11,12 @@ RUN apt-get update \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libzstd1)" ge '1.5.7+dfsg-1+deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' openssl)" ge '3.5.10-1~deb13u1' \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' openssl-provider-legacy)" ge '3.5.10-1~deb13u1' \
+    && test "$(dpkg-query -W -f='${Essential}' mount)" = no \
+    && plan="$(apt-get -s purge mount)" \
+    && printf '%s\n' "$plan" \
+    && test "$(printf '%s\n' "$plan" | awk '/^(Remv|Purg|Inst|Conf) / {print $1 " " $2}')" = 'Purg mount' \
+    && apt-get purge -y mount \
+    && test "$(dpkg-query -W -f='${db:Status-Status}' mount 2>/dev/null || true)" != installed \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements-generatiu.txt .
 RUN python -m pip install --no-cache-dir -r requirements-generatiu.txt \

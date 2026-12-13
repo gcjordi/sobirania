@@ -59,3 +59,5 @@ La correcció del contenidor ha superat nucli 49135826674, Docker 49135826672, C
 Nucli 49136320971 superat. Laboratori Bookworm 49136320953 fallit abans de construir; cap resultat de seguretat comparable. Es corregeix la generació i es fixa la base observada. Pilot v0.6.7 intacte.
 
 Bookworm 49136609184: Guardian 19/19, 349 troballes, 69 altes i 2 crítiques. Es descarta. Nucli 49136608670 superat. Es manté Trixie corregit com a candidat no distribuït. Nova comprovació local de confinament i superfície residual, sense xarxa externa; pilot v0.6.7 anterior intacte.
+
+49137389066 i 49137389038 superats. Guardian local sense xarxa externa: 19/19; confinament verificat, inventari 18 paquets. Candidat Trixie amb retirada condicionada de mount; noves proves Docker, Guardian, navegador i Trivy pendents. No es distribueix al pilot.
