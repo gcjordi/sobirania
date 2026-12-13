@@ -169,3 +169,54 @@ exportaPluri.addEventListener('click',()=>{
     const a=document.createElement('a');a.href=url;a.download='sobirania-escenaris-ficticis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 initPluri();
+
+let darrerFiscal=null;
+const fiscalOut=$('resultat-fiscal'),fiscalExport=$('exporta-fiscal');
+const fiscalBase=[['pib','PIB inicial (M€)',100,10000000],['despesa_primaria','Despesa primària inicial (M€)',0,10000000],['deute','Deute inicial (M€)',0,10000000],['reserves','Reserves inicials (M€)',0,10000000]];
+const fiscalHip=[['creixement_real','Creixement anual real del PIB (%)',-20,20],['inflacio','Inflació anual (deflactor simplificat, %)',-5,20],['creixement_despesa_real','Creixement real de despesa primària (%)',-20,20],['ingressos_pib','Ingressos / PIB nominal (%)',0,100],['interes','Tipus anual sobre el deute inicial (%)',0,25]];
+async function initFiscal(){
+    try{
+        const x=await api('/api/laboratori/fiscal/exemple'),div=$('camps-fiscal'),b=node('fieldset','');
+        b.append(node('legend','Punt de partida fictici'));
+        for(const [k,t,min,max] of fiscalBase)b.append(campPluri('fiscal-base-'+k,t,x.base[k],min,max));
+        b.append(campPluri('fiscal-anys','Horitzó (anys)',x.anys,1,15,1));div.append(b);
+        const cols=node('div','');cols.className='escenaris-pluri';
+        for(const a of ['a','b']){
+            const f=node('fieldset','');f.append(node('legend','Escenari '+a.toUpperCase()));
+            for(const [k,t,min,max] of fiscalHip)f.append(campPluri('fiscal-'+a+'-'+k,t,x.escenaris[a][k],min,max));
+            cols.append(f);
+        }
+        div.append(cols);$('calcula-fiscal').disabled=false;
+    }catch(e){fiscalOut.textContent='No s’ha pogut preparar la simulació fiscal.';}
+}
+function llegeixFiscal(){
+    const val=id=>$(id).valueAsNumber;
+    return {base:Object.fromEntries(fiscalBase.map(([k])=>[k,val('fiscal-base-'+k)])),
+        anys:val('fiscal-anys'),escenaris:Object.fromEntries(['a','b'].map(a=>[a,Object.fromEntries(fiscalHip.map(([k])=>[k,val('fiscal-'+a+'-'+k)]))]))};
+}
+function mostraFiscal(r){
+    const fmt=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2}),f=v=>v===null?'—':fmt.format(Number(v));
+    const a=r.resultats.a,b=r.resultats.b,af=a.at(-1),bf=b.at(-1),d=r.diferencia_final_b_menys_a;
+    const m=[['pib_nominal_meur','PIB nominal (M€)'],['pib_real_meur','PIB real (M€ de l’any zero)'],['deute_meur','Deute (M€)'],['reserves_meur','Reserves (M€)'],['deute_pib_pct','Deute / PIB (%) — diferència en punts'],['interessos_meur','Interessos (M€)'],['saldo_primari_meur','Saldo primari (M€)'],['saldo_meur','Saldo total (M€)'],['despesa_primaria_real_meur','Despesa primària real (M€)']];
+    fiscalOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
+        taulaPluri(['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
+        node('h4','Trajectòria del deute / PIB (%)'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.deute_pib_pct),f(b[i].deute_pib_pct)])));
+    for(const k of ['a','b']){
+        fiscalOut.append(node('h4','Sensibilitat — escenari '+k.toUpperCase()),node('p','Canvi d’un sol paràmetre en ±1 punt percentual. Diferències respecte del cas central, no probabilitats.'),
+            taulaPluri(['Paràmetre','Canvi (pp)','Deute (M€)','Deute/PIB (pp)','Saldo (M€)'],r.sensibilitat[k].map(t=>[fiscalHip.find(p=>p[0]===t.parametre)[1],f(t.canvi_pp),...(t.diferencies?[f(t.diferencies.deute_meur),f(t.diferencies.deute_pib_pct),f(t.diferencies.saldo_meur)]:['Fora de rang','—','—'])])));
+    }
+    fiscalOut.append(node('p','SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
+}
+$('form-fiscal').addEventListener('input',()=>{darrerFiscal=null;fiscalExport.disabled=true;});
+$('form-fiscal').addEventListener('submit',async e=>{
+    e.preventDefault();darrerFiscal=null;fiscalExport.disabled=true;$('calcula-fiscal').disabled=true;
+    const x=llegeixFiscal(),sig=JSON.stringify(x);fiscalOut.textContent='Calculant els escenaris...';
+    try{const r=await api('/api/laboratori/fiscal/simula',x);if(sig!==JSON.stringify(llegeixFiscal())){fiscalOut.textContent='Hipòtesis modificades; torna a calcular.';return;}mostraFiscal(r);darrerFiscal=r;fiscalExport.disabled=false;}
+    catch(e){fiscalOut.textContent=e.message;}finally{$('calcula-fiscal').disabled=false;}
+});
+fiscalExport.addEventListener('click',()=>{
+    if(!darrerFiscal)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(darrerFiscal,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='sobirania-fiscal-fictici.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+initFiscal();

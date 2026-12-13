@@ -21,3 +21,7 @@ Limitacions: taxes constants exògenes; no hi ha inflació separada, distribuci�
 ## API i interfície
 
 GET /api/laboratori/exemple retorna hipòtesis fictícies modificables. POST /api/laboratori/simula accepta el mateix esquema complet, rebutja camps inesperats, taxes fora de rang, booleans, valors no finits i repartiments que no sumin 100. La interfície permet editar, comparar, veure l'evolució anual i exportar JSON. Es conserva el simulador anual anterior. Proves de fórmules, identitats, arrodoniment, reproduïbilitat, límits i HTTP; queda pendent validació visual en navegador i calibració amb dades oficials.
+
+## Ampliació v0.4.1
+
+Vegeu [FISCAL.md](FISCAL.md): model comptable independent amb deute, reserves, interessos, inflació i sensibilitat. El mètode pressupost-plurianual-1 no ha canviat.

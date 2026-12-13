@@ -3,3 +3,5 @@
 input[type=checkbox]{width:auto;display:inline-block;margin-right:.5rem}#estat-generatiu{font-size:.85rem;margin:0}
 
 #laboratori-plurianual{margin-top:1.25rem}#camps-pluri{display:grid;gap:1rem}#camps-pluri fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;display:grid;gap:.7rem}.escenaris-pluri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.taula-pluri{overflow-x:auto;margin:1rem 0}.taula-pluri table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.taula-pluri th,.taula-pluri td{border-bottom:1px solid var(--line);padding:.55rem;text-align:right;white-space:nowrap}.taula-pluri th:first-child,.taula-pluri td:first-child{text-align:left;white-space:normal}#resultat-pluri p{overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:680px){.escenaris-pluri{grid-template-columns:1fr}}
+
+#laboratori-fiscal{margin-top:1.25rem}#camps-fiscal{display:grid;gap:1rem}#camps-fiscal fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;display:grid;gap:.7rem}#resultat-fiscal p{overflow-wrap:anywhere}
