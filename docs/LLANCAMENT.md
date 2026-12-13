@@ -32,3 +32,7 @@ Mantenir GitHub com a font de veritat i el Space privat. No publicar credencials
 [Registre de risc residual](RISC_RESIDUAL.md): 43 troballes altes preservades individualment, comparació automatitzada amb nous escaneigs i disposició pendent. No implica acceptació de risc ni canvi de visibilitat.
 
 Candidat 0.7.0-rc.1: [protocol de distribució](DISTRIBUCIO.md) i verificació de paquet contra commit. No distribuït. Auditoria 49139388190: comparació sense canvis, 43 altes residuals, 0 crítiques; porta bloquejada.
+
+## Candidat 0.8.0-rc.1
+
+Vegeu [notes i portes de la versió](RC_080.md). El contracte API, client local, intercanvi documental, signatures, confiança i recepció monotònica s'inclouen com a eines experimentals locals; els dos laboratoris de transport queden exclosos del paquet. El commit candidat exigeix noves proves de nucli, Docker, Guardian, navegador, paquet, dependències i els dos laboratoris. Cap acceptació de risc, exposició ni actualització del pilot. La federació entre hosts i la gestió operativa de certificats continuen pendents.

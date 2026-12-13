@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'sobirania/__init__.py'
       - '.github/workflows/federacio-laboratori.yml'
       - 'lab/federacio_mtls.py'
 permissions:

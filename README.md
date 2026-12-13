@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-dev.6
+# SobiranIA · v0.8.0-rc.1
 
-Candidat de consolidació, no publicat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada.
+Candidat de consolidació documental, computacional i d'interoperabilitat local. No desplegat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -146,3 +146,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Registre local de confiança i revocació](docs/CONFIANCA.md): autorització explícita per empremta, verificació restringida i revocació persistent; no és una PKI ni una federació desplegada.
 
 [Recepció documental monotònica](docs/RECEPCIO.md): detecció de repeticions, regressions i conflictes per clau, amb confirmació explícita i estat persistent local.
+
+[Notes de la versió candidata 0.8.0-rc.1](docs/RC_080.md) · [Laboratoris de federació](docs/FEDERACIO_LAB.md). La validació del commit candidat és independent de l'evidència històrica.

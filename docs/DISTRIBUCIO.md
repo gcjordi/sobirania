@@ -1,6 +1,6 @@
 # Distribució candidata verificable
 
-Versió 0.7.0-rc.1: candidata de desenvolupament, no una release estable ni aprovació de desplegament públic. El pilot actual es manté en 0.6.7.
+Versions 0.7.0-rc.1 i 0.8.0-rc.1: candidates de desenvolupament, no releases estables ni aprovacions de desplegament públic. El pilot actual es manté en 0.6.7.
 
 L'eina local lab/distribucio.py genera un ZIP de fitxers explícitament enumerats a partir d'un commit Git complet, sense llegir la còpia de treball. No inclou laboratoris, proves, repositori Git, captures, pesos, configuració privada ni credencials. Genera ORIGEN.json i MANIFEST.json (SHA-256 i mida de cada fitxer, inclòs ORIGEN però no el manifest mateix). La verificació torna a obtenir els bytes del commit font, comprova conjunt exacte de fitxers i rebutja extres, duplicats i tipus no ordinaris. No extreu fitxers del ZIP. Límit de 2 MiB per fitxer i 12 MiB totals. No sobreescriu el paquet. Dues construccions en el mateix entorn CI han de coincidir byte a byte; això no garanteix compressió idèntica amb altres versions de zlib.
 
@@ -19,3 +19,5 @@ El paquet és una còpia de distribució, no tot el repositori font. El codi com
 5. Davant de fallada, revertir a la còpia anterior identificada: HF ce8a496628dbfdcb8a50f0225a2e3938517cdb1f, GitHub 059129a8d7fc815ca0b6e28b2ce36a9875491a67. La reconstrucció del contenidor pot variar; comprovar runtime i funcionalitat de nou.
 
 El workflow genera un artefacte temporal de CI, no una release ni publicació de servei. El paquet porta explícitament risc_acceptat=false i autoritzacio_publica=false.
+
+El paquet 0.8.0-rc.1 incorpora les eines experimentals locals d'interoperabilitat i la documentació dels laboratoris, però exclou el codi de transport de laboratori i les dades de confiança, claus i recepció. Utilitzeu l'eina d'empaquetatge del commit concret; la llista de fitxers evoluciona entre versions. Vegeu [notes RC](RC_080.md).

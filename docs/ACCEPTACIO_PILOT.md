@@ -85,3 +85,5 @@ Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparaci�
 0.8.0-dev.6: nucli 49143199443, Docker 49143199455, Guardian 49143199433, Chromium 49143199429 i paquet 49143199476 superats; auditoria 49143199457 no superada. Laboratori mTLS separat, sense canvi de versió ni desplegament al pilot. Validació pendent.
 
 Laboratori mTLS 49143633788: 11/11 grups superats, nucli 49143633798 correcte. Es prepara validació amb contenidors separats i xarxa interna, sense canvis en el pilot ni la distribució. Pendent.
+
+Laboratori multinode 49143996152: 6/6 transaccions, inspecció sense persistència, xarxa interna, zero ports publicats, claus segregades; nucli 49143996132 superat. Candidat 0.8.0-rc.1 en validació integral sobre un commit nou. Pilot intacte.

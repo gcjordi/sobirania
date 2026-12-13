@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'sobirania/__init__.py'
       - '.github/workflows/federacio-nodes.yml'
       - 'lab/federacio_nodes.py'
       - 'lab/federacio_nodes.sh'
