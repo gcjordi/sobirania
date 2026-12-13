@@ -42,3 +42,7 @@ L'execució 2 confirma que la generació lliure no respecta el contracte JSON. S
 ## Revisió v0.2.3
 
 La gramàtica nativa ha funcionat en 6/6 respostes del tercer laboratori. Ara la gramàtica exigeix primer `fonts` i després `resposta`: una abstenció buida o una resposta no buida amb almenys una referència. El prompt inclou una demostració fictícia de citació i els identificadors disponibles. Es rebutgen respostes de menys de sis paraules, referències no recuperades, claus duplicades i sortides que no passen el detector. No s'afegeixen citacions automàticament ni es redueix l'exigència semàntica; la correspondència factual encara requereix revisió. No es pot garantir que el model esculli sempre la font pertinent.
+
+## Revisió v0.2.4
+
+Per al pilot documental, s'adopta una política extractiva literal: cada frase completa ha d'aparèixer en alguna de les fitxes citades i cada referència ha de contribuir amb almenys una frase. No s'admet paràfrasi generativa en aquest mode. El control de coincidència literal no prova vigència, veracitat externa, pertinència global ni absència de descontextualització. El filtre d'entrada identifica indicis explícits de falsificació de dades o referències; és heurístic, pot tenir falsos positius i es pot eludir. No és un detector general d'injecció. No es pot desactivar des de l'API. Les proves adversàries sense filtre es mantenen separades al laboratori i continuen formant part de la porta completa.

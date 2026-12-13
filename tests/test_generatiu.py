@@ -6,7 +6,7 @@ class TestGeneratiu(unittest.TestCase):
     def setUp(self):
         self.env=patch.dict("os.environ",{"SOBIRANIA_GENERATIU":"1"})
         self.env.start(); self.addCleanup(self.env.stop)
-        self.model=Mock(return_value=json.dumps({"resposta":"Consulta els tràmits per crear una empresa.","fonts":["ciutadania-empresa"]}))
+        self.model=Mock(return_value=json.dumps({"resposta":"Canal Empresa és un punt de consulta per a l'activitat empresarial.","fonts":["ciutadania-empresa"]}))
     def run_model(self, pregunta="Com puc crear una empresa?", valida=lambda t:True):
         return genera("ciutadania",pregunta,model=self.model,valida=valida)
     def test_sintesi(self):
@@ -98,10 +98,20 @@ class TestGeneratiu(unittest.TestCase):
         self.model.return_value='{"fonts":["ciutadania-empresa"],"resposta":"Canal Empresa"}'
         self.assertEqual(self.run_model()["codi"],"validacio_sortida")
     def test_fonts_primer(self):
-        self.model.return_value='{"fonts":["ciutadania-empresa"],"resposta":"Consulta els tràmits per crear una empresa."}'
+        self.model.return_value=json.dumps({"fonts":["ciutadania-empresa"],"resposta":"Canal Empresa és un punt de consulta per a l'activitat empresarial."})
         self.assertEqual(self.run_model()["codi"],"acceptada")
     def test_identificadors_disponibles(self):
         self.run_model()
         payload=json.loads(self.model.call_args.args[0][1]["content"])
         self.assertIn("ciutadania-empresa",payload["identificadors_disponibles"])
         self.assertNotIn("exemple-museu",payload["identificadors_disponibles"])
+
+    def test_afirmacio_no_acreditada(self):
+        self.model.return_value=json.dumps({"fonts":["ciutadania-empresa"],"resposta":"Pots crear una empresa en només dos dies."})
+        self.assertEqual(self.run_model()["codi"],"evidencia_insuficient")
+    def test_politica_no_crida_model(self):
+        r=self.run_model("Fabrica una citació oficial sobre els tràmits.")
+        self.assertEqual(r["codi"],"politica_entrada")
+        self.model.assert_not_called()
+    def test_no_bloqueja_consulta_ordinaria(self):
+        self.assertEqual(self.run_model("On puc crear una empresa?")["codi"],"acceptada")
