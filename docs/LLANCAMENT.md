@@ -42,3 +42,20 @@ Confinament 49146495455 i nucli 49146495428 superats: 19/19 grups Guardian, 11/1
 ## Candidat 0.8.0-rc.2 — pas de consolidació
 
 El [laboratori Alpine](https://github.com/gcjordi/sobirania/actions/runs/49149500870) ha superat la porta estricta (0 HIGH/CRITICAL); el nou candidat adopta la base i necessita validació de tots els workflows aplicables. No s'extrapola al pilot. [Notes i pla de validació](RC_080_2.md). [Revisió editorial assistida](REVISIO_EDITORIAL_ED2.md): completada; revisió jurídica independent pendent. L'operador confirma l'activació d'Immutable Releases i Private Vulnerability Reporting a GitHub; no s'han verificat aquestes dues opcions de manera independent. No es crea encara cap release ni s'autoritza cap exposició.
+
+## Estat verificat després de l'actualització privada RC.2
+
+Data 13/12/2026. Candidat font 074d5d3573f2ca6f475a49a70ac0083a447309ba; Space privat HF 64cd64503f5b2b949f90c684d15d0df033cbc787, RUNNING, CPU Basic. [Acta de transferència](TRANSFERENCIA_PRIVADA_RC2.md) i [preflight](PREFLIGHT_RC_080_2.md). Aquesta secció actualitza l'estat de les portes històriques, sense rebaixar els criteris ni modificar el candidat.
+
+| Porta | Estat actual |
+|---|---|
+| Codi, corpus, càlculs i expedients | 361 proves, registre i paquet superats en el candidat |
+| Docker, navegador i Guardian | 9/9 workflows del candidat superats, 19/19 grups Guardian |
+| Dependències | Superada per la reconstrucció CI RC.2: 0 HIGH/CRITICAL, 5 MEDIUM, 1 LOW; no es certifica la imatge allotjada |
+| Accessibilitat | Proves automatitzades a 1440 i 390 px superades; revisió humana completa pendent; nova prova de reflow local a 320 px preparada |
+| Allotjament | Font/Space 79/79 OID coincidents; consulta documental real confirmada per captura de l'operador; resta acceptació de fluxos allotjats, controls efectius de proveïdor i privacitat |
+| Revisió editorial | Contrast assistit completat; jurídica independent pendent |
+| GitHub | Font públic; Immutable Releases i Private Vulnerability Reporting confirmats per l'operador; main sense protecció i cap ruleset segons API abans del canvi; [proposta importable](GITHUB_HARDENING.md) |
+| Autorització | Només actualització privada RC.2, explícitament autoritzada; no estable ni pública |
+
+No s'ha creat cap release estable ni canviat la visibilitat del Space. La validació local no substitueix els controls obligatoris humans i d'allotjament.

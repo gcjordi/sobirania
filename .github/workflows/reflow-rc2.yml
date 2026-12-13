@@ -1,0 +1,54 @@
+name: Reflow i acceptació reforçada RC.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reflow-rc2.yml'
+permissions:
+  contents: read
+jobs:
+  reflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 074d5d3573f2ca6f475a49a70ac0083a447309ba
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - run: docker build -t sobirania-reflow:prova .
+      - name: Bateria de navegador del candidat a 320 píxels CSS
+        run: |
+          set -eu
+          docker run -d --name sobirania-reflow --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-reflow:prova
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --max-time 3 http://127.0.0.1:17860/api/estat
+          python - <<'PY'
+          from lab.navegador import comprova, SORTIDA
+          from playwright.sync_api import sync_playwright
+          SORTIDA.mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              try:
+                  comprova(browser,320,800)
+              finally:
+                  browser.close()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reflow-rc2
+          path: resultats-navegador/
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: always()
+        run: docker rm -f sobirania-reflow || true

@@ -15,3 +15,7 @@ Proveu només una còpia pròpia del codi o un entorn per al qual tingueu autori
 Les comunicacions rebudes s'haurien de classificar, reproduir de manera aïllada, corregir i verificar abans de publicar un avís coordinat. No es declara una vulnerabilitat resolta sense evidència. Les dependències de tercers s'han d'adreçar també als seus responsables pels canals oficials. Vegeu [seguretat tècnica](docs/SEGURETAT.md) i [auditoria de dependències](docs/DEPENDENCIES.md).
 
 **Pendent abans d'obertura pública:** verificar l'habilitació del canal privat de GitHub o establir un contacte privat operatiu i definir el responsable de triatge. Aquesta política no acredita que el canal privat estigui habilitat.
+
+## Actualització del canal — 13/12/2026
+
+L'operador ha confirmat haver activat Private Vulnerability Reporting i Immutable Releases. El connector no permet verificar independentment l'estat d'aquestes opcions. No s'ha fet cap notificació fictícia de vulnerabilitat. El canal recomanat continua sent la pestanya Security; responsable de triatge i verificació operativa pendents abans d'exposició pública.

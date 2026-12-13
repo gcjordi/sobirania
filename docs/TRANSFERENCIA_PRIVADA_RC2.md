@@ -30,3 +30,7 @@ El connector de navegador no disposa del context autenticat d'origen. No s'obre 
 No executar proves de càrrega o explotació al Space. En fallada, documentar error i revertir només els fitxers canviats al contingut del HEAD anterior amb un nou commit; no reescriure historial. La revisió WCAG completa, jurídica independent, privacitat i operació, hardening de GitHub i autorització pública resten pendents. No es declara una release estable ni es publica el Space.
 
 Aquest document és posterior al commit font; no forma part del paquet verificat ni altera el candidat desplegat.
+
+## Evidència funcional de l'operador — 13/12/2026
+
+Captura aportada per l'operador després de l'actualització: visor Hugging Face privat amb estat Running, consulta en català «On puc consultar la normativa vigent de Catalunya?», motor generatiu no habilitat i control lingüístic estricte configurat. Resultat d'orientació documental amb fitxes del DOGC i Portal Jurídic de Catalunya. Es confirma aquesta consulta real i la càrrega de la interfície; no es publica la captura. El commit allotjat es reconsulta i coincideix amb el de transferència. No es declara superada tota la bateria allotjada ni es dedueix la configuració efectiva de xarxa, retenció, permisos o accessibilitat completa. L'operador ha comunicat que la distinció entre consulta documental i resposta generativa no era intuïtiva; registrar-ho com a millora UX per a una revisió futura, sense modificar el candidat desplegat.
