@@ -17,7 +17,7 @@ Infraestructura cognitiva oberta per explorar el disseny de la República Catala
 ## Què funciona ara
 
 - Interfície web adaptable en català, deu àmbits de navegació.
-- Nou mòduls amb recuperació lèxica de setze fitxes orientatives locals i enllaços a les fonts originals.
+- Nou mòduls amb recuperació lèxica de dotze fitxes orientatives locals (separades de les setze fitxes del corpus normatiu revisat) i enllaços a les fonts originals.
 - Laboratori amb simulació pressupostària determinista (imports en milions d'euros).
 - API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
 - Execució local amb Python 3.11 o posterior, sense dependències externes.
