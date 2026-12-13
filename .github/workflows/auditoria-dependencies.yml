@@ -1,0 +1,60 @@
+name: Auditoria de dependències del pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/auditoria-dependencies.yml'
+      - 'lab/resum_auditoria.py'
+      - 'Dockerfile'
+      - 'requirements-generatiu.txt'
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ESCANER: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstrucció i inventari efectiu
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/auditoria"
+          docker build -t sobirania-auditoria:prova .
+          docker image inspect --format '{{.Id}}' sobirania-auditoria:prova
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova python -m pip list --format=json > "$RUNNER_TEMP/auditoria/python.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges sobirania-auditoria:prova dpkg-query -W > "$RUNNER_TEMP/auditoria/sistema.txt"
+          docker save sobirania-auditoria:prova -o "$RUNNER_TEMP/imatge-sobirania.tar"
+      - name: Escaneig sense socket Docker
+        run: |
+          set -eu
+          docker pull "$ESCANER"
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          escaneja() {
+            docker run --rm --cap-drop ALL --security-opt no-new-privileges               --read-only --tmpfs /tmp               -v "$RUNNER_TEMP/imatge-sobirania.tar:/entrada/imatge.tar:ro"               -v "$RUNNER_TEMP/auditoria:/sortida:rw"               -v "$RUNNER_TEMP/trivy-cache:/cache:rw"               "$ESCANER" --cache-dir /cache image --input /entrada/imatge.tar               --disable-telemetry --timeout 5m "$@"
+          }
+          escaneja --scanners vuln --format json --output /sortida/vulnerabilitats.json --exit-code 0
+          escaneja --format cyclonedx --output /sortida/sbom.cdx.json
+          docker run --rm --network none --cap-drop ALL "$ESCANER" --version
+          python lab/resum_auditoria.py "$RUNNER_TEMP/auditoria"
+      - if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/auditoria/resum.json" ]; then
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/auditoria/resum.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-pilot
+          path: ${{ runner.temp }}/auditoria/
+          retention-days: 7
+          if-no-files-found: warn
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/imatge-sobirania.tar"

@@ -27,3 +27,5 @@ La prova Docker 49127066352 de v0.5.0 va superar execució no root, sistema de f
 ## Consolidació v0.6.7
 
 El pilot documental inclou ara manifest del corpus, guia tancada, agents amb candidats revisats, itineraris no executats i expedients compactes. La bateria HTTP local s'amplia de 14 a 19 grups per cobrir les noves superfícies. No és una auditoria externa; s'executa exclusivament contra Docker en bucle local. Límits i controls de transport es mantenen. El verificador local no afegeix rutes HTTP. Les rutes d'ingestió, revisió i publicació continuen inexistents. Vegeu [LLANCAMENT.md](LLANCAMENT.md) per les portes pendents abans d'exposició pública.
+
+La bateria ampliada ha superat 19/19 grups (49134524057), sobre Docker local. La nova [auditoria de dependències](DEPENDENCIES.md) inventaria i escaneja una reconstrucció, sense tocar el pilot.
