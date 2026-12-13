@@ -46,3 +46,7 @@ Separar en dues decisions una eventual distribució del programari i una eventua
 ## Actualització de B4 i proposta d'entorns
 
 Reimportació allotjada B4 confirmada per captura del titular; vegeu TRANSFERENCIA_PRIVADA_RC3.md. Es proposa mantenir PILOT privat com a entorn de validació i crear en el futur un Space públic separat per a la demostració validada, mantenint GitHub com a font de veritat. Proposta, no decisió autoritzada. CPU Basic no té cost per hora; la documentació actual del proveïdor exigeix subscripció per crear o duplicar Spaces Docker en CPU Basic (https://huggingface.co/docs/hub/en/spaces-overview). Cal verificar elegibilitat del pla existent, nom disponible i absència de costos nous abans de crear un segon Space. No crear-lo ni obrir el PILOT sense autorització específica; no replicar secrets. Cap canvi de visibilitat, hardware o permisos. Les portes de privacitat, allotjament i revisió independent continuen pendents.
+
+## Separació d'entorns executada
+
+Titular conforme amb la proposta. [Acta d'entorns](ENTORNS_SOBIRANIA.md): nou Space SobiranIA creat privat amb CPU Basic, 83 fitxers del paquet verificat i .gitattributes idèntic; PILOT intacte. Resta arrencada/acceptació específica i portes prèvies a exposició; no es publica release o servei encara.

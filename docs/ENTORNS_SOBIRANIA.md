@@ -1,0 +1,24 @@
+# Separació d'entorns SobiranIA
+
+13/12/2026. El titular ha donat el vistiplau a la proposta de mantenir un PILOT privat i un entorn separat destinat a la demostració pública, sense costos nous. La publicació efectiva continua subjecta a les portes de llançament pendents; no es declara una release estable ni es modifica la visibilitat del PILOT.
+
+| Entorn | Identificador | Commit | Visibilitat |
+|---|---|---|---|
+| Validació | [SobiranIA-PILOT](https://huggingface.co/spaces/gcjordi/SobiranIA-PILOT) | f255df7e615af276300690abb4a4c7043befd2c6 | private |
+| Preproducció | [SobiranIA](https://huggingface.co/spaces/gcjordi/SobiranIA) | 828dbde249e4ae4d5fc24425eed4dffe9e4344c6 | private fins a autorització de publicació |
+
+GitHub gcjordi/sobirania és la font de veritat pública. Ambdós entorns: Docker, CPU Basic sol·licitada, sense hardware de pagament. Compte titular PRO confirmat abans de crear el nou Space. CPU Basic no té cost per hora segons https://huggingface.co/docs/hub/en/spaces-overview. No es contracta cap pla ni recurs addicional.
+
+S'ha creat un Space buit privat, no duplicat des del PILOT, per no replicar la seva configuració ni secrets. S'han escrit 83 fitxers del paquet públic verificat RC.3, font be64fe3bfd99358646d98d03a4845191155b8f28, ZIP 4cb41fc3e7c5807efd36711049cd2634d4dd82cca382ad230a445286b766d852. Verificació posterior: 81/81 OID de font i 2/2 metadades coincidents amb el PILOT; .gitattributes idèntic, 84 fitxers totals, cap discrepància. HEAD inicial nou Space 872592bac7533c2ae8fbe745bed73d880954c843, escriptura amb parentCommit. ORIGEN.json i MANIFEST.json mantenen autorització pública false. El Dockerfile defineix generatiu desactivat. No s'han copiat variables, secrets o credencials, ni s'han afegit persones amb accés. Els controls efectius del proveïdor i les variables d'entorn del compte no s'acrediten per metadades.
+
+Estat observat després de la transferència: nou Space BUILDING, PILOT RUNNING. El nou contenidor és una reconstrucció, no la imatge escanejada en CI. Verificar arrencada i prova de fum autenticada abans de publicació. No extrapolar l'acceptació funcional del PILOT al nou Space.
+
+## Política de promoció
+
+- Desenvolupament i proves en GitHub i PILOT; desplegament separat només de candidats identificats i verificats.
+- Transferència amb inventari, manifest i parent guardat, comprovació posterior i registre de reversió; cap còpia automàtica de secrets.
+- Abans d'obrir: resoldre B5, incidència UX B2, revisions independents i decisió explícita d'abast. Una eventual demo pública s'identificarà com a prototip independent, no servei institucional ni generatiu, i només amb dades fictícies. No equiparar private/protected.
+- En regressió, mantenir accés restringit i recuperar contingut verificat mitjançant nou commit; no reescriure historial.
+- No modificar permisos de les eines autoritzades, no contractar recursos de pagament. L'autorització de release immutable es tracta separadament.
+
+Aquesta preparació no altera el codi operatiu de la RC.3 ni implica aprovació jurídica, d'accessibilitat o de privacitat.
