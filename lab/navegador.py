@@ -1,0 +1,103 @@
+"""Acceptació E2E local en Chromium. Només dades fictícies, sense accés a tercers."""
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+URL="http://127.0.0.1:17860"
+SORTIDA=Path("resultats-navegador")
+PREGUNTA="On puc consultar la normativa vigent de Catalunya?"
+
+def comprova(browser,amplada,alcada):
+    errors=[]
+    externes=[]
+    context=browser.new_context(viewport={"width":amplada,"height":alcada},accept_downloads=True)
+    page=context.new_page()
+    page.set_default_timeout(20000)
+    def ruta(r):
+        if r.request.url.startswith(URL+"/"): r.continue_()
+        else:
+            externes.append(r.request.url)
+            r.abort()
+    context.route("**/*",ruta)
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.on("console",lambda m: errors.append(m.text) if m.type=="error" and "422" not in m.text else None)
+    f=lambda id:page.locator("#"+id)
+    def simula(boto,resultat,exporta):
+        expect(f(boto)).to_be_enabled()
+        f(boto).click()
+        expect(f(resultat).get_by_role("heading",name="Resultat fictici",exact=True)).to_be_visible()
+        expect(f(exporta)).to_be_enabled()
+        with page.expect_download() as info:
+            f(exporta).click()
+        d=info.value
+        x=json.loads(Path(d.path()).read_text(encoding="utf-8"))
+        assert x["dades_oficials"] is False
+        assert x["inferencies_llm"]==0 and len(x["sha256_hipotesis"])==64
+        assert len(x["resultats"]["a"])==len(x["resultats"]["b"])
+        return x
+    try:
+        page.goto(URL+"/",wait_until="domcontentloaded")
+        expect(page.locator("html")).to_have_attribute("lang","ca")
+        expect(f("moduls").locator("button")).to_have_count(10)
+        expect(f("fonts").locator("li")).to_have_count(12)
+        expect(f("recursos-corpus").locator("li")).to_have_count(11)
+        expect(f("estat-guardian")).to_contain_text("Control lingüístic estricte configurat")
+        expect(f("generatiu")).to_be_disabled()
+        f("moduls").locator('[data-id="dret"]').click()
+        f("pregunta").fill(PREGUNTA)
+        f("formulari").get_by_role("button").click()
+        expect(f("resultat").locator("article")).not_to_have_count(0)
+        f("pregunta").fill("Where can I find the current legal regulations?")
+        f("formulari").get_by_role("button").click()
+        expect(f("resultat")).to_contain_text("íntegrament en català")
+        expect(f("resultat").locator("article")).to_have_count(0)
+        expect(f("agent").locator("option")).to_have_count(6)
+        f("agent").select_option("dret")
+        f("pregunta-agent").fill(PREGUNTA)
+        f("form-agent").get_by_role("button").click()
+        expect(f("resultat-agent")).to_contain_text("Agent jurídic")
+        expect(f("resultat-agent")).to_contain_text("sense ingestió")
+        expect(f("perfils-coord").locator("input")).to_have_count(5)
+        f("pregunta-coord").fill("On puc consultar normativa, estadístiques i cartografia?")
+        f("prepara-coord").click()
+        expect(f("executa-coord")).to_be_enabled()
+        expect(f("resultat-coord").locator("ol li")).to_have_count(3)
+        f("executa-coord").click()
+        expect(f("resultat-coord").locator("article")).to_have_count(3)
+        f("pregunta-coord").fill(PREGUNTA)
+        expect(f("executa-coord")).to_be_disabled()
+        f("moduls").locator('[data-id="laboratori"]').click()
+        f("sim").get_by_role("button").click()
+        expect(f("simresultat")).to_contain_text("Saldo:")
+        simula("calcula-pluri","resultat-pluri","exporta-pluri")
+        simula("calcula-fiscal","resultat-fiscal","exporta-fiscal")
+        simula("calcula-demo","resultat-demo","exporta-demo")
+        x=simula("calcula-integrat","resultat-integrat","exporta-integrat")
+        assert x["altres_despeses_inicials_meur"]=="45900.00"
+        f("int-educacio").fill("5500")
+        expect(f("exporta-integrat")).to_be_disabled()
+        assert not errors,errors
+        assert not externes,externes
+        # Només comprovació d'amplada: les taules poden desplaçar-se internament.
+        amplada_real=page.evaluate("document.documentElement.scrollWidth")
+        assert amplada_real<=amplada+2,(amplada,amplada_real)
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=str(SORTIDA/f"inici-{amplada}.png"))
+        f("laboratori-integrat").scroll_into_view_if_needed()
+        page.screenshot(path=str(SORTIDA/f"integrat-{amplada}.png"))
+        print(f"Amplada {amplada}: navegació, català/anglès, agents, coordinador, 5 simuladors, 4 exportacions, cap error JS o petició externa.")
+    finally:
+        context.close()
+
+def main():
+    SORTIDA.mkdir(exist_ok=True)
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        try:
+            comprova(browser,1440,1000)
+            comprova(browser,390,844)
+        finally:
+            browser.close()
+
+if __name__=="__main__":
+    main()
