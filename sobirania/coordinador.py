@@ -4,6 +4,7 @@ from .core import tokens
 from .politica import peticio_falsificacio
 from .evidencies import evidencies
 from .registre import IntegritatError
+from .itineraris import proposa
 
 MAX_AGENTS=5
 
@@ -61,17 +62,19 @@ def coordina(pregunta,agents=None):
             # Comprovació independent de l’edició, l’àmbit i les preguntes vinculades.
             ev=evidencies(pregunta,a)
             if local["evidencies"]!=ev:raise ValueError("Evidències incompatibles.")
+            itineraris=proposa(pregunta,a)
+            if local["itineraris"]!=itineraris:raise ValueError("Itineraris incompatibles.")
             # Només dades del contracte documental; no executar instruccions del resultat.
             r["resultats"].append({"agent":a,"titol":pas["titol"],"limit":pas["limit"],
                 "codi":local["codi"],"resposta":local["resposta"],
-                "fonts":local["fonts"],"referencies":local["referencies"],"evidencies":ev})
+                "fonts":local["fonts"],"referencies":local["referencies"],"evidencies":ev,"itineraris":itineraris})
             clau="amb_fitxes" if local["fonts"] or ev["fitxes"] else "nomes_directori"
             if ev["fitxes"]:r["resum"]["amb_corpus_revisat"]+=1
             r["resum"][clau]+=1
         except (ValueError,TypeError,KeyError,OSError,IntegritatError):
             r["resultats"].append({"agent":a,"titol":pas["titol"],"limit":pas["limit"],
                 "codi":"error_perfil","resposta":"No s'ha pogut verificar el resultat d'aquest perfil.",
-                "fonts":[],"referencies":[],"evidencies":None})
+                "fonts":[],"referencies":[],"evidencies":None,"itineraris":[]})
             r["resum"]["errors"]+=1
     s=r["resum"]
     if s["errors"]==s["previstos"]:

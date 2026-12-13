@@ -20,3 +20,5 @@ Proves de selecció, ordre, aïllament, errors parcials i totals, política d'en
 ## Integració v0.6.4
 
 Cada resultat incorpora evidències del corpus registrat. El coordinador recalcula i compara els candidats i les preguntes amb el motor documental local abans d'agregar-los; aïlla discrepàncies o errors d'integritat per perfil. No sintetitza respostes. El recompte amb_fitxes inclou fitxes orientatives o revisades; amb_corpus_revisat compta perfils amb candidats revisats. No es canvien les regles d'encaminament. La recuperació continua lèxica i no acredita que el candidat contingui la resposta.
+
+La v0.6.6 comprova també els itineraris suggerits pels perfils; els rebutja si no coincideixen amb el catàleg local i la consulta. No executa simulacions.

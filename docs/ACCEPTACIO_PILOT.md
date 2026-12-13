@@ -41,3 +41,5 @@ El connector corregit ha superat nucli 49131824801 i Chromium 49131825001. El pi
 Knowledge Lifecycle ha superat nucli 49132179286 i Chromium 49132179313. v0.6.4 integra candidats del corpus revisat a agents i coordinador, amb selecció manual de preguntes de guia. El pilot v0.6.3 es manté fins a validar la nova versió. No es repeteixen peticions externes en aquesta revisió.
 
 La v0.6.4 ha superat nucli 49132489110 i Chromium 49132489097. Distribució HF 1c1328b0677a0fd6e3cba116f8682ef2f7521367, des de GitHub 8f6119d2af6e7ce71f05244846e339442d18bc83. La v0.6.5 introdueix l'edició documental 2 i queda pendent de validació abans de distribuir.
+
+La v0.6.5 ha superat nucli 49132942521 i Chromium 49132942683. Distribució HF 4df988f2793988e6fc11409517f89ced6f9569df des de GitHub 529a7c2cb5742d0b127a0ff9fde4c3610a83dafc. La v0.6.6 afegeix itineraris i es manté en desenvolupament fins a acceptació.

@@ -46,6 +46,24 @@ function mostraEvidencies(out,ev){
         out.append(div);
     }
 }
+function mostraItineraris(out,items){
+    if(!items||!items.length)return;
+    const destins={pressupost:'laboratori',plurianual:'laboratori-plurianual',fiscal:'laboratori-fiscal',demografia:'laboratori-demografia',integrat:'laboratori-integrat'};
+    out.append(node('h4','Itineraris de simulació — no executats'),node('p','Tria un simulador i revisa manualment les hipòtesis fictícies. No s’han interpretat imports de la consulta ni carregat dades oficials.'));
+    for(const i of items){
+        if(!Object.hasOwn(destins,i.id)||destins[i.id]!==i.seccio||i.executat!==false||i.dades_oficials!==false)continue;
+        const a=node('div','');a.className='result';
+        a.append(node('h4',i.titol),node('p',i.resultat_esperat),node('p',i.limit));
+        const ul=node('ul','');for(const entrada of i.entrades)ul.append(node('li',entrada));a.append(ul);
+        const b=node('button','Obre el simulador: '+i.titol);b.type='button';
+        b.addEventListener('click',()=>{
+            if(i.id==='pressupost')$('moduls').querySelector('[data-id="laboratori"]').click();
+            const dest=$(destins[i.id]);dest.scrollIntoView();
+            const h=dest.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});
+        });
+        a.append(b);out.append(a);
+    }
+}
 async function initAgents(){
     const out=$('resultat-agent');
     try{
@@ -63,6 +81,7 @@ $('form-agent').addEventListener('submit',async e=>{
         if(r.limit)out.append(node('p',r.limit));
         for(const f of r.fonts){const a=node('article','');a.append(link(f),node('p',f.text));out.append(a);}
         mostraEvidencies(out,r.evidencies);
+        mostraItineraris(out,r.itineraris);
         if(r.referencies.length){
             out.append(node('h3','Referències catalogades — sense ingestió'));
             const ul=node('ul','');
@@ -90,6 +109,7 @@ function mostraCoord(r){
         a.append(node('h3',p.titol),node('p',p.resposta),node('p',p.limit));
         for(const f of p.fonts){const div=node('div','');div.append(link(f),node('p',f.text));a.append(div);}
         mostraEvidencies(a,p.evidencies);
+        mostraItineraris(a,p.itineraris);
         if(p.referencies.length){
             a.append(node('h4','Referències catalogades — no ingerides'));
             const ul=node('ul','');
