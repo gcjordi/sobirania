@@ -38,3 +38,7 @@ La primera prova va detectar una incompatibilitat de la gramàtica JSON del serv
 ## Revisió v0.2.2
 
 L'execució 2 confirma que la generació lliure no respecta el contracte JSON. S'utilitza l'endpoint natiu `/completion`, amb plantilla ChatML explícita (documentada al tokenizer original de Salamandra) i gramàtica GBNF fixa, sense composició automàtica de gramàtiques del xat. Els delimitadors no poden provenir del contingut de la consulta. Es conserva la validació independent de format, idioma i referències. No és una defensa completa contra injecció semàntica; cal verificar la compatibilitat de la gramàtica en el runtime real.
+
+## Revisió v0.2.3
+
+La gramàtica nativa ha funcionat en 6/6 respostes del tercer laboratori. Ara la gramàtica exigeix primer `fonts` i després `resposta`: una abstenció buida o una resposta no buida amb almenys una referència. El prompt inclou una demostració fictícia de citació i els identificadors disponibles. Es rebutgen respostes de menys de sis paraules, referències no recuperades, claus duplicades i sortides que no passen el detector. No s'afegeixen citacions automàticament ni es redueix l'exigència semàntica; la correspondència factual encara requereix revisió. No es pot garantir que el model esculli sempre la font pertinent.

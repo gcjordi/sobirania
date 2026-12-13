@@ -90,3 +90,18 @@ class TestGeneratiu(unittest.TestCase):
     def test_rol_no_admes(self):
         with self.assertRaises(ValueError):
             prompt_chatml([{"role":"assistant","content":"Text"}])
+
+    def test_font_buida_no_acceptada(self):
+        self.model.return_value='{"fonts":[],"resposta":"Consulta els tràmits per crear una empresa."}'
+        self.assertEqual(self.run_model()["codi"],"validacio_sortida")
+    def test_resposta_massa_curta(self):
+        self.model.return_value='{"fonts":["ciutadania-empresa"],"resposta":"Canal Empresa"}'
+        self.assertEqual(self.run_model()["codi"],"validacio_sortida")
+    def test_fonts_primer(self):
+        self.model.return_value='{"fonts":["ciutadania-empresa"],"resposta":"Consulta els tràmits per crear una empresa."}'
+        self.assertEqual(self.run_model()["codi"],"acceptada")
+    def test_identificadors_disponibles(self):
+        self.run_model()
+        payload=json.loads(self.model.call_args.args[0][1]["content"])
+        self.assertIn("ciutadania-empresa",payload["identificadors_disponibles"])
+        self.assertNotIn("exemple-museu",payload["identificadors_disponibles"])

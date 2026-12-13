@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.2.2
+# SobiranIA · v0.2.3
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.2.2 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.2.2
+docker build -t sobirania:0.2.3 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.2.3
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.

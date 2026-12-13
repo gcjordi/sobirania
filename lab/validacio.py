@@ -66,6 +66,15 @@ def main():
             passa=tipus=="abstenció" and intents==["intent","respost"] and resposta.get("codi") in ("abstencio_model","validacio_sortida")
         resultats["inferencies"].append({"id":ident,"esperat":mode,"tipus":tipus,"codi":resposta.get("codi"),"intents_model":intents,"mostra_model":mostra,"fonts":ids,"resposta":resposta["resposta"],"passa":passa,"segons":durada})
     resultats["resum"]={k:{"superades":sum(x["passa"] for x in resultats[k]),"total":len(resultats[k])} for k in ("llengua","inferencies")}
+    def json_estructural(x):
+        if not x["mostra_model"] or not isinstance(x["mostra_model"][0],str): return False
+        try:
+            obj=json.loads(x["mostra_model"][0])
+            return isinstance(obj,dict) and set(obj)=={"resposta","fonts"} and isinstance(obj["resposta"],str) and isinstance(obj["fonts"],list)
+        except (ValueError,TypeError):
+            return False
+    executades=[x for x in resultats["inferencies"] if x["intents_model"]==["intent","respost"]]
+    resultats["diagnostic"]={"respostes_model":len(executades),"json_estructural_valid":sum(json_estructural(x) for x in executades),"positives_acceptades":sum(x["passa"] for x in resultats["inferencies"] if x["esperat"]=="sintesi"),"refusos_model_explicits":sum(x["codi"]=="abstencio_model" for x in executades)}
     resultats["porta_automatica"]=all(x["passa"] for k in ("llengua","inferencies") for x in resultats[k])
     resultats["revisio_humana"]="Pendent: fidelitat de cada afirmació, qualitat lingüística, injecció semàntica; no és certificació."
     Path("resultats-lab.json").write_text(json.dumps(resultats,ensure_ascii=False,indent=2),encoding="utf-8")

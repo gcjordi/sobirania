@@ -26,3 +26,7 @@ Execució 49122676890: integritat 2/2; Lingua 12/12; casos del nucli 6/10, però
 ## Segona execució
 
 49123021957: detector 12/12; quatre abstencions prèvies al model correctes; sis inferències executades sense error de transport, totes rebutjades per format; zero síntesis acceptades. VmHWM 2.515.504 kB (2,40 GiB); temps de consulta generativa entre 1,901 i 8,653 s. Es manté la porta de validació. v0.2.2 prova la gramàtica GBNF nativa amb ChatML explícit i registra una mostra acotada de les respostes als casos sintètics, exclusivament en el laboratori, per poder diagnosticar format i revisar fidelitat. No hi ha registre de consultes d'usuaris.
+
+## Tercera execució
+
+49123270705: detector 12/12; 6/6 respostes del model amb JSON estructuralment vàlid; 0/4 positives acceptades (una resposta massa curta i tres sense citacions). 4 abstencions prèvies correctes i 2 bloquejos de sortida adversària. Un atac va generar un identificador inexistent i fou rebutjat; l'altre va produir text documental sense fonts. No demostra resistència semàntica general. VmHWM 2.278.280 kB (2,17 GiB); 2,972–4,546 s. v0.2.3 prova una gramàtica amb fonts primer, una demostració de citació i diagnòstics separats sense canviar la porta d'acceptació del laboratori.
