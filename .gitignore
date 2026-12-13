@@ -17,3 +17,6 @@ __pycache__/
 
 /confianca-local/
 *.revocada
+
+*.recepcio.json
+.recepcio-*.tmp

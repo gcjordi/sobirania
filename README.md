@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-dev.5
+# SobiranIA · v0.8.0-dev.6
 
 Candidat de consolidació, no publicat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada.
 
@@ -144,3 +144,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Identitat criptogràfica experimental](docs/IDENTITAT.md): signatures Ed25519 locals amb OpenSSL, sense confiança automàtica ni importació.
 
 [Registre local de confiança i revocació](docs/CONFIANCA.md): autorització explícita per empremta, verificació restringida i revocació persistent; no és una PKI ni una federació desplegada.
+
+[Recepció documental monotònica](docs/RECEPCIO.md): detecció de repeticions, regressions i conflictes per clau, amb confirmació explícita i estat persistent local.

@@ -15,3 +15,7 @@ El directori és privat (0700), cada clau pública registrada és un fitxer DER 
 La verificació retorna confiança local en el moment de la comprovació, signatura vàlida, comparació d'edicions i revisió editorial requerida. No implica aprovació de contingut. El subinforme de comparació conserva la seva pròpia semàntica d'integritat sense autenticació independent. La revocació afecta comprovacions futures amb aquest registre, no invalida matemàticament signatures ni informes previs, no es propaga a altres nodes i no distingeix l'instant real de signatura. No hi ha timestamps certificats ni defensa antirepetició. Cap contingut s'importa o publica, i no es generen claus de producció.
 
 El programa no crea fitxers de registre fora del directori indicat, no incorpora claus remotes automàticament i no obre ports. Les proves usen claus efímeres reals i registres temporals, sense publicar-los. La distribució exclou les dades del registre per llista tancada.
+
+## Evolució 0.8.0-dev.6
+
+[Recepció documental monotònica](RECEPCIO.md): el registre de confiança es complementa amb una observació persistent explícita per clau. La verificació original continua sent sense estat de recepció. No hi ha protecció contra la restauració del registre mateix ni frescor temporal certificada.
