@@ -52,3 +52,5 @@ Acceptació visual del PILOT RC.5 confirmada per captura del titular. Promoció 
 Visor del segon Space RC.5 confirmat per captura; consulta curta en català rebutjada pel detector estricte. Prova de recuperació amb la frase exacta de CI pendent, limitació registrada a TRANSFERENCIA_PRIVADA_RC5.md. Cap canvi operatiu.
 
 Acceptació de fum de SobiranIA RC.5 confirmada per captura del titular amb recuperació documental DOGC/Portal Jurídic. Incidència del visor tancada en el cas provat; abstenció lingüística residual documentada. [Acta RC.5](TRANSFERENCIA_PRIVADA_RC5.md). Es congela l'abast funcional. B5, revisions independents i decisions de release/exposició pendents. Cap canvi operatiu.
+
+Settings dels dos Spaces revisats el 13/12/2026: CPU Basic gratuït, private, Dev mode off, sense variables/secrets personalitzats, sense buckets visibles, trusted publishers o webhooks. Es mantenen Discussions/PR activades i el mandat de governança. Vegeu [acta B5](LLANCAMENT.md). Cap canvi operatiu; garanties del proveïdor i revisions independents pendents.

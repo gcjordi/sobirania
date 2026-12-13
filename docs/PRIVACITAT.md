@@ -31,3 +31,7 @@ La comprovació funcional autenticada del Space resta pendent: el context del na
 ## Estat RC.3 — 13/12/2026
 
 La consulta documental allotjada real ha estat confirmada amb dades sintètiques; el generatiu es mostra desactivat. [Acta de transferència i acceptació parcial](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md). Aquesta evidència actualitza l'estat històric anterior, però no acredita tots els fluxos ni les condicions efectives del proveïdor. La porta jurídica i operativa no es dona per superada.
+
+## Estat RC.5 — comprovació administrativa
+
+L'acceptació funcional prevista i la inspecció visual de Settings dels dos Spaces privats han estat completades. No hi ha variables ni secrets personalitzats ni buckets muntats visibles. Aquesta observació no acredita la retenció, el tractament de dades, la ubicació o les condicions contractuals del proveïdor. Vegeu [LLANCAMENT.md](LLANCAMENT.md) i [TANCAMENT_RC5.md](TANCAMENT_RC5.md). La validació jurídica i els controls del proveïdor continuen pendents; no es declara aptitud per a un servei públic.
