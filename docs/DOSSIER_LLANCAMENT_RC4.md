@@ -86,3 +86,5 @@ Paquet font: [artefacte CI 16696696497](https://github.com/gcjordi/sobirania/act
 ## Actualització posterior: RC.5
 
 La prova de fum de RC.4 al segon Space va revelar un bloqueig del visor; es prepara RC.5 amb excepció CSP exacta dels dos identificadors, mantenint les altres proteccions. [Preflight RC.5](PREFLIGHT_RC_080_5.md) i [acta RC.5](TRANSFERENCIA_PRIVADA_RC5.md): 373 proves i nou workflows superats, validació visual PILOT i promoció privada seqüencial executada. La font i el paquet RC.4 d'aquest dossier són històrics; no s'han d'utilitzar per publicar RC.5. Prova del visor i consulta de fum de SobiranIA pendents, B5 i revisions independents pendents. No es modifica l'autorització pública ni es crea release.
+
+Acceptació de fum del segon Space RC.5 superada per captura; vegeu [acta RC.5](TRANSFERENCIA_PRIVADA_RC5.md). Limitació lingüística residual registrada. No cal repetir l'acceptació funcional prevista. Les portes B5 i de revisió independent continuen obertes. La proposta de release ha d'identificar el candidat RC.5 exacte, no RC.4.
