@@ -18,6 +18,7 @@ permissions:
   contents: read
 jobs:
   acceptacio:
+    name: sobirania-ci-guardian
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

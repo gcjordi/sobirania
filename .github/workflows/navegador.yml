@@ -15,6 +15,7 @@ permissions:
   contents: read
 jobs:
   navegador:
+    name: sobirania-ci-navegador
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

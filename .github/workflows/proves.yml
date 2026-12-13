@@ -1,12 +1,14 @@
 name: Proves del nucli
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
   proves:
+    name: sobirania-ci-nucli
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

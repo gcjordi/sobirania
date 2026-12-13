@@ -14,6 +14,7 @@ permissions:
   contents: read
 jobs:
   multinode:
+    name: sobirania-ci-multinode
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
