@@ -7,3 +7,7 @@ GET /api/agents enumera perfils i límits. POST /api/agents/consulta rep un obje
 Dret: els textos consolidats del Portal Jurídic no substitueixen les publicacions oficials. No es decideix la vigència ni es dona una resolució vinculant. Ciutadania: no es tramiten sol·licituds ni s'accedeix a expedients. Economia: no es calculen indicadors oficials amb dades absents. Territori: no es determinen coordenades o classificacions urbanístiques. Govern: no es decideixen polítiques ni s'adopten actes administratius.
 
 La interfície web presenta un formulari separat per a aquests perfils. La futura connexió generativa i els fluxos multiagent queden condicionats a validació independent. Les proves inicials cobreixen encaminament, aïllament, abstenció, selecció explícita i API HTTP; no certifiquen la qualitat semàntica ni l'actualitat de les fonts.
+
+## Coordinació transversal
+
+Vegeu [COORDINADOR.md](COORDINADOR.md): planificació i execució seqüencial acotada de diversos perfils documentals, sense inferència generativa.

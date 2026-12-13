@@ -47,3 +47,62 @@ $('form-agent').addEventListener('submit',async e=>{
     }catch(e){out.textContent=e.message;}
 });
 initAgents();
+
+let plaCoordinador=null;
+const formCoord=$('form-coord'),outCoord=$('resultat-coord'),execCoord=$('executa-coord');
+function invalidaPla(){plaCoordinador=null;execCoord.disabled=true;}
+formCoord.addEventListener('input',invalidaPla);
+function mostraCoord(r){
+    outCoord.replaceChildren(node('h3',r.tipus),node('p',r.resposta));
+    if(r.pla.length){
+        const ol=node('ol','');
+        for(const p of r.pla)ol.append(node('li',p.titol+' — '+p.criteri+(p.termes_coincidents.length?' ('+p.termes_coincidents.join(', ')+')':'')));
+        outCoord.append(ol);
+    }
+    for(const p of r.resultats){
+        const a=node('article','');a.className='result';
+        a.append(node('h3',p.titol),node('p',p.resposta),node('p',p.limit));
+        for(const f of p.fonts){const div=node('div','');div.append(link(f),node('p',f.text));a.append(div);}
+        if(p.referencies.length){
+            a.append(node('h4','Referències catalogades — no ingerides'));
+            const ul=node('ul','');
+            for(const f of p.referencies){const li=node('li','');li.append(link(f));ul.append(li);}
+            a.append(ul);
+        }
+        outCoord.append(a);
+    }
+    if(r.resultats.length)outCoord.append(node('p','Perfils amb fitxes: '+r.resum.amb_fitxes+'; només directori: '+r.resum.nomes_directori+'; errors: '+r.resum.errors+'.'));
+    outCoord.append(node('p',r.avis));
+}
+function dadesCoord(){
+    const agents=Array.from($('perfils-coord').querySelectorAll('input:checked'),x=>x.value);
+    return {pregunta:$('pregunta-coord').value,agents:agents.length?agents:null};
+}
+formCoord.addEventListener('submit',async e=>{
+    e.preventDefault();invalidaPla();
+    const dades=dadesCoord(),signatura=JSON.stringify(dades);
+    $('prepara-coord').disabled=true;
+    outCoord.textContent='Preparant el pla documental...';
+    try{
+        const r=await api('/api/coordinador/pla',dades);
+        if(signatura!==JSON.stringify(dadesCoord()))return;
+        mostraCoord(r);
+        if(r.codi==='pla_preparat'){plaCoordinador={pregunta:dades.pregunta,agents:r.pla.map(p=>p.agent)};execCoord.disabled=false;}
+    }catch(e){outCoord.textContent=e.message;}finally{$('prepara-coord').disabled=false;}
+});
+execCoord.addEventListener('click',async ()=>{
+    if(!plaCoordinador)return;
+    const dades=plaCoordinador,signatura=JSON.stringify(dadesCoord());invalidaPla();
+    outCoord.textContent='Executant els perfils documentals...';
+    try{const r=await api('/api/coordinador/consulta',dades);if(signatura===JSON.stringify(dadesCoord()))mostraCoord(r);}
+    catch(e){outCoord.textContent=e.message;}
+});
+async function initCoord(){
+    try{
+        for(const p of await api('/api/agents')){
+            const label=node('label',''),input=document.createElement('input');input.type='checkbox';input.value=p.id;
+            label.append(input,document.createTextNode(' '+p.titol));$('perfils-coord').append(label);
+        }
+    }catch(e){outCoord.textContent='No s’han pogut carregar els perfils.';}
+}
+initCoord();

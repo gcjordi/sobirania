@@ -63,3 +63,18 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/agents/consulta',{'pregunta':'Consulta','agent':'administrador'})
         self.assertEqual(e.exception.code,400)
+
+    def test_coordinador_pla(self):
+        with self.post('/api/coordinador/pla',{'pregunta':'Normativa i cartografia'}) as r:
+            x=json.load(r)
+            self.assertEqual(x['resum']['previstos'],2)
+            self.assertFalse(x['resultats'])
+    def test_coordinador_consulta(self):
+        with self.post('/api/coordinador/consulta',{'pregunta':'Normativa i cartografia'}) as r:
+            x=json.load(r)
+            self.assertEqual(len(x['resultats']),2)
+            self.assertFalse(x['accions_externes'])
+    def test_coordinador_invalid(self):
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.post('/api/coordinador/consulta',{'pregunta':'Normativa','agents':['root']})
+        self.assertEqual(e.exception.code,400)

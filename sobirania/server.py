@@ -8,6 +8,7 @@ from .generatiu import genera, habilitat
 from .corpus import cataleg
 from .magatzem import estat_local
 from .agents import perfils, orienta
+from .coordinador import planifica, coordina
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class Handler(BaseHTTPRequestHandler):
@@ -33,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
     def do_POST(self):
-        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta'): return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=int(self.headers.get('Content-Length','0'))
         except ValueError: size=0
@@ -44,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/api/consulta': result=consulta(data.get('modul'),data.get('pregunta'))
             elif self.path=='/api/genera': result=genera(data.get('modul'),data.get('pregunta'))
             elif self.path=='/api/agents/consulta': result=orienta(data.get('pregunta'),data.get('agent','auto'))
+            elif self.path=='/api/coordinador/pla': result=planifica(data.get('pregunta'),data.get('agents'))
+            elif self.path=='/api/coordinador/consulta': result=coordina(data.get('pregunta'),data.get('agents'))
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
         except (ValueError,TypeError,OverflowError,UnicodeError): self.reply(400,{'error':'Consulta o valors no vàlids. Revisa les dades introduïdes.'})
