@@ -1,0 +1,41 @@
+# Protocol de verificació final — SobiranIA RC.3
+
+Data: 13/12/2026. Guia de verificació, no acta d'aprovació. Candidat allotjat be64fe3bfd99358646d98d03a4845191155b8f28 / HF f255df7e615af276300690abb4a4c7043befd2c6. El titular manté control de les contribucions externes; l'assistent conserva autonomia delegada per als canvis propis.
+
+## A. Administració GitHub
+
+Els dos rulesets són actius (29428334, 29428359), main protegida, auto-merge desactivat. Immutable Releases i Private Vulnerability Reporting confirmats anteriorment pel titular, sense lectura independent del connector. Els següents controls són pendents fins a evidència o confirmació explícita. No copiar tokens, secrets, claus privades, correus o identificadors innecessaris a captures o incidències públiques.
+
+| Control | Lloc | Estat desitjat |
+|---|---|---|
+| A1 | [Collaborators](https://github.com/gcjordi/sobirania/settings/access) | Cap persona externa amb write ni invitació no autoritzada |
+| A2 | [Actions / General](https://github.com/gcjordi/sobirania/settings/actions) | Aprovació de tots els contribuïdors externs; permisos per defecte de lectura; creació/aprovació de PR per Actions desmarcada |
+| A3 | [Deploy keys](https://github.com/gcjordi/sobirania/settings/keys) | Cap clau amb write no autoritzada |
+| A4 | [Apps instal·lades](https://github.com/settings/installations) | Només integracions necessàries i autoritzades, preservar el connector de desenvolupament |
+| A5 | [Rulesets](https://github.com/gcjordi/sobirania/settings/rules) | Preservar les dues regles actives, sense PR obligatòria universal |
+
+Referència de configuració Actions: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository. No activar restriccions de SHA d'Actions sense migrar prèviament els workflows. No revocar credencials per defecte: identificar la finalitat i comprovar dependències. El connector autoritzat no és GITHUB_TOKEN d'un workflow. Les regles d'historial no substitueixen el control d'accés; el connector no pot enumerar tots els permisos administratius.
+
+## B. Acceptació allotjada
+
+La consulta Dret amb DOGC i Portal Jurídic està confirmada. La resta de proves següents reprodueix asserts de lab/navegador.py al commit candidat, no pressuposa el resultat real de HF. Únicament dades fictícies, sense proves de càrrega, secrets o dades personals. No canviar l'accés privat.
+
+| Prova | Acció | Evidència esperada |
+|---|---|---|
+| B1 | A la Guia de preguntes documentades seleccionar «A partir de quina edat es pot exercir el dret d'accés?» i prémer Consulta la resposta documentada | El corpus retorna «setze anys», Llei 19/2014 i avís de vigència no certificada |
+| B2 | Agents documentals, perfil Dret, preguntar «Quin recurs d’alçada es pot presentar davant del superior jeràrquic?» | Fitxa Recurs d'alçada i article 121, sense afirmar resolució oficial |
+| B3 | Deute, interessos i inflació, conservar hipòtesis fictícies inicials i prémer Compara els escenaris fiscals | Resultat fictici; exportació JSON disponible |
+| B4 | Expedients d'estudi, model plurianual per defecte, seleccionar referència d'edat opcional, crear, descarregar expedient compacte, seleccionar el mateix JSON i verificar | Expedient calculat; Resultats reproduïts; Referències documentals coincidents si s'ha seleccionat referència |
+| B5 | Verificar privacitat i accés en Settings; no revelar secrets | Private, CPU Basic, generatiu desactivat; llista efectiva d'accés i configuració autoritzada |
+
+Els resultats B1 i B2 són esperats del corpus del candidat, no dictàmens de dret vigent. En fallada, documentar i aïllar la causa; reversió guardada a RC.2 si es confirma regressió. No donar per superat el conjunt per una captura parcial.
+
+## C. Revisions independents
+
+- Accessibilitat: revisar teclat, focus, contrast en estats normals/errors, zoom/reflow, lector de pantalla i ús real. Registrar entorn, criteri, evidència i incidències; no afirmar conformitat WCAG completa sense auditoria.
+- Editorial: revisar 16 fitxes i 19 preguntes de l'edició 2. Usar REVISIO_EDITORIAL_ED2.md, fitxes_revisades.json, cobertura.json i manifest_corpus.json; contrastar publicació oficial, vigència, interpretació i omissions indicades. Registrar revisió competent, data, font, correccions i decisió. No alterar el corpus original ni aprovar-lo per defecte.
+- Privacitat i allotjament: titular, assessorament i proveïdor han de confirmar responsabilitats, contacte, ubicació i transferències, registres, retenció, accés i condicions contractuals aplicables al pla concret. Una nota tècnica o document públic del proveïdor no acredita les condicions del compte. No es dona per feta una DPA aplicable.
+
+## D. Decisió final
+
+Congelar commit i paquet, documentar portes superades amb evidència i les incidències pendents. No publicar release estable ni obrir el Space fins a les autoritzacions específiques i portes aplicables. Es distingeix l'edició del codi font obert del servei allotjat; no es presenta el perfil documental com a IA generativa operativa. Les proves de l'aplicació no acrediten la seguretat absoluta ni el compliment jurídic. No s'incrementen costos.
