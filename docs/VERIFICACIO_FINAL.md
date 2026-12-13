@@ -43,3 +43,5 @@ Congelar commit i paquet, documentar portes superades amb evidència i les incid
 ## Seguiment administratiu — 13/12/2026
 
 A1 confirmat per captura: 0 col·laboradors i cap invitació visible. A2: lectura per defecte i creació/aprovació de PR desactivada verificades per captura; aprovació de tots els contribuïdors externs confirmada després de desar pel titular. A5 verificat per API. A3 i A4 encara oberts: només es pot confirmar la instal·lació accessible del connector autoritzat, no una enumeració exhaustiva de credencials o Apps. No cal repetir les comprovacions A1/A2 llevat de canvi de configuració. [Registre de governança](GITHUB_HARDENING.md). Les portes B i C conserven el seu estat parcial/pendent.
+
+A3 superat per captura: cap deploy key. A4 parcial: inventari visual d'Apps del compte disponible, abast efectiu per repositori i permisos pendents. Revisar Settings → Integrations → GitHub Apps del repositori i, si escau, Configure de cada integració amb accés a SobiranIA. No cal repetir A3 ni modificar les altres integracions sense revisar-ne l'abast.

@@ -35,3 +35,5 @@ Es congela l'abast funcional. No es creen versions o laboratoris addicionals nom
 ## Seguiment de la porta administrativa
 
 A1, A2 i A5 registrats a [VERIFICACIO_FINAL.md](VERIFICACIO_FINAL.md) i [GITHUB_HARDENING.md](GITHUB_HARDENING.md), amb distinció entre captura, confirmació del titular i metadades API. Resta A3/A4. PILOT RC.3 privat CPU Basic RUNNING, mateix commit f255df7e615af276300690abb4a4c7043befd2c6. No s'altera el candidat, no es crea release ni es modifica exposició. No es declara superada la porta administrativa completa ni les revisions independents.
+
+Actualització administrativa: A3 superat (zero deploy keys). A4 parcial: l'inventari del compte no acredita permisos efectius sobre el repositori. No publicar inventaris privats del compte ni modificar accessos sense comprovar dependències. Es mantenen les portes d'acceptació i exposició pendents.
