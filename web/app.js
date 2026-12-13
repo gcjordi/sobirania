@@ -378,3 +378,11 @@ $('form-guia').addEventListener('submit',async e=>{
         out.append(node('p',r.avis));
     }catch(e){out.textContent=e.message;}finally{$('boto-guia').disabled=false;}
 });
+
+(async ()=>{
+    const out=$('estat-edicio');
+    try{
+        const r=await api('/api/coneixement/manifest');
+        out.textContent='Edició documental '+r.edicio+' · Integritat interna verificada · '+r.fitxes+' fitxes i '+r.preguntes+' preguntes. SHA-256: '+r.sha256_manifest+'. '+r.avis;
+    }catch(e){out.textContent='No s’ha pogut verificar l’edició documental.';}
+})();

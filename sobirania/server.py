@@ -15,6 +15,7 @@ from .demografia import simula_demografia, exemple_demografia
 from .integrat import simula_integrat, exemple_integrat
 from .coneixement import cerca as cerca_revisada, estat as estat_revisat
 from .cobertura import guia, respon as respon_guia
+from .registre import estat as estat_edicio, IntegritatError
 from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS, Limitador, emmarcat_pilot
 WEB = Path(__file__).resolve().parent.parent/'web'
 
@@ -89,10 +90,12 @@ class Handler(BaseHTTPRequestHandler):
         elif ruta=='/api/laboratori/exemple': self.reply(200,exemple())
         elif ruta=='/api/agents': self.reply(200,perfils())
         elif ruta=='/api/corpus/estat': self.reply(200,estat_local())
-        elif ruta=='/api/coneixement/guia':
-            try: self.reply(200,guia())
-            except (ValueError,OSError,TypeError): self.reply(503,{'error':'La guia necessita una revisió documental.'})
-        elif ruta=='/api/coneixement/estat': self.reply(200,estat_revisat())
+        elif ruta in ('/api/coneixement/guia','/api/coneixement/estat','/api/coneixement/manifest'):
+            try:
+                motor={'/api/coneixement/guia':guia,'/api/coneixement/estat':estat_revisat,
+                       '/api/coneixement/manifest':estat_edicio}[ruta]
+                self.reply(200,motor())
+            except IntegritatError: self.reply(503,{'error':'El corpus necessita una revisió documental.'})
         elif ruta=='/api/corpus': self.reply(200,{'estat':'catàleg de referències, sense ingestió','recursos':cataleg()})
         elif ruta=='/api/fonts': self.reply(200,[{k:f[k] for k in ('id','modul','titol','url')} for f in FONTS])
         else: self.reply(404,{'error':'Recurs no trobat.'})
@@ -127,6 +130,7 @@ class Handler(BaseHTTPRequestHandler):
                 result=respon_guia(data['id'])
             else: result=pressupost(data.get('pib'),data.get('ingressos'),data.get('despeses'))
             self.reply(200,result)
+        except IntegritatError: self.reply(503,{'error':'El corpus necessita una revisió documental.'})
         except (TimeoutError,socket.timeout): self.reply(408,{'error':'Temps de lectura superat.'})
         except (ValueError,TypeError,OverflowError,UnicodeError,RecursionError): self.reply(400,{'error':'Consulta o valors no vàlids. Revisa les dades introduïdes.'})
     def send_error(self,code,message=None,explain=None): self.reply(code,{'error':'Petició HTTP no admesa.'})

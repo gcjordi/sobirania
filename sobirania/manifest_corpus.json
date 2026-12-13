@@ -1,0 +1,116 @@
+{
+  "esquema": 1,
+  "edicio": 1,
+  "fitxes": [
+    {
+      "id": "administracio-assistencia",
+      "sha256": "4b8edffd581771e411a8c18698ec8d456615bea299e134db0dbc984ce4059b90"
+    },
+    {
+      "id": "administracio-documents",
+      "sha256": "c34ad109c152fcd8ccd93657d084bf0d232b5374dd2437ace6d9180db6ef79e8"
+    },
+    {
+      "id": "administracio-drets",
+      "sha256": "5579d4d49881b2eee6ef57526c1d2170805e7667e78c0ee02fec8636b9115d66"
+    },
+    {
+      "id": "administracio-electronica",
+      "sha256": "86afc0629b52da80b4eead9e9a36437d586702d201faf40c1fce30283372a462"
+    },
+    {
+      "id": "administracio-obligats",
+      "sha256": "6df4cafea18229ce8022ca9c404f94d45e242b94632a232fe1183c2a3765e124"
+    },
+    {
+      "id": "administracio-seguiment",
+      "sha256": "b5b16d388658efe28877e302ad8b3cb292178a24fc94b7c0fe5a2a6961f1b372"
+    },
+    {
+      "id": "transparencia-acces",
+      "sha256": "dcc794a70a97f1a32492b1e0f5f05fe81ea4fe42904a1f8c7401353f22f29aa6"
+    },
+    {
+      "id": "transparencia-cost",
+      "sha256": "4a302f076d0506fff90721863da142e2d8686e4742e13f3ec1193910853b30f0"
+    },
+    {
+      "id": "transparencia-limits",
+      "sha256": "ccffb523beac5c58b6774d64f09f10bb49ff47b167a00f0f9fbb1d4680463de1"
+    },
+    {
+      "id": "transparencia-reutilitzacio",
+      "sha256": "e74b8b11b32a72db6a13975ad4457f1b7cdf10e03c2a6d276a788b4cd57eeff9"
+    },
+    {
+      "id": "transparencia-sollicitud",
+      "sha256": "b678c13d1f42699238b43539340bcdd671fddbfb848ab812267868818234844d"
+    },
+    {
+      "id": "transparencia-termini",
+      "sha256": "286ec590a4c5dbcc5004a27e040ce841c5f03527fc03d9c869ecd5323d679e16"
+    }
+  ],
+  "preguntes": [
+    {
+      "id": "acces-cost",
+      "sha256": "a9fe87bb1893920e50ab352dc0b73f851ecebaca823aa55403619cb84a39e1b0"
+    },
+    {
+      "id": "acces-edat",
+      "sha256": "e9254e1a6f90d4a55c1989a776b1356733e9694a8282d4818fadfa1eca4e3f6f"
+    },
+    {
+      "id": "acces-motivacio",
+      "sha256": "e290d6e56050da43f7d01f782a6eb829c4919674cf5c9ecc6bfb07f063610f51"
+    },
+    {
+      "id": "acces-termini-resolucio",
+      "sha256": "a5ed3489a656d42013faa6c7fcf37fd3ab26fa84b2e3cb64c07b3c739ba7b964"
+    },
+    {
+      "id": "acces-titulars",
+      "sha256": "8f22eee0122977ec1a0047451587162473e495f11c0c76d0adcc6bda08a82120"
+    },
+    {
+      "id": "assistencia-dret",
+      "sha256": "3915153a428e5e16e59a2e8d01f84e0f20025dd95c3152a2f7797c71b1c2b6e9"
+    },
+    {
+      "id": "canal-eleccio",
+      "sha256": "97ed65d56a8f1a08e9ecdc8a388a470b6484d091cefcd9713b59f4017e33ee2b"
+    },
+    {
+      "id": "canal-obligats",
+      "sha256": "7db226734f54c3254e92f730bb3e6d46c0917dae161fdbd889b54734d81ee02a"
+    },
+    {
+      "id": "documents-existents",
+      "sha256": "4645285f842788fdc63cf940cc31bede860bd6976d87e7d6cbc8229ac737b437"
+    },
+    {
+      "id": "drets-generals",
+      "sha256": "403221d07d3cb082ddcd8b92d46218a7c41edcbacf4669a8aafb53141bf86824"
+    },
+    {
+      "id": "limits-fonament",
+      "sha256": "49b8716fc799518d912c2e2c3b72c7908ad13b5c465ba00f0bce532a3341e767"
+    },
+    {
+      "id": "reutilitzacio-atribucio",
+      "sha256": "2e1771ecf9eae20114a839eeb24f5dfe3e9f1ac8b38c78cc928cf1bf4270a25d"
+    },
+    {
+      "id": "reutilitzacio-finalitat",
+      "sha256": "517145e9db2d93b121cc04932464291bc0b1baf68393ffdcc98cea9925e7cb6b"
+    },
+    {
+      "id": "seguiment-procediment",
+      "sha256": "f6e38f982368fd0c570ffdf9daccbfdc127a55df57d34b202e35edddfd5ceee9"
+    },
+    {
+      "id": "sollicitud-requisits",
+      "sha256": "07e8111351b1d4ba3c3b95bae294f3e7981ee9729fb013df8e3d0cabb9b7a04b"
+    }
+  ]
+}

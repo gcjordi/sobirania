@@ -187,3 +187,19 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/coneixement/guia/respon',{'id':'acces-edat','pregunta':'Consulta diferent'})
         self.assertEqual(e.exception.code,400)
+
+    def test_manifest_corpus(self):
+        with self.get('/api/coneixement/manifest') as r:
+            x=json.load(r)
+            self.assertEqual(x['integritat'],'verificada')
+            self.assertEqual(x['edicio'],1)
+            self.assertEqual((x['fitxes'],x['preguntes']),(12,15))
+    def test_manifest_error_tancat(self):
+        from unittest.mock import patch
+        from sobirania.registre import IntegritatError
+        with patch('sobirania.server.estat_edicio',side_effect=IntegritatError):
+            with self.assertRaises(urllib.error.HTTPError) as e:self.get('/api/coneixement/manifest')
+            self.assertEqual(e.exception.code,503)
+        with patch('sobirania.server.respon_guia',side_effect=IntegritatError):
+            with self.assertRaises(urllib.error.HTTPError) as e:self.post('/api/coneixement/guia/respon',{'id':'acces-edat'})
+            self.assertEqual(e.exception.code,503)

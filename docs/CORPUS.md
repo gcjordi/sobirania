@@ -43,3 +43,7 @@ GET /api/coneixement/estat i POST /api/coneixement/cerca. Validador tancat d'esq
 ## Ampliació v0.6.2
 
 Sis fitxes addicionals contrastades el 13/12/2026 amb el BOE consolidat: Llei 19/2014 arts. 26, 33 i 37 (requisits, termini de resolució i cost), i Llei 39/2015 arts. 13, 28.2 i 53.1 (drets generals, documents existents i seguiment). Fonts: https://www.boe.es/buscar/act.php?id=BOE-A-2015-470 i https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565 . Resums parcials originals, no assessorament ni certificació de vigència; el règim jurídic actual no equival a normes d'una república hipotètica. Total dotze fitxes revisades, quinze preguntes de guia i onze referències catalogades. Cap document extern ni dada estadística importats.
+
+## Registre d'edicions v0.6.3
+
+Primera edició registrada amb 12 fitxes i 15 preguntes. No canvia cap contingut jurídic. Vegeu [REGISTRE.md](REGISTRE.md). Les revisions proposades no entren al motor fins a validar i incorporar explícitament un nou manifest.

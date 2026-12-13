@@ -1,13 +1,11 @@
 """Resums propis amb traçabilitat. Separats de les captures i del LLM."""
-import hashlib
-import json
 import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 from .core import tokens
 from .politica import peticio_falsificacio
-from .generatiu import objecte_sense_duplicats
+from .registre import llegeix, verifica, digest, IntegritatError
 
 CAMPS={"id","modul","titol","norma","article","url","text","termes","idioma","revisio","estat","origen","drets","vigencia"}
 ORIGENS={"19/2014":"BOE-A-2015-470","39/2015":"BOE-A-2015-10565"}
@@ -40,12 +38,15 @@ def valida(registres):
 
 def carrega():
     p=Path(__file__).with_name("fitxes_revisades.json")
-    raw=p.read_bytes()
-    if len(raw)>1024*1024: raise ValueError("Corpus massa gran.")
-    return valida(json.loads(raw,object_pairs_hook=objecte_sense_duplicats))
+    try:
+        fs=valida(llegeix(p,1024*1024))
+        verifica("fitxes",fs)
+        return fs
+    except (ValueError,OSError,TypeError,RecursionError) as e:
+        raise IntegritatError("Corpus no verificable.") from e
 
 def empremta(f):
-    return hashlib.sha256(json.dumps(f,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    return digest(f)
 
 def estat():
     fs=carrega()
