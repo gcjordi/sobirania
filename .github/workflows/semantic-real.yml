@@ -1,0 +1,46 @@
+name: Laboratori semàntic real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/semantic-real.yml'
+      - 'lab/encoder_onnx.py'
+      - 'lab/semantic_real.py'
+      - 'sobirania/semantic.py'
+      - 'requirements-semantic.txt'
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r requirements-semantic.txt
+      - name: Model fixat per revisió
+        run: |
+          set -eu
+          d="$RUNNER_TEMP/semantic"
+          mkdir "$d"
+          url="https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx"
+          curl -fL --max-time 240 --max-filesize 470268510 "$url/model.onnx" -o "$d/model.onnx"
+          curl -fL --max-time 120 --max-filesize 17082730 "$url/tokenizer.json" -o "$d/tokenizer.json"
+          test "$(wc -c < "$d/model.onnx")" -eq 470268510
+          test "$(wc -c < "$d/tokenizer.json")" -eq 17082730
+          sha256sum "$d/model.onnx" "$d/tokenizer.json"
+          HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 timeout 300 python -m lab.semantic_real --model "$d"
+      - if: always()
+        run: |
+          if [ -f resultats-semantic.json ]; then
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat resultats-semantic.json >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -rf "$RUNNER_TEMP/semantic"

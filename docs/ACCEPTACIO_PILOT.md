@@ -25,3 +25,5 @@ El laboratori real 49128132293 ha obtingut 12/12 proves lingüístiques, 12/13 c
 S'incorpora lab/acceptacio_pilot.py i el workflow acceptacio-pilot.yml, amb 14 grups de proves HTTP de regressió sobre el contenidor local. Inclou rutes tancades, capçaleres, validació estructural, transport ambigu, català, aïllament, falsificació explícita en agents/coordinador, quarantena, simulació i limitació global. La prova de càrrega és estrictament local, acotada a 80 peticions o 5 segons, no una prova DDoS ni un test sobre el Space. El workflow només s'executa manualment o si es modifica la pròpia bateria; no es desplega codi nou. No és una auditoria externa o certificació.
 
 La bateria d'acceptació de seguretat 49128563991 i la regressió 49128564096 han superat les proves. La v0.6.0 és una nova revisió de desenvolupament; el pilot allotjat conserva v0.5.2 fins que se'n validi la distribució.
+
+La v0.6.0 ha superat nucli 49128923530, Docker 49128923561 i navegador 49128923796. Distribució HF 6322f852432847fefb40e103d4753249ccd64d30 des del commit dff7e100cf628264a15325821f7887609a29adbb. L'acceptació funcional autenticada de la nova versió continua pendent.
