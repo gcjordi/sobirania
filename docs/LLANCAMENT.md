@@ -1,6 +1,6 @@
 # Criteris de llançament — candidat documental i computacional
 
-Data de definició: 13/12/2026. Abast proposat: distribució oberta del codi i demostració cívica documental/computacional, no servei públic institucional. No és una autorització de canvi de visibilitat. Els motors generatiu, semàntic i híbrid romanen experimentals i no formen part del candidat operatiu. No es declara una IA generativa validada ni una administració digital.
+Data de definició: 13/12/2026. Abast proposat: distribució oberta del codi i demostració cívica documental/computacional, no servei públic institucional. El repositori font de GitHub ja és públic (metadades verificades el 13/12/2026); això no equival a una release estable ni a un servei públic. La porta d'exposició es refereix al desplegament i a la distribució estable del candidat, no a fer públic un repositori que ja ho és. Els motors generatiu, semàntic i híbrid romanen experimentals i no formen part del candidat operatiu. No es declara una IA generativa validada ni una administració digital.
 
 ## Portes obligatòries
 
@@ -27,7 +27,7 @@ Connexions BOE i Idescat sense captures reals verificades; cap estadística ofic
 
 ## Operació
 
-Mantenir GitHub com a font de veritat i el Space privat. No publicar credencials, captures o dades personals. No canviar maquinari ni activar serveis de pagament. Abans d'una distribució, registrar l'edició del corpus, commit de codi, manifest de distribució, resultats de CI i versió anterior disponible per reversió. No es fixa data de llançament sense evidències.
+Mantenir GitHub com a font de veritat pública i el Space privat fins a l'acceptació operativa. Revisar separadament la configuració de protecció del repositori abans de la release estable; no considerar-la aplicada sense evidència. No publicar credencials, captures o dades personals. No canviar maquinari ni activar serveis de pagament. Abans d'una distribució, registrar l'edició del corpus, commit de codi, manifest de distribució, resultats de CI i versió anterior disponible per reversió. No es fixa data de llançament sense evidències.
 
 [Registre de risc residual](RISC_RESIDUAL.md): 43 troballes altes preservades individualment, comparació automatitzada amb nous escaneigs i disposició pendent. No implica acceptació de risc ni canvi de visibilitat.
 
