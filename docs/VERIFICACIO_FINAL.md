@@ -57,3 +57,7 @@ B1 superat per captura de l'operador: resposta esperada del corpus, font, data i
 ## Acceptació B2
 
 Recuperació de fitxa revisada per agent jurídic explícit, font article 121 i avisos documentals esperats: verificada per captures. Selecció automàtica no resol l'àmbit d'aquesta pregunta; missatge de manca de fitxa original ambigu respecte del corpus revisat. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). Incidència de claredat i cobertura registrada, no tancada. No cal repetir B2. Resten B3/B4 i B5 parcial; revisions independents pendents.
+
+## Acceptació B3
+
+Càlcul i visualització del simulador fiscal confirmats per captures, incloent trajectòries, sensibilitat, avís de dades fictícies, SHA-256 visible i disponibilitat del botó JSON. No es confirma la descàrrega efectiva ni el hash per comparació independent a partir de la captura. [Acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). No cal repetir el càlcul. Resta B4 (creació, descàrrega i verificació d'expedient) i B5 parcial; les revisions independents continuen pendents.
