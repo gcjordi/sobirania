@@ -27,3 +27,7 @@ Per a execució pròpia es recomana un entorn aïllat, només lectura, usuari no
 La nota es revisarà quan canviïn els fluxos de dades, l'allotjament o l'abast. La porta de privacitat resta pendent de validació jurídica i operativa.
 
 La comprovació funcional autenticada del Space resta pendent: el context del navegador connectat no està disponible. La revisió del proveïdor i les dades d'accés no es poden deduir de l'arquitectura local. Vegeu [expedient de decisió](DECISIO_RC_080.md).
+
+## Estat RC.3 — 13/12/2026
+
+La consulta documental allotjada real ha estat confirmada amb dades sintètiques; el generatiu es mostra desactivat. [Acta de transferència i acceptació parcial](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md). Aquesta evidència actualitza l'estat històric anterior, però no acredita tots els fluxos ni les condicions efectives del proveïdor. La porta jurídica i operativa no es dona per superada.

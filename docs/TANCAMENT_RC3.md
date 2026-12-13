@@ -1,0 +1,27 @@
+# Expedient de tancament tècnic i decisió de llançament
+
+13/12/2026. Candidat validat i desplegat privadament: 0.8.0-rc.3, font be64fe3bfd99358646d98d03a4845191155b8f28, Space f255df7e615af276300690abb4a4c7043befd2c6. No s'ha publicat una release estable.
+
+## Evidències disponibles
+- [Preflight](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/PREFLIGHT_RC_080_3.md): 9 workflows, 361 tests, Guardian 19/19, zero troballes en reconstrucció CI; no és l'escaneig del runtime allotjat.
+- [Acceptació parcial](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md): consulta documental autenticada, privat, CPU Basic, generatiu desactivat segons visor, 81/81 fitxers font coincidents.
+- [Paquet original](https://github.com/gcjordi/sobirania/actions/runs/49155435944/artifacts/16693426752) (caducable). Verificació independent del ZIP intern i manifest, 83 fitxers, 82 SHA-256, hash 4cb41fc3e7c5807efd36711049cd2634d4dd82cca382ad230a445286b766d852. [Auditoria](https://github.com/gcjordi/sobirania/actions/runs/49155436062/artifacts/16694095284) contrastada amb el commit, zero troballes OS/Python.
+- Governança: rulesets 29428334 i 29428359 actius; commits fast-forward propis delegats; auto-merge desactivat. No s'han verificat tots els permisos administratius.
+
+## Decisions pendents i criteris d'acceptació
+| Porta | Acció | Responsable |
+|---|---|---|
+| Administració | Revisar Collaborators/invitacions, claus de desplegament i Apps amb write; conservar connector autoritzat i cap tercer amb write no autoritzat. Revisar aprovació de CI externa, token read-only i creació/aprovació de PR per Actions. | Titular |
+| Allotjament | Verificar fluxos de guia, agent, simuladors i expedients amb dades fictícies en sessió autenticada; controls de proveïdor, accés i registres. | Titular i assistència tècnica |
+| Accessibilitat | Revisió humana de teclat, contrast, zoom i lector de pantalla. | Revisor humà |
+| Editorial | Validació independent de 16 fitxes i 19 preguntes; vigència i interpretació. | Revisor jurídic competent |
+| Privacitat | Identificar responsable, contacte, tractaments i condicions efectives del proveïdor abans d'exposició. | Titular amb assessorament |
+| Distribució | Tancar documentació, identificar commit final, repetir CI i paquet; autoritzar i publicar release immutable només quan es compleixin les portes aplicables. | Titular i assistència tècnica |
+| Exposició | Autorització diferenciada de visibilitat pública i abast. | Titular |
+
+No se substitueix cap evidència per una declaració de compliment. La publicitat del codi font no equival a la publicació d'un servei. No hi ha motor generatiu operatiu ni funcions administratives oficials. No incrementar costos ni canviar el Space.
+
+## Proposta de text de release (esborrany no publicable encara)
+SobiranIA: infraestructura cívica independent de codi obert, amb recuperació documental local en català, agents deterministes, simulacions hipotètiques i eines de verificació d'expedients. El perfil documental no executa inferència generativa. No és una administració pública ni una font de certificació jurídica. Les dades de simulació són fictícies; les fonts i els límits es documenten. La distribució final requerirà un commit i manifest propis, evidència CI actualitzada i acord de l'operador.
+
+La correcció dels enllaços documentals a main i aquest expedient són preparació de llançament, no canvis a RC.3 allotjada. El ZIP de referència es conserva exactament.

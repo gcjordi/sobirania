@@ -1,6 +1,6 @@
 # Registre de risc residual — candidat documental
 
-Referència: auditoria Trivy del 2026-12-13T17:03:51.851559+00:00; [execució 49137907113](https://github.com/gcjordi/sobirania/actions/runs/49137907113), commit a10330e8507cb22a7b9cb8dc757a97f7ba790b9e. 43 troballes altes, 11 CVE diferents, zero crítiques; cap versió corregida indicada per l'escàner. Són resultats observats en una reconstrucció, no una confirmació independent de l'avís del fabricant ni del runtime de Hugging Face. El fitxer [risc_residual.json](../lab/risc_residual.json) preserva les 43 entrades amb versions i objectius.
+Referència: auditoria Trivy del 2026-12-13T17:03:51.851559+00:00; [execució 49137907113](https://github.com/gcjordi/sobirania/actions/runs/49137907113), commit a10330e8507cb22a7b9cb8dc757a97f7ba790b9e. 43 troballes altes, 11 CVE diferents, zero crítiques; cap versió corregida indicada per l'escàner. Són resultats observats en una reconstrucció, no una confirmació independent de l'avís del fabricant ni del runtime de Hugging Face. El fitxer [risc_residual.json](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/lab/risc_residual.json) preserva les 43 entrades amb versions i objectius.
 
 | Identificador observat | Paquets afectats segons Trivy | Troballes | Disposició |
 |---|---|---:|---|

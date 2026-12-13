@@ -2,7 +2,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from lab.distribucio import paquet,verifica,FITXERS
+from lab.distribucio import paquet,verifica,FITXERS,comprova_enllacos
 
 class TestDistribucio(unittest.TestCase):
     def test_llista_tancada(self):
@@ -30,3 +30,11 @@ class TestDistribucio(unittest.TestCase):
             with zipfile.ZipFile(p,"a") as z:
                 with self.assertWarns(UserWarning):z.writestr("a",b"b")
             with self.assertRaises(ValueError):verifica(p,{"a":b"a"})
+
+    def test_enllacos_interns(self):
+        comprova_enllacos({"README.md":b"[guia](docs/guia.md#apartat)", "docs/guia.md":b"[inici](../README.md) [seccio](#apartat)"})
+    def test_enllacos_externs(self):
+        comprova_enllacos({"README.md":b"[font](https://github.com/exemple/prova) [contacte](mailto:exemple@example.org)"})
+    def test_enllac_absent(self):
+        with self.assertRaises(ValueError):
+            comprova_enllacos({"README.md":b"[guia](docs/no-hi-es.md)"})

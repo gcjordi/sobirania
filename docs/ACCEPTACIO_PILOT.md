@@ -95,3 +95,7 @@ Inventari aplicabilitat 49145228988 i nucli 49145229025 superats. Nova prova del
 Confinament 49146495455 i nucli 49146495428 superats: 19/19 grups Guardian, 11/11 sondes sintètiques sys.audit, zero denegacions durant la bateria i 715 mostres sense biblioteques objectiu observades. [Artefacte](https://github.com/gcjordi/sobirania/actions/runs/49146495455/artifacts/16690046771). No és una sandbox ni un control desplegat. [Expedient de decisió](DECISIO_RC_080.md): disposició individual oberta de les onze CVE, condicions d'una eventual actualització privada i bloquejos operatius. No es modifica la porta ni s'accepta risc.
 
 Laboratori Alpine 49149500870 i nucli 49149501116 superats: 19/19 grups Guardian i 0 HIGH/CRITICAL (42 components). Es prepara 0.8.0-rc.2 amb base Alpine i auditoria APK. Pilot 0.6.7 intacte; no hi ha acceptació autenticada nova.
+
+## RC.3 — acceptació parcial
+
+[Preflight](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/PREFLIGHT_RC_080_3.md) i [acta de transferència](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md): 9/9 workflows, 361 proves de nucli, Guardian 19/19, consulta documental allotjada confirmada per l'operador. Resten pendents els altres fluxos allotjats, accessibilitat humana completa, revisió jurídica independent i controls del proveïdor. La captura no mostra el número de versió; el commit del Space es verifica via API.

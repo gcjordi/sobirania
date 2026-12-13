@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import posixpath
 import re
 import subprocess
 import zipfile
@@ -104,6 +105,22 @@ def sha(b):
 def json_bytes(x):
     return (json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode()
 
+def comprova_enllacos(out):
+    """Comprova destinacions relatives d'enllaços Markdown simples del paquet.
+
+    No resol ancoratges, sintaxi Markdown complexa ni comprova webs remotes.
+    Els documents exclosos s'han de referenciar amb un permalink de GitHub.
+    """
+    for ruta, data in sorted(out.items()):
+        if not ruta.endswith(".md"):
+            continue
+        for desti in re.findall(r'(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)', data.decode("utf-8")):
+            if desti.startswith("#") or "://" in desti or desti.startswith("mailto:"):
+                continue
+            target=posixpath.normpath(posixpath.join(posixpath.dirname(ruta),desti.split("#",1)[0]))
+            if target not in out:
+                raise ValueError("Referència fora del paquet: "+ruta+" -> "+target)
+
 def contingut(commit):
     if not re.fullmatch(r"[a-f0-9]{40}",commit) or git("rev-parse","--verify",commit+"^{commit}").decode().strip()!=commit:
         raise ValueError("Cal un commit complet disponible localment.")
@@ -116,6 +133,7 @@ def contingut(commit):
         if len(data)>MAX_FITXER:
             raise ValueError("Fitxer massa gran.")
         out[p]=data
+    comprova_enllacos(out)
     v=re.fullmatch(r'(?s).*?__version__\s*=\s*[\'"]([0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc|dev)\.[0-9]+)?)[\'"]\s*',out["sobirania/__init__.py"].decode())
     if not v:raise ValueError("Versió no reconeguda.")
     versio=v.group(1)

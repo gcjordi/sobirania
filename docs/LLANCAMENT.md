@@ -45,7 +45,7 @@ El [laboratori Alpine](https://github.com/gcjordi/sobirania/actions/runs/4914950
 
 ## Estat verificat després de l'actualització privada RC.2
 
-Data 13/12/2026. Candidat font 074d5d3573f2ca6f475a49a70ac0083a447309ba; Space privat HF 64cd64503f5b2b949f90c684d15d0df033cbc787, RUNNING, CPU Basic. [Acta de transferència](TRANSFERENCIA_PRIVADA_RC2.md) i [preflight](PREFLIGHT_RC_080_2.md). Aquesta secció actualitza l'estat de les portes històriques, sense rebaixar els criteris ni modificar el candidat.
+Data 13/12/2026. Candidat font 074d5d3573f2ca6f475a49a70ac0083a447309ba; Space privat HF 64cd64503f5b2b949f90c684d15d0df033cbc787, RUNNING, CPU Basic. [Acta de transferència](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC2.md) i [preflight](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/PREFLIGHT_RC_080_2.md). Aquesta secció actualitza l'estat de les portes històriques, sense rebaixar els criteris ni modificar el candidat.
 
 | Porta | Estat actual |
 |---|---|
@@ -55,14 +55,14 @@ Data 13/12/2026. Candidat font 074d5d3573f2ca6f475a49a70ac0083a447309ba; Space p
 | Accessibilitat | Proves automatitzades a 1440 i 390 px superades; revisió humana completa pendent; nova prova de reflow local a 320 px preparada |
 | Allotjament | Font/Space 79/79 OID coincidents; consulta documental real confirmada per captura de l'operador; resta acceptació de fluxos allotjats, controls efectius de proveïdor i privacitat |
 | Revisió editorial | Contrast assistit completat; jurídica independent pendent |
-| GitHub | Font públic; Immutable Releases i Private Vulnerability Reporting confirmats per l'operador; main sense protecció i cap ruleset segons API abans del canvi; [proposta importable](GITHUB_HARDENING.md) |
+| GitHub | Font públic; Immutable Releases i Private Vulnerability Reporting confirmats per l'operador; main sense protecció i cap ruleset segons API abans del canvi; [proposta importable](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/GITHUB_HARDENING.md) |
 | Autorització | Només actualització privada RC.2, explícitament autoritzada; no estable ni pública |
 
 No s'ha creat cap release estable ni canviat la visibilitat del Space. La validació local no substitueix els controls obligatoris humans i d'allotjament.
 
 Actualització posterior: reflow 320 px superat (49152810129); rulesets de main i tags actius i verificats per API (29428334, 29428359). Es prepara una PR de governança per comprovar els nou workflows sense filtres de paths en PR cap a main. Cap canvi al runtime, corpus o Space. La protecció de PR obligatòria no s'activa fins que els checks estiguin verificats.
 
-Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent autoritzat. Es mantenen commits fast-forward directes a main i integració autònoma de canvis propis; no s'activa PR obligatòria universal. Les contribucions externes requereixen aprovació explícita del titular i CI satisfactòria. Les autoritzacions específiques de llançament i exposició es mantenen. Vegeu [governança](GITHUB_HARDENING.md).
+Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent autoritzat. Es mantenen commits fast-forward directes a main i integració autònoma de canvis propis; no s'activa PR obligatòria universal. Les contribucions externes requereixen aprovació explícita del titular i CI satisfactòria. Les autoritzacions específiques de llançament i exposició es mantenen. Vegeu [governança](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/GITHUB_HARDENING.md).
 
 ## RC.3: runtime mínim
 
@@ -70,4 +70,4 @@ Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent a
 
 ## Actualització de portes RC.3 — 13/12/2026
 
-[Preflight RC.3](PREFLIGHT_RC_080_3.md): candidat be64fe3bfd99358646d98d03a4845191155b8f28, nou workflows superats, 361 proves, Guardian 19/19, 41 components SBOM i zero troballes en Trivy sense exclusions en la reconstrucció CI. [Transferència privada RC.3](TRANSFERENCIA_PRIVADA_RC3.md): autoritzada explícitament i executada, 81/81 fitxers font coincidents amb el commit, PILOT privat CPU Basic RUNNING i consulta documental real confirmada per captura de l'operador. El número de versió no és visible a la captura però el commit allotjat es verifica per API. No s'ha verificat la totalitat de fluxos allotjats, la imatge allotjada, les variables efectives o els controls de proveïdor. Resten pendents la revisió humana completa d'accessibilitat, la revisió jurídica independent, privacitat i operació, permisos a tercers i autorització de distribució estable/exposició. No es declara release estable ni s'obre el Space.
+[Preflight RC.3](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/PREFLIGHT_RC_080_3.md): candidat be64fe3bfd99358646d98d03a4845191155b8f28, nou workflows superats, 361 proves, Guardian 19/19, 41 components SBOM i zero troballes en Trivy sense exclusions en la reconstrucció CI. [Transferència privada RC.3](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/TRANSFERENCIA_PRIVADA_RC3.md): autoritzada explícitament i executada, 81/81 fitxers font coincidents amb el commit, PILOT privat CPU Basic RUNNING i consulta documental real confirmada per captura de l'operador. El número de versió no és visible a la captura però el commit allotjat es verifica per API. No s'ha verificat la totalitat de fluxos allotjats, la imatge allotjada, les variables efectives o els controls de proveïdor. Resten pendents la revisió humana completa d'accessibilitat, la revisió jurídica independent, privacitat i operació, permisos a tercers i autorització de distribució estable/exposició. No es declara release estable ni s'obre el Space.

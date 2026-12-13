@@ -50,7 +50,7 @@ Primera edició registrada amb 12 fitxes i 15 preguntes. No canvia cap contingut
 
 ## Ingestió de metadades
 
-[INGESTIO.md](INGESTIO.md): prevalidació BOE de les dues normes ja catalogades, magatzem SQLite local en quarantena, integritat i detecció de duplicats. No altera l'edició registrada ni importa text legal al motor.
+[INGESTIO.md](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/INGESTIO.md): prevalidació BOE de les dues normes ja catalogades, magatzem SQLite local en quarantena, integritat i detecció de duplicats. No altera l'edició registrada ni importa text legal al motor.
 
 ## Edició 2 — v0.6.5
 

@@ -109,9 +109,9 @@ La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté
 
 [Registre d'edicions](docs/REGISTRE.md): manifest de fitxes i preguntes, verificació d'integritat i propostes locals de revisió no publicades automàticament.
 
-[Ingestió documental experimental](docs/INGESTIO.md): connector de metadades BOE i quarantena SQLite local. No s'integra al servidor ni es publica contingut automàticament.
+[Ingestió documental experimental](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/INGESTIO.md): connector de metadades BOE i quarantena SQLite local. No s'integra al servidor ni es publica contingut automàticament.
 
-[Cua de revisió documental](docs/REVISIO_DOCUMENTAL.md): informe local de fitxes i preguntes potencialment afectades per metadades externes, sense alterar el corpus ni certificar vigència.
+[Cua de revisió documental](https://github.com/gcjordi/sobirania/blob/baf5677fbf7b7df84d45fa28bfda2d9e112eac20/docs/REVISIO_DOCUMENTAL.md): informe local de fitxes i preguntes potencialment afectades per metadades externes, sense alterar el corpus ni certificar vigència.
 
 Els perfils documentals i el coordinador poden presentar candidats del corpus revisat amb preguntes documentades vinculades. No es resolen automàticament preguntes lliures.
 
