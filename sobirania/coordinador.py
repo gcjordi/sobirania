@@ -2,6 +2,8 @@
 from .agents import PERFILS, orienta
 from .core import tokens
 from .politica import peticio_falsificacio
+from .evidencies import evidencies
+from .registre import IntegritatError
 
 MAX_AGENTS=5
 
@@ -18,10 +20,10 @@ def _valida(pregunta,agents):
 
 def _base():
     return {"tipus":"orientació transversal","motor":"coordinador documental determinista",
-            "pla":[],"resultats":[],"resum":{"previstos":0,"amb_fitxes":0,"nomes_directori":0,"errors":0},
+            "pla":[],"resultats":[],"resum":{"previstos":0,"amb_fitxes":0,"nomes_directori":0,"errors":0,"amb_corpus_revisat":0},
             "accions_externes":False,"inferencies_llm":0,"dades_reals_importades":False,
             "avis":"Orientació documental, no una anàlisi integral ni una decisió oficial. "
-                   "Les fitxes són orientatives i els recursos catalogats no estan ingerits. "
+                   "Els candidats revisats indiquen pertinència, no suficiència de resposta; els recursos catalogats no estan ingerits. "
                    "El mode documental no verifica estrictament la llengua de l'entrada."}
 
 def planifica(pregunta,agents=None):
@@ -56,16 +58,20 @@ def coordina(pregunta,agents=None):
                 or local["accions_externes"] is not False or local["dades_reals_importades"] is not False
                 or any(f["modul"]!=a or f["ingestat"] is not False for f in local["referencies"])):
                 raise ValueError("Resultat incompatible amb el perfil.")
+            # Comprovació independent de l’edició, l’àmbit i les preguntes vinculades.
+            ev=evidencies(pregunta,a)
+            if local["evidencies"]!=ev:raise ValueError("Evidències incompatibles.")
             # Només dades del contracte documental; no executar instruccions del resultat.
             r["resultats"].append({"agent":a,"titol":pas["titol"],"limit":pas["limit"],
                 "codi":local["codi"],"resposta":local["resposta"],
-                "fonts":local["fonts"],"referencies":local["referencies"]})
-            clau="amb_fitxes" if local["fonts"] else "nomes_directori"
+                "fonts":local["fonts"],"referencies":local["referencies"],"evidencies":ev})
+            clau="amb_fitxes" if local["fonts"] or ev["fitxes"] else "nomes_directori"
+            if ev["fitxes"]:r["resum"]["amb_corpus_revisat"]+=1
             r["resum"][clau]+=1
-        except (ValueError,TypeError,KeyError,OSError):
+        except (ValueError,TypeError,KeyError,OSError,IntegritatError):
             r["resultats"].append({"agent":a,"titol":pas["titol"],"limit":pas["limit"],
                 "codi":"error_perfil","resposta":"No s'ha pogut verificar el resultat d'aquest perfil.",
-                "fonts":[],"referencies":[]})
+                "fonts":[],"referencies":[],"evidencies":None})
             r["resum"]["errors"]+=1
     s=r["resum"]
     if s["errors"]==s["previstos"]:

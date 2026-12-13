@@ -21,6 +21,31 @@ async function initCorpus(){
     }catch(e){out.textContent='No s’ha pogut consultar el catàleg local.';}
 }
 
+function mostraEvidencies(out,ev){
+    if(!ev)return;
+    if(ev.estat==='sense_corpus_revisat'){
+        out.append(node('p','Aquest perfil encara no té fitxes del corpus revisat.'));return;
+    }
+    out.append(node('h4','Corpus revisat · edició '+ev.edicio));
+    if(!ev.fitxes.length){out.append(node('p','Sense coincidències al corpus revisat.'));return;}
+    out.append(node('p','Documents relacionats, no una resposta a la consulta. Vigència no certificada.'));
+    for(const f of ev.fitxes){
+        const div=node('div','');div.className='result';
+        div.append(node('h4',f.titol),node('p',f.text),link({titol:'Llei '+f.norma+' · article '+f.article,url:f.url}),node('p','Revisió: '+f.revisio));
+        for(const p of ev.preguntes.filter(p=>p.fitxa===f.id)){
+            const b=node('button','Obre la guia: '+p.pregunta);b.type='button';
+            b.addEventListener('click',()=>{
+                const select=$('pregunta-guia');
+                if(!Array.from(select.options).some(o=>o.value===p.id)){
+                    $('resultat-guia').textContent='Pregunta no disponible a la guia.';
+                }else{select.value=p.id;$('resultat-guia').replaceChildren();}
+                $('guia-cobertura').scrollIntoView();select.focus();
+            });
+            div.append(node('p',''),b);
+        }
+        out.append(div);
+    }
+}
 async function initAgents(){
     const out=$('resultat-agent');
     try{
@@ -37,6 +62,7 @@ $('form-agent').addEventListener('submit',async e=>{
         out.replaceChildren(node('h3',r.titol||r.tipus),node('p',r.resposta));
         if(r.limit)out.append(node('p',r.limit));
         for(const f of r.fonts){const a=node('article','');a.append(link(f),node('p',f.text));out.append(a);}
+        mostraEvidencies(out,r.evidencies);
         if(r.referencies.length){
             out.append(node('h3','Referències catalogades — sense ingestió'));
             const ul=node('ul','');
@@ -63,6 +89,7 @@ function mostraCoord(r){
         const a=node('article','');a.className='result';
         a.append(node('h3',p.titol),node('p',p.resposta),node('p',p.limit));
         for(const f of p.fonts){const div=node('div','');div.append(link(f),node('p',f.text));a.append(div);}
+        mostraEvidencies(a,p.evidencies);
         if(p.referencies.length){
             a.append(node('h4','Referències catalogades — no ingerides'));
             const ul=node('ul','');
@@ -71,7 +98,7 @@ function mostraCoord(r){
         }
         outCoord.append(a);
     }
-    if(r.resultats.length)outCoord.append(node('p','Perfils amb fitxes: '+r.resum.amb_fitxes+'; només directori: '+r.resum.nomes_directori+'; errors: '+r.resum.errors+'.'));
+    if(r.resultats.length)outCoord.append(node('p','Perfils amb fitxes: '+r.resum.amb_fitxes+'; amb corpus revisat: '+r.resum.amb_corpus_revisat+'; només directori: '+r.resum.nomes_directori+'; errors: '+r.resum.errors+'.'));
     outCoord.append(node('p',r.avis));
 }
 function dadesCoord(){

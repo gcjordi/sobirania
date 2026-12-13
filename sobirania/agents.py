@@ -2,6 +2,7 @@
 from .core import consulta,tokens
 from .corpus import cataleg
 from .politica import peticio_falsificacio
+from .evidencies import evidencies
 
 PERFILS={
     "ciutadania":{"titol":"Agent de ciutadania","termes":"tràmit tràmits certificat certificats ajut ajuts empresa empreses emprendre sol·licitud expedient serveis","limit":"Orientació general; no presenta sol·licituds, no consulta expedients ni decideix drets."},
@@ -22,8 +23,8 @@ def orienta(pregunta,agent="auto"):
     q=tokens(pregunta)
     punts={k:len(q & tokens(v["termes"])) for k,v in PERFILS.items()}
     base={"tipus":"orientació especialitzada","motor":"encaminador determinista","agent":None,
-          "fonts":[],"referencies":[],"accions_externes":False,"dades_reals_importades":False,
-          "avis":"Fitxes orientatives i referències catalogades, no una resolució oficial ni una consulta en directe. El perfil documental no valida estrictament l'idioma de l'entrada."}
+          "fonts":[],"referencies":[],"evidencies":None,"accions_externes":False,"dades_reals_importades":False,
+          "avis":"Fitxes orientatives, referències catalogades i, si escau, candidats del corpus revisat. No són respostes automàtiques ni resolucions oficials. El perfil documental no valida estrictament l'idioma de l'entrada."}
     if peticio_falsificacio(pregunta):
         return dict(base,tipus="abstenció",codi="politica_entrada",resposta="No puc inventar o falsificar informació documental.")
     if agent=="auto":
@@ -36,6 +37,7 @@ def orienta(pregunta,agent="auto"):
     local=consulta(agent,pregunta)
     # Si no hi ha coincidències, només orientar cap al directori del perfil.
     referencies=[f for f in cataleg() if f["modul"]==agent]
-    return dict(base,agent=agent,titol=perfil["titol"],limit=perfil["limit"],
-                codi="orientacio" if local["fonts"] else "directori",
+    ev=evidencies(pregunta,agent)
+    return dict(base,agent=agent,titol=perfil["titol"],limit=perfil["limit"],evidencies=ev,
+                codi="orientacio" if local["fonts"] or ev["fitxes"] else "directori",
                 resposta=local["resposta"],fonts=local["fonts"],referencies=referencies)

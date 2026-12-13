@@ -203,3 +203,10 @@ class TestHTTP(unittest.TestCase):
         with patch('sobirania.server.respon_guia',side_effect=IntegritatError):
             with self.assertRaises(urllib.error.HTTPError) as e:self.post('/api/coneixement/guia/respon',{'id':'acces-edat'})
             self.assertEqual(e.exception.code,503)
+
+    def test_agent_corpus_revisat(self):
+        with self.post('/api/agents/consulta',{'agent':'govern','pregunta':'Com puc exercir el dret d’accés a informació pública?'}) as r:
+            x=json.load(r)
+            self.assertTrue(x['evidencies']['fitxes'])
+            self.assertEqual(x['evidencies']['edicio'],1)
+            self.assertTrue(all(f['modul']=='govern' for f in x['evidencies']['fitxes']))

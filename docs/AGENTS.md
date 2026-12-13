@@ -11,3 +11,7 @@ La interfície web presenta un formulari separat per a aquests perfils. La futur
 ## Coordinació transversal
 
 Vegeu [COORDINADOR.md](COORDINADOR.md): planificació i execució seqüencial acotada de diversos perfils documentals, sense inferència generativa.
+
+## Integració v0.6.4
+
+Els perfils de govern, ciutadania i dret consulten exclusivament el seu àmbit al corpus registrat. Es preserven les fitxes orientatives i el catàleg com a seccions independents. Camp addicional evidencies: edició, empremta del manifest, candidats i preguntes guiades vinculades. No s'infereix suficiència ni es respon automàticament; l'usuari selecciona una pregunta explícita i executa la guia. Economia i territori no tenen fitxes revisades i ho indiquen. Sense canvis de política lingüística ni accions externes.

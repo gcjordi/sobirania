@@ -16,3 +16,7 @@ La web permet revisar el pla i executar la llista concreta de perfils amb un seg
 ## Validació
 
 Proves de selecció, ordre, aïllament, errors parcials i totals, política d'entrada, límit d'execució i API. Els casos són de desenvolupament; falta una bateria independent de pertinència, llengua i seguretat abans del pilot públic.
+
+## Integració v0.6.4
+
+Cada resultat incorpora evidències del corpus registrat. El coordinador recalcula i compara els candidats i les preguntes amb el motor documental local abans d'agregar-los; aïlla discrepàncies o errors d'integritat per perfil. No sintetitza respostes. El recompte amb_fitxes inclou fitxes orientatives o revisades; amb_corpus_revisat compta perfils amb candidats revisats. No es canvien les regles d'encaminament. La recuperació continua lèxica i no acredita que el candidat contingui la resposta.
