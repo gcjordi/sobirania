@@ -120,3 +120,7 @@ El titular confirma la titularitat personal i autoritza publicar el nom i contac
 ## Accés des de la interfície RC.5
 
 Verificat al fitxer web/index.html del commit immutable ccf74f5581bfaa3c154c5df60b8739b6fc29cf67: la navegació ràpida inclou «Privacitat i transparència» i la secció enllaça directament a docs/PRIVACITAT.md de main. Aquesta nota inclou ara el responsable, contacte i enllaç a AVIS_PRIVACITAT.md a la capçalera. Per tant, la ruta d'accés documental existeix sense alterar HTML, runtime, tag ni paquet. Comprovació del codi i destinació, no prova autenticada del clic en navegador. No equival a un avís visible abans de cada enviament, ni a compliment complet de l'article 13 del RGPD. Les condicions de base jurídica, rols, retenció, transferències i gestió de drets continuen pendents; no es declara aptitud pública. No s'ha contactat amb tercers.
+
+## Continuïtat Docker i requisits restants
+
+El titular confirma conservar Docker. Vegeu [contrast del DPA i proposta operativa pròpia](DECISIO_EXPOSICIO_RC5.md). DPA públic localitzat, però aplicabilitat a PRO/Docker Spaces no acreditada. Bases i retenció pròpies proposades, no adoptades; procediment de drets preparat pendent d'implantació. No s'ha contactat amb tercers ni autoritzat l'obertura del Space. La pre-release immutable continua intacta.
