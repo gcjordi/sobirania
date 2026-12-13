@@ -1,0 +1,30 @@
+name: Connector Idescat - preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/idescat-preflight.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sobirania-idescat-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Captura limitada
+        run: |
+          timeout 45 python -m sobirania.idescat --accepto-condicions --dest "$RUNNER_TEMP/idescat-captura"
+          python -m sobirania.idescat --verifica --dest "$RUNNER_TEMP/idescat-captura"
+      - name: Esborra captura temporal
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/idescat-captura"

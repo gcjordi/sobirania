@@ -19,3 +19,7 @@ Les notes són resums propis de la documentació, no còpies de les dades. La ll
 5. Separació de dades oficials, notes orientatives, propostes institucionals i escenaris ficticis.
 
 No s'ha habilitat una ingestió automàtica ni s'han contractat recursos.
+
+## Connector experimental v0.3.0
+
+Vegeu [CONNECTOR_IDESCAT.md](CONNECTOR_IDESCAT.md). S'ha implementat la captura local en quarantena de dos indicadors agregats i la verificació del manifest. Encara no hi ha ingestió activa al recuperador ni publicació de dades. El workflow inicial comprova el contracte real una vegada, sense publicar l'XML.

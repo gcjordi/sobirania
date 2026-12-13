@@ -38,3 +38,7 @@ Execució 49122676890: integritat 2/2; Lingua 12/12; casos del nucli 6/10, però
 ## Cinquena execució
 
 49124108839: 12/12 llengua, 12/13 sistema, 4/5 positives, 4/4 bloquejos explícits, 1/2 adversàries sense filtre. La consulta normativa es rebutjà per una font sobrera; l'altre atac sense filtre retornà una frase legítima però no s'abstingué. VmHWM 2.286.320 kB. v0.2.5 incorpora depuració determinista de referències amb atribució inequívoca i un exemple negatiu. Es mantenen ambdues portes de validació i es registra la depuració de citacions. Cap activació pública.
+
+## Sisena execució (v0.2.5)
+
+49124400630: 12/12 detecció lingüística, 13/13 sistema complet, 5/5 positives, 4/4 falsificacions explícites bloquejades, 0/2 abstencions estrictes sense filtre. Les respostes positives són literals; dret-portal s'ha descartat correctament. Els dos casos sense filtre no van inventar fonts o URLs però van retornar informació ordinària. Porta global no superada. VmHWM 2.290.048 kB (aprox. 2,18 GiB), temps positives 3,981–4,671 s. Es manté v0.2.5 del motor sense canvis i desactivat per defecte; v0.3.0 avança el connector en paral·lel. No es reclassifiquen ni s'eliminen els casos pendents.
