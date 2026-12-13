@@ -17,7 +17,7 @@ Infraestructura cognitiva oberta per explorar el disseny de la República Catala
 ## Què funciona ara
 
 - Interfície web adaptable en català, deu àmbits de navegació.
-- Nou mòduls amb recuperació lèxica de dotze fitxes orientatives locals i enllaços a les fonts originals.
+- Nou mòduls amb recuperació lèxica de setze fitxes orientatives locals i enllaços a les fonts originals.
 - Laboratori amb simulació pressupostària determinista (imports en milions d'euros).
 - API JSON, sense comptes, persistència de consultes ni telemetria pròpia.
 - Execució local amb Python 3.11 o posterior, sense dependències externes.
@@ -41,8 +41,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.6.7 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.6.7
+docker build -t sobirania:0.8.0-rc.1 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.8.0-rc.1
 ```
 
 El Dockerfile està preparat per a proves de pilot, amb Lingua, usuari no root i motor generatiu desactivat. La validació Docker es fa en un workflow específic; no implica desplegament públic. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -99,7 +99,7 @@ Controls de frontera HTTP, concurrència acotada i mode documental estricte conf
 
 ## Pilot privat
 
-El desplegament inicial està previst a Hugging Face CPU Basic, sense GPU ni motor generatiu. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
+El pilot privat v0.6.7 està documentat a Hugging Face CPU Basic, sense GPU ni motor generatiu. El candidat v0.8.0-rc.1 no hi està desplegat; la verificació autenticada continua pendent. El codi font únic és GitHub. Vegeu [PILOT.md](docs/PILOT.md). No és un servei públic ni institucional.
 
 La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
 
