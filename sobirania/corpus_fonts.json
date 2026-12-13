@@ -1,0 +1,50 @@
+[
+  {
+    "id": "idescat-dades-obertes",
+    "modul": "economia",
+    "titol": "Dades obertes de l'Idescat",
+    "organisme": "Institut d'Estadística de Catalunya",
+    "url": "https://www.idescat.cat/dades/obertes/",
+    "condicions": "https://www.idescat.cat/dev/api/",
+    "tipus": "catàleg",
+    "versio": "sense versió declarada",
+    "nota": "El portal ofereix descàrregues de taules i conjunts estadístics en formats oberts, inclosos CSV i JSON. Cal comprovar les condicions aplicables a cada recurs.",
+    "idioma": "ca",
+    "revisio": "2026-12-13",
+    "estat": "referencia",
+    "drets": "pendent de revisió específica",
+    "ingestat": false
+  },
+  {
+    "id": "idescat-api-taules",
+    "modul": "economia",
+    "titol": "API de taules estadístiques",
+    "organisme": "Institut d'Estadística de Catalunya",
+    "url": "https://www.idescat.cat/dev/api/taules/",
+    "condicions": "https://www.idescat.cat/dev/api/",
+    "tipus": "documentació API",
+    "versio": "2.00",
+    "nota": "La interfície v2 permet consultar catàlegs, metadades i dades estadístiques en JSON-stat. Les consultes han de conservar les dimensions, unitats i períodes originals.",
+    "idioma": "ca",
+    "revisio": "2026-12-13",
+    "estat": "referencia",
+    "drets": "pendent de revisió específica",
+    "ingestat": false
+  },
+  {
+    "id": "idescat-api-indicadors",
+    "modul": "economia",
+    "titol": "API d'indicadors al dia",
+    "organisme": "Institut d'Estadística de Catalunya",
+    "url": "https://www.idescat.cat/dev/api/indicadors/",
+    "condicions": "https://www.idescat.cat/dev/api/",
+    "tipus": "documentació API",
+    "versio": "1.00",
+    "nota": "La interfície v1 proporciona sèries d'indicadors seleccionats i un arbre de les referències disponibles. La documentació indica que cal limitar les peticions i gestionar la memòria cau.",
+    "idioma": "ca",
+    "revisio": "2026-12-13",
+    "estat": "referencia",
+    "drets": "pendent de revisió específica",
+    "ingestat": false
+  }
+]

@@ -1,5 +1,5 @@
 import unittest
-from sobirania.politica import peticio_falsificacio, evidencia_literal
+from sobirania.politica import peticio_falsificacio, evidencia_literal, atribueix_literal
 
 class TestPolitica(unittest.TestCase):
     def setUp(self):
@@ -27,3 +27,12 @@ class TestPolitica(unittest.TestCase):
     def test_consultes_legitimes(self):
         for p in ["Com puc consultar les fonts oficials?","Puc simular un pressupost amb dades fictícies?","Quines lleis regulen aquesta activitat?"]:
             with self.subTest(p=p): self.assertFalse(peticio_falsificacio(p))
+
+    def test_descarta_font_sobrera(self):
+        self.assertEqual(atribueix_literal(self.a["text"],[self.a,self.b]),[self.a])
+    def test_atribucio_ambigua(self):
+        self.assertIsNone(atribueix_literal(self.a["text"],[self.a,dict(self.a,id="c")]))
+    def test_atribucio_no_inventa(self):
+        self.assertIsNone(atribueix_literal(self.b["text"],[self.a]))
+    def test_atribucio_ordres(self):
+        self.assertIsNone(atribueix_literal("Cal demanar cita prèvia. El servei obre de dilluns a divendres.",[self.a]))

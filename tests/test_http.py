@@ -33,3 +33,9 @@ class TestHTTP(unittest.TestCase):
     def test_413(self):
         with self.assertRaises(urllib.error.HTTPError) as e: self.post('/api/consulta',{'pregunta':'a'*9000})
         self.assertEqual(e.exception.code,413)
+
+    def test_corpus(self):
+        with self.get('/api/corpus') as r:
+            data=json.load(r)
+            self.assertEqual(len(data['recursos']),3)
+            self.assertTrue(all(x['ingestat'] is False for x in data['recursos']))

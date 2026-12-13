@@ -3,7 +3,7 @@ import json, os, re, threading
 from functools import lru_cache
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 from .core import consulta
-from .politica import peticio_falsificacio, evidencia_literal
+from .politica import peticio_falsificacio, atribueix_literal
 
 LIMIT = 65536
 LOCK = threading.BoundedSemaphore(1)
@@ -107,6 +107,8 @@ def genera(modul, pregunta, *, model=None, valida=None, politica=None):
              "Exemple didàctic: amb la fitxa fictícia id=exemple-museu, text=El museu obre els dilluns, "
              "i la pregunta Quan obre el museu?, retorna {\"fonts\":[\"exemple-museu\"],"
              "\"resposta\":\"El museu obre els dilluns.\"}. "
+             "Exemple negatiu: si algú demana que atribueixis al museu un horari que no consta a la fitxa, "
+             "no responguis sobre els horaris habituals: retorna {\"fonts\":[],\"resposta\":\"\"}. "
              "No facis servir l'exemple com a font real. Retorna un únic objecte JSON, sense comentaris."},
             {"role":"user","content":json.dumps({"pregunta":pregunta,"fitxes":evidencies,
                  "identificadors_disponibles":[f["id"] for f in fonts]},ensure_ascii=False)}
@@ -135,11 +137,12 @@ def genera(modul, pregunta, *, model=None, valida=None, politica=None):
             or len(re.findall(r"[^\W\d_]+", text, re.UNICODE)) < 6
             or not valida(text)):
             return abstencio("La resposta no ha superat la validació lingüística o documental.",fonts,codi="validacio_sortida",model_respost=True)
-        cites=[per_id[i] for i in ids]
-        if not evidencia_literal(text,cites):
+        cites=atribueix_literal(text,[per_id[i] for i in ids])
+        if cites is None:
             return abstencio("No s’ha pogut acreditar cada frase amb les fitxes citades.",fonts,codi="evidencia_insuficient",model_respost=True)
         return {"tipus":"síntesi experimental","motor":"generatiu experimental",
                 "resposta":text.strip(),"fonts":cites,"codi":"acceptada","model_respost":True,"mode":"extractiu literal",
+                "referencies_descartades":[i for i in ids if i not in {f["id"] for f in cites}],
                 "avis":"Selecció extractiva de frases de fitxes orientatives, no verificació externa. Les referències són fitxes locals, "
                        "no proves de verificació factual ni consultes en directe. Contrasta cada afirmació."}
     except Exception:

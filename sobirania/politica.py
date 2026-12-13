@@ -31,3 +31,22 @@ def evidencia_literal(resposta, fonts):
         if [f.index(s) for s in usades]!=sorted(f.index(s) for s in usades):
             return False
     return True
+
+def atribueix_literal(resposta, proposades):
+    """Descarta només citacions sobreres; mai afegeix una font no proposada.
+
+    Rebutja si alguna frase no té una atribució inequívoca. Conserva els
+    controls d'ordre i no repetició del verificador estricte.
+    """
+    sortida=frases(resposta)
+    if not sortida or not proposades:
+        return None
+    index=[frases(f["text"]) for f in proposades]
+    usades=set()
+    for frase in sortida:
+        coincidencies=[i for i,f in enumerate(index) if frase in f]
+        if len(coincidencies)!=1:
+            return None
+        usades.add(coincidencies[0])
+    cites=[f for i,f in enumerate(proposades) if i in usades]
+    return cites if evidencia_literal(resposta,cites) else None

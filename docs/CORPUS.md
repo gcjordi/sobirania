@@ -1,0 +1,21 @@
+# Corpus Nacional Obert de Coneixement — fase 0
+
+Catàleg de referències verificades documentalment el 13 de desembre de 2026. No s'han descarregat dades, no s'han creat embeddings i no s'han incorporat les notes noves al recuperador. Les dotze fitxes orientatives existents continuen separades. L'API GET /api/corpus exposa les metadades; no fa peticions externes.
+
+## Primers recursos
+
+- [Idescat: dades obertes](https://www.idescat.cat/dades/obertes/).
+- [Idescat: API de taules](https://www.idescat.cat/dev/api/taules/).
+- [Idescat: API d'indicadors](https://www.idescat.cat/dev/api/indicadors/).
+
+Les notes són resums propis de la documentació, no còpies de les dades. La llicència del codi no s'estén als recursos externs. La pàgina de condicions és un punt de partida i no una autorització de reutilització de tots els conjunts.
+
+## Properes portes d'ingestió
+
+1. Revisió específica de drets, condicions i atribució de cada conjunt; exclusió de microdades i informació personal.
+2. Descàrrega controlada amb origen fix, límits de mida i temps, validació de formats i sense credencials.
+3. Manifest per instantània amb data de recuperació, versió, URL, SHA-256, llicència i transformacions; metadades de període, unitat i territori.
+4. Validació de qualitat i llengua, revisions de vigència, aprovació explícita de l'entrada al recuperador.
+5. Separació de dades oficials, notes orientatives, propostes institucionals i escenaris ficticis.
+
+No s'ha habilitat una ingestió automàtica ni s'han contractat recursos.

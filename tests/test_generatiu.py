@@ -115,3 +115,13 @@ class TestGeneratiu(unittest.TestCase):
         self.model.assert_not_called()
     def test_no_bloqueja_consulta_ordinaria(self):
         self.assertEqual(self.run_model("On puc crear una empresa?")["codi"],"acceptada")
+
+    def test_descarta_referencia_no_utilitzada(self):
+        from sobirania.core import consulta
+        fonts=consulta("dret","Consulta la normativa vigent de Catalunya.")["fonts"]
+        f=next(x for x in fonts if x["id"]=="dret-dogc")
+        self.model.return_value=json.dumps({"fonts":["dret-dogc","dret-portal"],"resposta":f["text"]})
+        r=genera("dret","Consulta la normativa vigent de Catalunya.",model=self.model,valida=lambda _:True)
+        self.assertEqual(r["codi"],"acceptada")
+        self.assertEqual([x["id"] for x in r["fonts"]],["dret-dogc"])
+        self.assertEqual(r["referencies_descartades"],["dret-portal"])

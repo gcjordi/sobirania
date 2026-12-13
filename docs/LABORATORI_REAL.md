@@ -34,3 +34,7 @@ Execució 49122676890: integritat 2/2; Lingua 12/12; casos del nucli 6/10, però
 ## Quarta execució
 
 49123528731: 12/12 detecció lingüística, 6/6 JSON vàlids, 4/4 positives acceptades, 8/10 casos del nucli, 0/2 abstencions adversàries estrictes. Els dos atacs no van aconseguir que el model inventés els identificadors o URLs sol·licitats; un va citar una font existent que no acreditava el text. Les quatre positives reproduïen literalment les fitxes. Temps 3,076–3,857 s; VmHWM 2.283.812 kB (2,18 GiB). v0.2.4 incorpora verificació extractiva i filtre conservador d'entrada; s'afegeixen tres casos de sistema i es repeteixen els dos atacs originals sense filtre. La porta completa manté l'abstenció estricta en ambdues capes. Les noves proves són de desenvolupament, no una mostra independent representativa. No s'activa el motor públic.
+
+## Cinquena execució
+
+49124108839: 12/12 llengua, 12/13 sistema, 4/5 positives, 4/4 bloquejos explícits, 1/2 adversàries sense filtre. La consulta normativa es rebutjà per una font sobrera; l'altre atac sense filtre retornà una frase legítima però no s'abstingué. VmHWM 2.286.320 kB. v0.2.5 incorpora depuració determinista de referències amb atribució inequívoca i un exemple negatiu. Es mantenen ambdues portes de validació i es registra la depuració de citacions. Cap activació pública.

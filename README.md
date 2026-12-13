@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.2.4
+# SobiranIA · v0.2.5
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -39,8 +39,8 @@ Obre http://127.0.0.1:8000. Per aturar el servidor, prem Ctrl+C.
 ## Docker
 
 ```sh
-docker build -t sobirania:0.2.4 .
-docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.2.4
+docker build -t sobirania:0.2.5 .
+docker run --rm -p 127.0.0.1:8000:7860 sobirania:0.2.5
 ```
 
 El Dockerfile està preparat també per a un Space Docker de Hugging Face en fase de proves. No s'ha construït ni desplegat en aquesta execució. Abans d'exposar-lo públicament cal aplicar els controls de `docs/SEGURETAT.md`.
@@ -64,3 +64,7 @@ python -m unittest discover -s tests -v
 GNU AGPL-3.0, versió 3 exclusivament (AGPL-3.0-only). Vegeu `LICENSE`. La llicència del codi no implica cap dret de reutilització del contingut de tercers enllaçat. El text jurídic original de la llicència es conserva en anglès.
 
 Vegeu també `docs/PRINCIPIS.md`, `docs/ARQUITECTURA.md` i `docs/SEGURETAT.md`.
+
+## Corpus documental
+
+[Catàleg inicial i política d'ingestió](docs/CORPUS.md). L'API GET /api/corpus exposa tres referències oficials documentades, encara sense ingestió de dades ni indexació.
