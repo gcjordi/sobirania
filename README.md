@@ -124,3 +124,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Portes de llançament](docs/LLANCAMENT.md): criteris d'acceptació del candidat documental i computacional. El pilot es manté privat; els motors generatius i semàntics continuen fora de l'abast operatiu.
 
 [Auditoria de dependències](docs/DEPENDENCIES.md): inventari efectiu, SBOM CycloneDX i escaneig de vulnerabilitats de la imatge reconstruïda. No desplega cap canvi al Space.
+
+[Accessibilitat](docs/ACCESSIBILITAT.md): navegació per teclat, estructura de taules i proves automatitzades parcials del candidat. No és una declaració de conformitat.

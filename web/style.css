@@ -12,3 +12,14 @@ input[type=checkbox]{width:auto;display:inline-block;margin-right:.5rem}#estat-g
 
 /* Els controls de selecció natius no poden imposar l'amplada del text de les opcions al grid. */
 form{grid-template-columns:minmax(0,1fr)}form>*{min-width:0;max-width:100%}select{font:inherit;display:block;width:100%;min-width:0;max-width:100%;padding:.7rem;border:1px solid #698096;border-radius:8px;color:var(--text);background:var(--bg)}select:focus-visible{outline:3px solid #fff;outline-offset:3px}.panel,aside,fieldset{min-width:0;max-width:100%}.panel p,.panel h2,.panel h3,.panel label{overflow-wrap:anywhere}.taula-pluri{max-width:100%;min-width:0}@media(max-width:680px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,aside{padding:1rem}button{white-space:normal;overflow-wrap:anywhere}}
+
+/* Navegació per teclat i taules amb semàntica explícita. */
+.nom-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.salt-contingut{position:absolute;left:1rem;top:1rem;z-index:5;transform:translateY(-200%);background:var(--gold);color:#152030;padding:.75rem 1rem;border-radius:8px;font-weight:700}
+.salt-contingut:focus{transform:none}
+.index-seccions{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.index-seccions p{margin:0;font-weight:700}.index-seccions ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.3rem .9rem}.index-seccions a{display:block;padding:.35rem 0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main:focus,section[tabindex]:focus,aside[tabindex]:focus{outline:3px solid var(--gold);outline-offset:3px}
+.taula-pluri:focus-visible{outline-offset:0}.taula-pluri th[scope=row]{font-weight:500}
+.panel + .panel{margin-top:1.25rem}input[type=file]{min-width:0;max-width:100%}

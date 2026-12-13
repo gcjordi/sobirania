@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);let modul='ciutadania';
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
-function link(f){const a=node('a',f.titol);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function link(f){const a=node('a',f.titol);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';const av=node('span',' (s’obre en una pestanya nova)');av.className='nom-accessible';a.append(av);return a;}
 async function api(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const out=await r.json();if(!r.ok)throw Error(out.error||'No s’ha pogut completar la petició.');return out;}
 function select(id,titol){modul=id;for(const b of $('moduls').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));$('consulta').hidden=id==='laboratori';$('laboratori').hidden=id!=='laboratori';$('titol').textContent=titol;$('resultat').replaceChildren();}
 async function init(){try{const s=await api('/api/estat');$('generatiu').disabled=!s.generatiu_habilitat;$('estat-generatiu').textContent=s.generatiu_habilitat?'Motor configurat per a proves; disponibilitat encara no verificada.':'Motor generatiu no habilitat. Consulta documental disponible.';for(const [id,titol] of Object.entries(s.moduls)){const b=node('button',titol);b.dataset.id=id;b.type='button';b.addEventListener('click',()=>select(id,titol));$('moduls').append(b);}select(modul,s.moduls[modul]);const f=await api('/api/fonts');for(const item of f){const li=node('li','');li.append(link(item));$('fonts').append(li);}}catch(e){$('resultat').textContent='No s’ha pogut connectar amb el nucli local.';}}
@@ -188,12 +188,13 @@ function llegeixPluri(){
     }
     return {base,anys:val('pluri-anys'),escenaris};
 }
-function taulaPluri(caps,files){
-    const wrap=node('div','');wrap.className='taula-pluri';
+function taulaPluri(nom,caps,files){
+    const wrap=node('div','');wrap.className='taula-pluri';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',nom+' — taula desplaçable');
     const table=node('table',''),head=node('thead',''),tr=node('tr','');
+    const caption=node('caption',nom);caption.className='nom-accessible';table.append(caption);
     for(const c of caps){const th=node('th',c);th.scope='col';tr.append(th);}
     head.append(tr);table.append(head);
-    const body=node('tbody','');for(const f of files){const row=node('tr','');for(const c of f)row.append(node('td',c));body.append(row);}
+    const body=node('tbody','');for(const f of files){const row=node('tr','');for(const [i,c] of f.entries()){const cell=node(i===0?'th':'td',c);if(i===0)cell.scope='row';row.append(cell);}body.append(row);}
     table.append(body);wrap.append(table);return wrap;
 }
 function mostraPluri(r){
@@ -201,7 +202,7 @@ function mostraPluri(r){
     pluriOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis));
     const a=r.resultats.a,b=r.resultats.b,af=a[a.length-1],bf=b[b.length-1],d=r.diferencia_final_b_menys_a;
     const met=[['pib_meur','PIB (M€)'],['poblacio','Població'],['ingressos_meur','Ingressos (M€)'],['despeses_meur','Despeses (M€)'],['saldo_meur','Saldo (M€)'],['saldo_pib_pct','Saldo / PIB (%) — diferència en punts'],['saldo_acumulat_meur','Saldo acumulat (M€)'],['pib_per_habitant_eur','PIB per habitant (€)'],['despesa_per_habitant_eur','Despesa per habitant (€)']];
-    pluriOut.append(node('h4','Comparació al final de l’horitzó'),taulaPluri(['Indicador','A','B','B − A'],met.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),node('h4','Evolució del saldo anual (M€)'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.saldo_meur),f(b[i].saldo_meur)])),node('h4','Assignació final de la despesa (M€)'),taulaPluri(['Àmbit','A','B'],catsPluri.map(([k,t])=>[t,f(af.assignacio_meur[k]),f(bf.assignacio_meur[k])])),node('p','SHA-256 de les hipòtesis i el mètode: '+r.sha256_hipotesis));
+    pluriOut.append(node('h4','Comparació al final de l’horitzó'),taulaPluri('Comparació al final de l’horitzó',['Indicador','A','B','B − A'],met.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),node('h4','Evolució del saldo anual (M€)'),taulaPluri('Evolució del saldo anual (M€)',['Any','A','B'],a.map((x,i)=>[x.any,f(x.saldo_meur),f(b[i].saldo_meur)])),node('h4','Assignació final de la despesa (M€)'),taulaPluri('Assignació final de la despesa (M€)',['Àmbit','A','B'],catsPluri.map(([k,t])=>[t,f(af.assignacio_meur[k]),f(bf.assignacio_meur[k])])),node('p','SHA-256 de les hipòtesis i el mètode: '+r.sha256_hipotesis));
 }
 $('form-pluri').addEventListener('input',()=>{darrerPluri=null;exportaPluri.disabled=true;});
 $('form-pluri').addEventListener('submit',async e=>{
@@ -246,11 +247,11 @@ function mostraFiscal(r){
     const a=r.resultats.a,b=r.resultats.b,af=a.at(-1),bf=b.at(-1),d=r.diferencia_final_b_menys_a;
     const m=[['pib_nominal_meur','PIB nominal (M€)'],['pib_real_meur','PIB real (M€ de l’any zero)'],['deute_meur','Deute (M€)'],['reserves_meur','Reserves (M€)'],['deute_pib_pct','Deute / PIB (%) — diferència en punts'],['interessos_meur','Interessos (M€)'],['saldo_primari_meur','Saldo primari (M€)'],['saldo_meur','Saldo total (M€)'],['despesa_primaria_real_meur','Despesa primària real (M€)']];
     fiscalOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
-        taulaPluri(['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
-        node('h4','Trajectòria del deute / PIB (%)'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.deute_pib_pct),f(b[i].deute_pib_pct)])));
+        taulaPluri('Indicadors fiscals finals',['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
+        node('h4','Trajectòria del deute / PIB (%)'),taulaPluri('Trajectòria del deute / PIB (%)',['Any','A','B'],a.map((x,i)=>[x.any,f(x.deute_pib_pct),f(b[i].deute_pib_pct)])));
     for(const k of ['a','b']){
         fiscalOut.append(node('h4','Sensibilitat — escenari '+k.toUpperCase()),node('p','Canvi d’un sol paràmetre en ±1 punt percentual. Diferències respecte del cas central, no probabilitats.'),
-            taulaPluri(['Paràmetre','Canvi (pp)','Deute (M€)','Deute/PIB (pp)','Saldo (M€)'],r.sensibilitat[k].map(t=>[fiscalHip.find(p=>p[0]===t.parametre)[1],f(t.canvi_pp),...(t.diferencies?[f(t.diferencies.deute_meur),f(t.diferencies.deute_pib_pct),f(t.diferencies.saldo_meur)]:['Fora de rang','—','—'])])));
+            taulaPluri('Sensibilitat fiscal — escenari '+k.toUpperCase(),['Paràmetre','Canvi (pp)','Deute (M€)','Deute/PIB (pp)','Saldo (M€)'],r.sensibilitat[k].map(t=>[fiscalHip.find(p=>p[0]===t.parametre)[1],f(t.canvi_pp),...(t.diferencies?[f(t.diferencies.deute_meur),f(t.diferencies.deute_pib_pct),f(t.diferencies.saldo_meur)]:['Fora de rang','—','—'])])));
     }
     fiscalOut.append(node('p','SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
 }
@@ -303,10 +304,10 @@ function mostraDemo(r){
     const a=r.resultats.a,b=r.resultats.b,af=a.at(-1),bf=b.at(-1),d=r.diferencia_final_b_menys_a;
     const m=[['poblacio_total','Població total'],['percentatge_65_mes','Població de 65+ (%)'],['percentatge_80_mes','Població de 80+ (%)'],['dependencia_jove','Dependència jove (per 100 de 15–64)'],['dependencia_gran','Dependència gran (per 100 de 15–64)'],['dependencia_total','Dependència total (per 100 de 15–64)']];
     demoOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
-        taulaPluri(['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
-        node('h4','Estructura final per edats'),taulaPluri(['Grup','A','B','B − A'],grupsDemo.map(([k,t])=>[t,f(af.grups[k]),f(bf.grups[k]),f(d.grups[k])])),
-        node('h4','Trajectòria de població'),taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.poblacio_total),f(b[i].poblacio_total)])));
-    for(const k of ['a','b'])demoOut.append(node('h4','Moviment anual — escenari '+k.toUpperCase()),taulaPluri(['Any','Naixements','Defuncions','Migració neta','Canvi total'],r.resultats[k].slice(1).map(x=>[x.any,f(x.nascuts),f(x.defuncions),f(x.migracio_neta),f(x.canvi_total)])));
+        taulaPluri('Indicadors demogràfics finals',['Indicador final','A','B','B − A'],m.map(([k,t])=>[t,f(af[k]),f(bf[k]),f(d[k])])),
+        node('h4','Estructura final per edats'),taulaPluri('Estructura final per edats',['Grup','A','B','B − A'],grupsDemo.map(([k,t])=>[t,f(af.grups[k]),f(bf.grups[k]),f(d.grups[k])])),
+        node('h4','Trajectòria de població'),taulaPluri('Trajectòria de població',['Any','A','B'],a.map((x,i)=>[x.any,f(x.poblacio_total),f(b[i].poblacio_total)])));
+    for(const k of ['a','b'])demoOut.append(node('h4','Moviment anual — escenari '+k.toUpperCase()),taulaPluri('Moviment anual — escenari '+k.toUpperCase(),['Any','Naixements','Defuncions','Migració neta','Canvi total'],r.resultats[k].slice(1).map(x=>[x.any,f(x.nascuts),f(x.defuncions),f(x.migracio_neta),f(x.canvi_total)])));
     demoOut.append(node('p','Diferències de percentatges i ràtios en punts. SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
 }
 $('form-demo').addEventListener('input',()=>{darrerDemo=null;demoExport.disabled=true;});
@@ -348,13 +349,13 @@ function mostraIntegrat(r){
     const val=(t,x,y)=>[t,f(x),f(y),x===null||y===null?'—':f(Number(y)-Number(x))];
     intOut.replaceChildren(node('h3','Resultat fictici'),node('p',r.avis),
         node('p','Altres despeses primàries inicials: '+f(r.altres_despeses_inicials_meur)+' M€'),
-        taulaPluri(['Indicador final','A','B','B − A'],[
+        taulaPluri('Indicadors finals del model integrat',['Indicador final','A','B','B − A'],[
             val('Població',af.demografia.poblacio_total,bf.demografia.poblacio_total),
             ...[['salut','Salut'],['educacio','Educació'],['proteccio_social','Protecció social']].map(([k,t])=>val(t+' (M€ reals)',af.serveis.costos_serveis_reals_meur[k],bf.serveis.costos_serveis_reals_meur[k])),
             val('Altres despeses (M€ reals)',af.serveis.altres_despeses_reals_meur,bf.serveis.altres_despeses_reals_meur),
             ...[['despesa_primaria_real_meur','Despesa primària (M€ reals)'],['saldo_meur','Saldo (M€ nominals)'],['deute_meur','Deute (M€ nominals)'],['deute_pib_pct','Deute/PIB (%) — diferència en punts']].map(([k,t])=>val(t,af.fiscal[k],bf.fiscal[k]))]),
         node('h4','Trajectòria anual de despesa primària real (M€)'),
-        taulaPluri(['Any','A','B'],a.map((x,i)=>[x.any,f(x.fiscal.despesa_primaria_real_meur),f(b[i].fiscal.despesa_primaria_real_meur)])),
+        taulaPluri('Trajectòria anual de despesa primària real (M€)',['Any','A','B'],a.map((x,i)=>[x.any,f(x.fiscal.despesa_primaria_real_meur),f(b[i].fiscal.despesa_primaria_real_meur)])),
         node('p','SHA-256 del mètode i les hipòtesis: '+r.sha256_hipotesis));
 }
 function invalidaIntegrat(){darrerIntegrat=null;intExport.disabled=true;}

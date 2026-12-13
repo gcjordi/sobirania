@@ -40,6 +40,19 @@ def comprova(browser,amplada,alcada):
         assert resposta.status==200
         assert "text/html" in resposta.headers["content-type"]
         expect(page.locator("html")).to_have_attribute("lang","ca")
+        # Teclat: primer control, enllaç de salt i destinació amb focus.
+        page.keyboard.press("Tab")
+        salt=page.get_by_role("link",name="Salta al contingut principal")
+        expect(salt).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(f("contingut")).to_be_focused()
+        nav=page.get_by_role("navigation",name="Navegació ràpida per seccions")
+        expect(nav.get_by_role("link")).to_have_count(12)
+        nav.get_by_role("link",name="Expedients",exact=True).focus()
+        page.keyboard.press("Enter")
+        expect(f("expedients")).to_be_focused()
+        # Totes les destinacions de l'índex existeixen i són visibles.
+        assert nav.locator("a").evaluate_all("(xs)=>xs.every(a=>{const e=document.getElementById(a.hash.slice(1));return e&&!e.hidden})")
         expect(f("moduls").locator("button")).to_have_count(10)
         expect(f("fonts").locator("li")).to_have_count(12)
         expect(f("recursos-corpus").locator("li")).to_have_count(11)
@@ -124,6 +137,14 @@ def comprova(browser,amplada,alcada):
         f("verifica-expedient").click()
         expect(f("resultat-expedient")).to_contain_text("Resultats reproduïts")
         expect(f("resultat-expedient")).to_contain_text("Referències documentals coincidents")
+        # Semàntica de les taules generades i accés amb teclat al desplaçament.
+        taules=page.locator(".taula-pluri")
+        assert taules.count()>=12
+        assert taules.evaluate_all("(xs)=>xs.every(w=>w.tabIndex===0 && w.getAttribute('role')==='region' && w.getAttribute('aria-label') && w.querySelector('caption').textContent.trim() && Array.from(w.querySelectorAll('thead th')).every(h=>h.scope==='col') && Array.from(w.querySelectorAll('tbody tr')).every(r=>r.firstElementChild.tagName==='TH' && r.firstElementChild.scope==='row'))")
+        taules.first.focus()
+        expect(taules.first).to_be_focused()
+        assert taules.first.evaluate("(e)=>getComputedStyle(e).outlineStyle !== 'none'")
+        assert page.locator("input:not([type=hidden]),textarea,select").evaluate_all("(xs)=>xs.filter(e=>e.getClientRects().length&&!e.disabled).every(e=>e.labels&&Array.from(e.labels).some(l=>l.textContent.trim()))")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.
