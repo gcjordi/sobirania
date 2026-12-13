@@ -106,3 +106,5 @@ La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté
 [Guia de cobertura explícita](docs/COBERTURA.md): quinze preguntes seleccionables, fragments literals dels resums i control d'integritat. Sense interpretació de text lliure ni inferència.
 
 [Registre d'edicions](docs/REGISTRE.md): manifest de fitxes i preguntes, verificació d'integritat i propostes locals de revisió no publicades automàticament.
+
+[Ingestió documental experimental](docs/INGESTIO.md): connector de metadades BOE i quarantena SQLite local. No s'integra al servidor ni es publica contingut automàticament.

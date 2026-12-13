@@ -33,3 +33,5 @@ La v0.6.0 ha superat nucli 49128923530, Docker 49128923561 i navegador 491289237
 Nucli 49130111176 i Docker 49130111274 superats; navegador 49130111174 ha completat els fluxos funcionals però ha fallat l'amplada mòbil (390, 532). La revisió v0.6.2 acota el selector, els elements del grid i altres controls a l'amplada disponible. La prova conserva el mateix límit, incorpora diagnòstic si falla i comprova les noves fitxes. El pilot roman v0.6.0 fins a acceptació del canvi.
 
 La v0.6.2 ha superat nucli 49130551487 i navegador Docker/Chromium 49130551451 amb el criteri d'amplada original. S'ha transferit a HF (commit 1bc6eb28b2cf7e3d0e90aa3e1fe455e2626544db) des de GitHub 463a014407739a99ff06f07a9eb3e6e12e88357e. L'acceptació funcional autenticada allotjada no s'ha repetit. v0.6.3 incorpora registre documental; no es distribueix fins que superi validació.
+
+La v0.6.3 ha superat nucli 49131048201, Docker 49131048200 i Chromium 49131048168. Distribució HF f826bc4f71e04eb873bfe722949e1561849b630c des de GitHub 36394450e2d5c2f3d814a704c57e8014c8b9cac3. La nova eina d'ingestió és exclusiva de manteniment local i laboratori; no es desplega al pilot.

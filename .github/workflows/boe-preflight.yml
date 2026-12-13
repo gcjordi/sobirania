@@ -1,0 +1,32 @@
+name: Prevalidació documental BOE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/boe-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dues captures acotades i temporals
+        run: |
+          set -eu
+          db="$RUNNER_TEMP/boe-quarantena.sqlite3"
+          resultat=0
+          for id in BOE-A-2015-470 BOE-A-2015-10565; do
+            timeout 45 python -m sobirania.ingestio --db "$db" --actualitza "$id" --accepto-condicions || resultat=1
+          done
+          python -m sobirania.ingestio --db "$db"
+          exit "$resultat"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/boe-quarantena.sqlite3" "$RUNNER_TEMP/boe-quarantena.sqlite3-journal"

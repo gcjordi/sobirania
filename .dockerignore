@@ -5,3 +5,7 @@
 /captures/
 *.pem
 *.key
+
+/quarantena/
+**/*.sqlite3
+**/*.sqlite3-*

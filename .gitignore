@@ -4,3 +4,7 @@ __pycache__/
 .env
 
 /captures/
+
+/quarantena/
+*.sqlite3
+*.sqlite3-*
