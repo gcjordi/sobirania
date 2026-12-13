@@ -163,7 +163,7 @@ class TestHTTP(unittest.TestCase):
             self.assertEqual(r.read(),b'')
 
     def test_coneixement(self):
-        with self.get('/api/coneixement/estat') as r: self.assertEqual(json.load(r)['fitxes_revisades'],6)
+        with self.get('/api/coneixement/estat') as r: self.assertEqual(json.load(r)['fitxes_revisades'],12)
         with self.post('/api/coneixement/cerca',{'pregunta':'Com puc exercir el dret d’accés a informació pública?','modul':'govern'}) as r:
             x=json.load(r)
             self.assertTrue(x['fitxes'])
@@ -177,7 +177,7 @@ class TestHTTP(unittest.TestCase):
 
     def test_guia_cobertura(self):
         with self.get('/api/coneixement/guia') as r:
-            x=json.load(r);self.assertEqual(len(x['preguntes']),9)
+            x=json.load(r);self.assertEqual(len(x['preguntes']),15)
         with self.post('/api/coneixement/guia/respon',{'id':'acces-edat'}) as r:
             x=json.load(r);self.assertEqual(x['codi'],'fragment_revisat')
             self.assertIn('setze anys',x['resposta'])

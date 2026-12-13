@@ -4,7 +4,7 @@ from sobirania.coneixement import carrega,valida,cerca,estat,empremta
 
 class TestConeixement(unittest.TestCase):
     def test_cataleg(self):
-        self.assertEqual(estat()["fitxes_revisades"],6)
+        self.assertEqual(estat()["fitxes_revisades"],12)
         self.assertEqual(estat()["documents_externs_importats"],0)
     def test_cerca(self):
         r=cerca("Com puc exercir el dret d'accés a informació pública?","govern")

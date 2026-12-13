@@ -87,5 +87,65 @@
     "fragments": [
       "L'article preveu assistència a les persones interessades no obligades a relacionar-se electrònicament que la sol·licitin, especialment per a identificació, signatura, presentació al registre electrònic i obtenció de còpies autèntiques."
     ]
+  },
+  {
+    "id": "sollicitud-requisits",
+    "fitxa": "transparencia-sollicitud",
+    "pregunta": "Quins elements ha de contenir una sol·licitud d'accés a informació pública?",
+    "sha256": "b678c13d1f42699238b43539340bcdd671fddbfb848ab812267868818234844d",
+    "fragments": [
+      "La petició ha de permetre identificar la persona sol·licitant, concretar la informació desitjada, indicar el format preferit i disposar d'una adreça de contacte.",
+      "No cal identificar un expedient concret ni justificar la petició."
+    ]
+  },
+  {
+    "id": "acces-termini-resolucio",
+    "fitxa": "transparencia-termini",
+    "pregunta": "Quin és el termini ordinari per resoldre una petició d'accés a informació pública?",
+    "sha256": "286ec590a4c5dbcc5004a27e040ce841c5f03527fc03d9c869ecd5323d679e16",
+    "fragments": [
+      "El termini ordinari per resoldre i notificar és d'un mes des de l'endemà de rebre la sol·licitud.",
+      "Es pot ampliar fins a la meitat del termini inicial per volum o complexitat, comunicant-ne els motius.",
+      "També es pot suspendre en els supòsits legalment previstos."
+    ]
+  },
+  {
+    "id": "acces-cost",
+    "fitxa": "transparencia-cost",
+    "pregunta": "Quan és gratuït l'accés a la informació pública?",
+    "sha256": "4a302f076d0506fff90721863da142e2d8686e4742e13f3ec1193910853b30f0",
+    "fragments": [
+      "La consulta al lloc de dipòsit i el lliurament de dades ja electròniques són gratuïts.",
+      "Les còpies o conversions de format poden comportar un pagament limitat al cost de l'operació."
+    ]
+  },
+  {
+    "id": "drets-generals",
+    "fitxa": "administracio-drets",
+    "pregunta": "Quins drets generals destaca la fitxa sobre la relació amb l'Administració?",
+    "sha256": "5579d4d49881b2eee6ef57526c1d2170805e7667e78c0ee02fec8636b9115d66",
+    "fragments": [
+      "Entre els drets de les persones amb capacitat d'actuar davant l'Administració hi ha l'assistència electrònica, el tracte respectuós, la protecció de dades i l'ús de les llengües oficials segons la normativa aplicable."
+    ]
+  },
+  {
+    "id": "documents-existents",
+    "fitxa": "administracio-documents",
+    "pregunta": "Cal tornar a aportar documents que ja té l'Administració?",
+    "sha256": "c34ad109c152fcd8ccd93657d084bf0d232b5374dd2437ace6d9180db6ef79e8",
+    "fragments": [
+      "Les persones interessades no han de tornar a aportar documents que ja té l'Administració actuant o que ha elaborat una altra administració.",
+      "L'Administració els pot obtenir tret d'oposició de la persona interessada, que no és admissible si són exigits en exercici de potestats sancionadores o inspectores."
+    ]
+  },
+  {
+    "id": "seguiment-procediment",
+    "fitxa": "administracio-seguiment",
+    "pregunta": "Quina informació poden consultar les persones interessades sobre el seu procediment?",
+    "sha256": "b5b16d388658efe28877e302ad8b3cb292178a24fc94b7c0fe5a2a6961f1b372",
+    "fragments": [
+      "Les persones interessades poden conèixer l'estat del seu procediment, l'òrgan competent, el sentit del silenci administratiu i els actes de tràmit dictats.",
+      "També poden consultar i obtenir còpies dels documents del procediment."
+    ]
   }
 ]

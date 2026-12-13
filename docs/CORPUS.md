@@ -39,3 +39,7 @@ Sis resums propis en català sobre els articles 16–18 i 20 de la Llei 19/2014 
 GET /api/coneixement/estat i POST /api/coneixement/cerca. Validador tancat d'esquema, estat, referència de norma i article, empremta de cada registre, recuperació lèxica amb un mínim de dues coincidències, abstenció sense fitxes i filtre heurístic de falsificació. L'empremta és un identificador de contingut, no una signatura ni prova independent d'autenticitat. No és un cercador semàntic ni un procés d'ingestió genèric. Les captures externes i el LLM continuen separats. No hi ha actualització automàtica de vigència. L'accés al corpus revisat és un formulari independent; els agents anteriors no canvien.
 
 [Guia de cobertura explícita](COBERTURA.md): nou preguntes seleccionables vinculades a fragments dels sis resums revisats, amb empremta i abstenció per identificador desconegut. No hi ha nous documents importats.
+
+## Ampliació v0.6.2
+
+Sis fitxes addicionals contrastades el 13/12/2026 amb el BOE consolidat: Llei 19/2014 arts. 26, 33 i 37 (requisits, termini de resolució i cost), i Llei 39/2015 arts. 13, 28.2 i 53.1 (drets generals, documents existents i seguiment). Fonts: https://www.boe.es/buscar/act.php?id=BOE-A-2015-470 i https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565 . Resums parcials originals, no assessorament ni certificació de vigència; el règim jurídic actual no equival a normes d'una república hipotètica. Total dotze fitxes revisades, quinze preguntes de guia i onze referències catalogades. Cap document extern ni dada estadística importats.

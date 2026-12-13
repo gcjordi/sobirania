@@ -27,3 +27,7 @@ S'incorpora lab/acceptacio_pilot.py i el workflow acceptacio-pilot.yml, amb 14 g
 La bateria d'acceptació de seguretat 49128563991 i la regressió 49128564096 han superat les proves. La v0.6.0 és una nova revisió de desenvolupament; el pilot allotjat conserva v0.5.2 fins que se'n validi la distribució.
 
 La v0.6.0 ha superat nucli 49128923530, Docker 49128923561 i navegador 49128923796. Distribució HF 6322f852432847fefb40e103d4753249ccd64d30 des del commit dff7e100cf628264a15325821f7887609a29adbb. L'acceptació funcional autenticada de la nova versió continua pendent.
+
+## Incidència v0.6.1 i revisió v0.6.2
+
+Nucli 49130111176 i Docker 49130111274 superats; navegador 49130111174 ha completat els fluxos funcionals però ha fallat l'amplada mòbil (390, 532). La revisió v0.6.2 acota el selector, els elements del grid i altres controls a l'amplada disponible. La prova conserva el mateix límit, incorpora diagnòstic si falla i comprova les noves fitxes. El pilot roman v0.6.0 fins a acceptació del canvi.

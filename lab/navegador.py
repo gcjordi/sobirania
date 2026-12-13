@@ -78,20 +78,27 @@ def comprova(browser,amplada,alcada):
         assert x["altres_despeses_inicials_meur"]=="45900.00"
         f("int-educacio").fill("5500")
         expect(f("exporta-integrat")).to_be_disabled()
-        expect(f("estat-revisat")).to_contain_text("6 fitxes revisades")
+        expect(f("estat-revisat")).to_contain_text("12 fitxes revisades")
         f("pregunta-revisat").fill("Com puc exercir el dret d’accés a informació pública?")
         f("form-revisat").get_by_role("button").click()
         expect(f("resultat-revisat")).to_contain_text("Llei 19/2014")
-        expect(f("pregunta-guia").locator("option")).to_have_count(10)
+        expect(f("pregunta-guia").locator("option")).to_have_count(16)
         f("pregunta-guia").select_option("acces-edat")
         f("boto-guia").click()
         expect(f("resultat-guia")).to_contain_text("setze anys")
         expect(f("resultat-guia")).to_contain_text("Llei 19/2014")
+        f("pregunta-guia").select_option("acces-termini-resolucio")
+        f("boto-guia").click()
+        expect(f("resultat-guia")).to_contain_text("un mes")
         assert not errors,errors
         assert not externes,externes
         # Només comprovació d'amplada: les taules poden desplaçar-se internament.
         amplada_real=page.evaluate("document.documentElement.scrollWidth")
+        if amplada_real>amplada+2:
+            print(page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e => e.getBoundingClientRect().right > innerWidth + 2 && !e.closest('.taula-pluri')).slice(0,20).map(e => ({tag:e.tagName,id:e.id,width:e.getBoundingClientRect().width}))"))
+            page.screenshot(path=str(SORTIDA/f"desbordament-{amplada}.png"))
         assert amplada_real<=amplada+2,(amplada,amplada_real)
+        assert f("pregunta-guia").bounding_box()["width"]<=amplada
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(SORTIDA/f"inici-{amplada}.png"))
         f("laboratori-integrat").scroll_into_view_if_needed()

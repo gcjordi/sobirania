@@ -19,3 +19,7 @@ La descàrrega passa a verificar les empremtes SHA-256 observades a 49129404965 
 ## Resultat híbrid i decisió de cobertura
 
 Execució 49129783563: mostra original 7/12 positives, 6/6 negatives; mostra nova 12/12 positives, 8/12 negatives. Cinc abstencions en positives i quatre falses seleccions en negatives (termini de resposta, llicència concreta, sanció, telèfon). Porta no superada. El problema és la diferència entre pertinència temàtica i suficiència d'evidència. No es modifica el classificador ni el criteri amb aquestes preguntes per aconseguir una aprovació artificial. El motor queda al laboratori. La v0.6.1 incorpora una guia explícita seleccionable, independent del model, que no afirma interpretar preguntes lliures. Vegeu COBERTURA.md.
+
+## Corpus v0.6.2
+
+El corpus augmenta a dotze fitxes. Els resultats E5 i híbrids anteriors corresponen exclusivament a les sis originals i no es recalculen ni s'utilitzen com a validació del corpus nou. Una futura execució sobre dotze fitxes canviarà la població de candidats i la cobertura (per exemple, el termini de resolució ara té una fitxa); cal redissenyar i versionar la bateria abans d'interpretar-ne els resultats. El motor híbrid encara només té vocabulari per a les sis originals. No es desplega cap embedding ni LLM.
