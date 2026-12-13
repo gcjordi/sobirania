@@ -12,3 +12,6 @@
 
 *.der
 /identitats/
+
+/confianca-local/
+*.revocada
