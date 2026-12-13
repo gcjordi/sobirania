@@ -223,3 +223,23 @@ class TestHTTP(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             self.post('/api/expedients/verifica',x['expedient'])
         self.assertEqual(e.exception.code,400)
+
+    def test_capcaleres_visor_dos_entorns(self):
+        from unittest.mock import patch
+        for space in ("gcjordi/SobiranIA-PILOT","gcjordi/SobiranIA"):
+            with self.subTest(space=space),patch.dict("os.environ",{"SPACE_ID":space}):
+                with self.get('/?__theme=dark') as r:
+                    self.assertIsNone(r.headers.get("X-Frame-Options"))
+                    self.assertEqual(r.headers["Content-Security-Policy"],"default-src 'self'; frame-ancestors https://huggingface.co; base-uri 'none'; form-action 'self'")
+                    self.assertEqual(r.headers["X-Content-Type-Options"],"nosniff")
+                    self.assertEqual(r.headers["Cache-Control"],"no-store")
+                    self.assertEqual(r.headers["Referrer-Policy"],"no-referrer")
+                    self.assertIn(b'lang="ca"',r.read())
+    def test_capcaleres_visor_no_autoritzat(self):
+        from unittest.mock import patch
+        for space in (None,"altre/SobiranIA","gcjordi/SobiranIA-malicios"):
+            with self.subTest(space=space),patch.dict("os.environ",{} if space is None else {"SPACE_ID":space},clear=True):
+                req=urllib.request.Request(self.url+'/?SPACE_ID=gcjordi/SobiranIA',headers={"Host":"huggingface.co","Referer":"https://huggingface.co/","Origin":"https://huggingface.co","SPACE_ID":"gcjordi/SobiranIA"})
+                with urllib.request.urlopen(req,timeout=3) as r:
+                    self.assertEqual(r.headers["X-Frame-Options"],"DENY")
+                    self.assertEqual(r.headers["Content-Security-Policy"],"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")

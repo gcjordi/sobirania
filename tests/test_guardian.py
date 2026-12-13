@@ -40,3 +40,14 @@ class TestGuardian(unittest.TestCase):
     def test_simulacions_sense_detector(self):
         with patch.dict("os.environ",{"SOBIRANIA_CATALA_ESTRICTE":"1"}),patch("sobirania.guardian.catala",side_effect=AssertionError):
             self.assertIsNone(control_llengua("/api/laboratori/integrat/simula",{}))
+
+    def test_emmarcat_dos_entorns(self):
+        from sobirania.guardian import emmarcat_pilot
+        for space in ("gcjordi/SobiranIA-PILOT","gcjordi/SobiranIA"):
+            with self.subTest(space=space),patch.dict("os.environ",{"SPACE_ID":space}):
+                self.assertTrue(emmarcat_pilot())
+    def test_emmarcat_rebuig(self):
+        from sobirania.guardian import emmarcat_pilot
+        for space in (None,"","altre/SobiranIA","gcjordi/SobiranIA-malicios","gcjordi/sobirania","gcjordi/SobiranIA/","gcjordi/SobiranIA ","*"):
+            with self.subTest(space=space),patch.dict("os.environ",{} if space is None else {"SPACE_ID":space},clear=True):
+                self.assertFalse(emmarcat_pilot())

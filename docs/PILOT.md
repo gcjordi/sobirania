@@ -13,3 +13,5 @@ El candidat 0.7.0-rc.1 incorpora un paquet verificable i protocol de distribuci�
 ## RC.3: runtime mínim
 
 [Notes del candidat](RC_080_3.md). La variant multi-stage del laboratori 49155060062 ha superat Guardian 19/19 i Trivy (41 components, zero troballes). Pip només s'actualitza al builder; el runtime desinstal·la pip i retira ensurepip, copia Lingua verificat amb hashes i conserva metadades. Inventari via importlib.metadata, cobertura OS/Python sense exclusions. Resultats de la imatge reconstruïda del candidat pendents; no es modifica el llindar HIGH/CRITICAL ni s'accepta risc. La RC.2 privada continua allotjada i no s'autoritza cap actualització ni obertura automàtica del Space. Resten les portes humanes, jurídiques i operatives.
+
+RC.5 proposa estendre l'excepció d'emmarcat a l'identificador exacte del segon Space; no canvia la política per defecte, ni permisos ni visibilitat. Vegeu [RC.5](RC_080_5.md).

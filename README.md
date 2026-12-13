@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.8.0-rc.4
+# SobiranIA · v0.8.0-rc.5
 
-Candidat de correcció acotada dels agents documentals. La RC.3 anterior ha superat les proves del candidat i està allotjada privadament en dos entorns. La RC.4 necessita revalidació pròpia; no està desplegada ni aprovada per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
+Candidat de correcció acotada del visor incrustat del segon Space. RC.4 validada al PILOT i transferida als dos entorns privats; la prova de fum de SobiranIA ha detectat un bloqueig d'emmarcat. RC.5 requereix revalidació pròpia i no està desplegada ni aprovada per a exposició pública. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -156,3 +156,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Notes RC.3 i runtime mínim](docs/RC_080_3.md).
 
 [Notes de correcció RC.4](docs/RC_080_4.md).
+
+[Notes de correcció del visor RC.5](docs/RC_080_5.md).

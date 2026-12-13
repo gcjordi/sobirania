@@ -36,3 +36,7 @@ Acceptació B2 al PILOT confirmada per captures. Promoció seqüencial autoritza
 ## Tancament final
 
 [Dossier final RC.4](DOSSIER_LLANCAMENT_RC4.md): pla de prova de fum, B5, actes independents i esborrany de release. No s'inicia una nova versió ni s'autoritza cap exposició. Ambdós Spaces RUNNING, privats, CPU Basic. Nucli 49164667555 superat.
+
+## Incidència de visor del segon Space
+
+Captura del titular a les 22:17 del 13/12/2026: SobiranIA private, RUNNING, però iframe gris amb icona de contingut bloquejat. RC.4 emmarcat_pilot() només reconeixia gcjordi/SobiranIA-PILOT i el servidor aplica DENY i CSP frame-ancestors 'none' fora d'aquest identificador. Causa probable i reproduïble per capçaleres; no s'han inspeccionat les capçaleres efectives del proxy allotjat. Es prepara RC.5 amb excepció exacta per als dos identificadors i proves positives/negatives. Cap desplegament ni obertura, no es considera superada la prova de fum.

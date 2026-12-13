@@ -120,5 +120,5 @@ class Limitador:
             return True
 
 def emmarcat_pilot():
-    """Excepció específica per al visor del Space privat; no permet altres orígens."""
-    return os.environ.get("SPACE_ID")=="gcjordi/SobiranIA-PILOT"
+    """Excepció exacta per als dos Spaces autoritzats; no permet altres orígens."""
+    return os.environ.get("SPACE_ID") in {"gcjordi/SobiranIA-PILOT","gcjordi/SobiranIA"}
