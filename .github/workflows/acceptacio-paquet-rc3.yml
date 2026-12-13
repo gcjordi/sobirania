@@ -1,0 +1,79 @@
+name: Acceptació del ZIP operatiu RC.3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/acceptacio-paquet-rc3.yml'
+permissions:
+  contents: read
+jobs:
+  reflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: be64fe3bfd99358646d98d03a4845191155b8f28
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - name: Reprodueix el ZIP exacte i verifica la distribució
+        run: |
+          set -eu
+          python lab/distribucio.py crea "be64fe3bfd99358646d98d03a4845191155b8f28" "$RUNNER_TEMP/sobirania.zip"
+          echo "4cb41fc3e7c5807efd36711049cd2634d4dd82cca382ad230a445286b766d852  $RUNNER_TEMP/sobirania.zip" | sha256sum -c -
+          python lab/distribucio.py verifica "be64fe3bfd99358646d98d03a4845191155b8f28" "$RUNNER_TEMP/sobirania.zip"
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          from lab.distribucio import contingut, verifica
+          p=Path(os.environ["RUNNER_TEMP"])
+          z=p/"sobirania.zip"
+          out=contingut("be64fe3bfd99358646d98d03a4845191155b8f28")
+          verifica(z,out)
+          target=p/"sobirania-distribucio"
+          target.mkdir()
+          with zipfile.ZipFile(z) as ar:
+              for nom in sorted(out):
+                  dest=target/nom
+                  assert dest.resolve().is_relative_to(target.resolve())
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(ar.read(nom))
+          assert not (target/"lab").exists()
+          assert not (target/".git").exists()
+          PY
+      - run: docker build -t sobirania-reflow:prova "$RUNNER_TEMP/sobirania-distribucio"
+      - name: Bateria de navegador del candidat a 320 píxels CSS
+        run: |
+          set -eu
+          docker run -d --name sobirania-reflow --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:17860:7860 sobirania-reflow:prova
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:17860/api/estat >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --max-time 3 http://127.0.0.1:17860/api/estat
+          python - <<'PY'
+          from lab.navegador import comprova, SORTIDA
+          from playwright.sync_api import sync_playwright
+          SORTIDA.mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              try:
+                  comprova(browser,320,800)
+              finally:
+                  browser.close()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptacio-paquet-rc3
+          path: resultats-navegador/
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: always()
+        run: docker rm -f sobirania-reflow || true
