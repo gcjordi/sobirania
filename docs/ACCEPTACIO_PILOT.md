@@ -81,3 +81,5 @@ Cinquè escaneig 49139388190: 192 troballes, 43 altes i 0 crítiques, comparaci�
 0.8.0-dev.4: nucli 49142378240, Docker 49142378239, Guardian 49142378298, Chromium 49142378188 i paquet 49142378209 superats; auditoria 49142378245 no superada. 0.8.0-dev.5 incorpora registre local de confiança i revocació, buit per defecte i sense claus de producció. Pilot intacte.
 
 0.8.0-dev.5: nucli 49142751047, Docker 49142751166, Guardian 49142751098, Chromium 49142751205 i paquet 49142751168 superats; auditoria 49142751226 no superada. 0.8.0-dev.6 incorpora recepció monotònica local amb confirmació i proves de concurrència; no es desplega.
+
+0.8.0-dev.6: nucli 49143199443, Docker 49143199455, Guardian 49143199433, Chromium 49143199429 i paquet 49143199476 superats; auditoria 49143199457 no superada. Laboratori mTLS separat, sense canvi de versió ni desplegament al pilot. Validació pendent.

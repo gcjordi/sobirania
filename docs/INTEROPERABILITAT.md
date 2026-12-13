@@ -28,3 +28,5 @@ El client limita el cos a 8192 bytes mitjançant Guardian i la resposta a 2 MiB.
 ## Intercanvi d'edicions documentals
 
 [Format experimental fora de línia](INTERCANVI.md), amb manifest, comparació d'edicions i cap importació automàtica. Encara no hi ha transport entre nodes ni autenticació d'origen.
+
+[Laboratori mTLS](FEDERACIO_LAB.md): prova aïllada de transport autenticat entre dos processos, sense cap servei remot ni modificació de la distribució operativa.

@@ -1,0 +1,30 @@
+name: Laboratori federació mTLS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/federacio-laboratori.yml'
+      - 'lab/federacio_mtls.py'
+permissions:
+  contents: read
+jobs:
+  federacio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t sobirania-federacio:prova .
+      - name: Dos processos amb TLS mutu sense xarxa externa
+        run: |
+          set -o pipefail
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges -v "$GITHUB_WORKSPACE/lab:/app/lab:ro" sobirania-federacio:prova python -m lab.federacio_mtls | tee resultats-federacio.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultat-federacio-local
+          path: resultats-federacio.txt
+          retention-days: 7
+          if-no-files-found: warn
