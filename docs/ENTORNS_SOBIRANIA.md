@@ -24,3 +24,7 @@ Estat observat després de la transferència: nou Space BUILDING, PILOT RUNNING.
 Aquesta preparació no altera el codi operatiu de la RC.3 ni implica aprovació jurídica, d'accessibilitat o de privacitat.
 
 Arrencada confirmada: tots dos Spaces RUNNING, Docker, private, CPU Basic actual i sol·licitada, mateixos commits de la taula. Nucli 49162917548 success. La sessió no disposa d'accés autenticat al navegador allotjat. No es dona per superada la prova de fum del nou entorn. Es prepara una correcció acotada B2 a GitHub sense modificar cap Space ni ampliar abast.
+
+## Promoció seqüencial RC.4 iniciada
+
+Autorització explícita del titular per als dos entorns privats en ordre. [Acta RC.4](TRANSFERENCIA_PRIVADA_RC4.md): PILOT transferit i RUNNING amb integritat verificada; SobiranIA conserva RC.3. Porta funcional real B2 pendent abans de promoció. No cal nova autorització si aquesta porta se supera i es preserven les condicions.
