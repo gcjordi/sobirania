@@ -61,3 +61,7 @@ Recuperació de fitxa revisada per agent jurídic explícit, font article 121 i 
 ## Acceptació B3
 
 Càlcul i visualització del simulador fiscal confirmats per captures, incloent trajectòries, sensibilitat, avís de dades fictícies, SHA-256 visible i disponibilitat del botó JSON. No es confirma la descàrrega efectiva ni el hash per comparació independent a partir de la captura. [Acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md). No cal repetir el càlcul. Resta B4 (creació, descàrrega i verificació d'expedient) i B5 parcial; les revisions independents continuen pendents.
+
+## Acceptació B4
+
+Fitxer compacte exportat aportat per l'operador. Verificació local amb el codi del ZIP original RC.3: empremta interna, hipòtesis, resultats, corpus i referència coincidents; regeneració del contingut idèntica. Dues proves d'alteració en còpies detectades (empremta exterior inconsistent i, després de recalcular-la sola, resultats no reproduïts). No es requereix repetir la creació ni descarregar el fitxer novament. La reimportació/verificació mitjançant la interfície allotjada no s'ha observat; es conserva aquesta distinció. B5 parcial i C pendents. Vegeu [acta RC.3](TRANSFERENCIA_PRIVADA_RC3.md).
