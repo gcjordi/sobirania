@@ -18,6 +18,7 @@ from .cobertura import guia, respon as respon_guia
 from .registre import estat as estat_edicio, IntegritatError
 from .expedients import crea as crea_expedient, verifica_expedient
 from .guardian import decodifica, mida_cos, valida_contracte, control_llengua, estat_guardian, MAX_COS, Limitador, emmarcat_pilot
+from .contracte import contracte, RUTES_POST
 WEB = Path(__file__).resolve().parent.parent/'web'
 
 class ServidorAcotat(ThreadingHTTPServer):
@@ -83,6 +84,7 @@ class Handler(BaseHTTPRequestHandler):
         files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
         if ruta in files:
             name,mime=files[ruta]; self.reply(200,(WEB/name).read_bytes(),mime+'; charset=utf-8')
+        elif ruta=='/api/contracte': self.reply(200,contracte())
         elif ruta=='/api/guardian/estat': self.reply(200,estat_guardian())
         elif ruta=='/api/estat': self.reply(200,{'versio':__version__,'motor':'lèxic','llm':False,'generatiu_habilitat':habilitat(),'moduls':MODULS,'fonts':len(FONTS)})
         elif ruta=='/api/laboratori/integrat/exemple': self.reply(200,exemple_integrat())
@@ -104,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
         limitador=getattr(self.server,'limitador',None)
         if limitador is not None and not limitador.admet():
             return self.reply(429,{'error':'Límit global de peticions. Torna-ho a provar més tard.'})
-        if self.path not in ('/api/consulta','/api/pressupost','/api/genera','/api/agents/consulta','/api/coordinador/pla','/api/coordinador/consulta','/api/laboratori/simula','/api/laboratori/fiscal/simula','/api/laboratori/demografia/simula','/api/laboratori/integrat/simula','/api/coneixement/cerca','/api/coneixement/guia/respon','/api/expedients/crea','/api/expedients/verifica'): return self.reply(404,{'error':'Recurs no trobat.'})
+        if self.path not in RUTES_POST: return self.reply(404,{'error':'Recurs no trobat.'})
         if self.headers.get_content_type()!='application/json': return self.reply(415,{'error':'Cal enviar dades en format JSON.'})
         try: size=mida_cos(self.headers)
         except ValueError: return self.reply(400,{'error':'Longitud o transport incorrectes.'})

@@ -1,0 +1,257 @@
+{
+  "esquema": 1,
+  "versio_contracte": "1.0",
+  "estat": "experimental",
+  "idioma": "ca",
+  "operacions": [
+    {
+      "metode": "GET",
+      "ruta": "/api/agents",
+      "descripcio": "Perfils documentals"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/agents/consulta",
+      "descripcio": "Orientació d'un perfil",
+      "obligatoris": [
+        "pregunta"
+      ],
+      "opcionals": [
+        "agent"
+      ],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/coneixement/cerca",
+      "descripcio": "Cerca de fitxes revisades",
+      "obligatoris": [
+        "pregunta"
+      ],
+      "opcionals": [
+        "modul"
+      ],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/coneixement/estat",
+      "descripcio": "Estat del corpus revisat"
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/coneixement/guia",
+      "descripcio": "Preguntes documentades"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/coneixement/guia/respon",
+      "descripcio": "Fragment documentat",
+      "obligatoris": [
+        "id"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/coneixement/manifest",
+      "descripcio": "Edició i integritat documental"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/consulta",
+      "descripcio": "Consulta orientativa",
+      "obligatoris": [
+        "modul",
+        "pregunta"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/contracte",
+      "descripcio": "Catàleg d'operacions i límits"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/coordinador/consulta",
+      "descripcio": "Consulta transversal",
+      "obligatoris": [
+        "pregunta"
+      ],
+      "opcionals": [
+        "agents"
+      ],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/coordinador/pla",
+      "descripcio": "Pla documental",
+      "obligatoris": [
+        "pregunta"
+      ],
+      "opcionals": [
+        "agents"
+      ],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/corpus",
+      "descripcio": "Catàleg de referències"
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/corpus/estat",
+      "descripcio": "Estat de quarantena"
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/estat",
+      "descripcio": "Estat del nucli"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/expedients/crea",
+      "descripcio": "Crea expedient reproduïble",
+      "obligatoris": [
+        "models",
+        "preguntes"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/expedients/verifica",
+      "descripcio": "Verifica expedient compacte",
+      "obligatoris": [
+        "esquema",
+        "dades_oficials",
+        "models",
+        "documentacio",
+        "sha256_expedient"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/fonts",
+      "descripcio": "Directori de fitxes orientatives"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/genera",
+      "descripcio": "Síntesi local experimental",
+      "obligatoris": [
+        "modul",
+        "pregunta"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": true
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/guardian/estat",
+      "descripcio": "Controls configurats"
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/laboratori/demografia/exemple",
+      "descripcio": "Hipòtesis demogràfiques fictícies"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/laboratori/demografia/simula",
+      "descripcio": "Comparació demogràfica",
+      "obligatoris": [
+        "base",
+        "anys",
+        "escenaris"
+      ],
+      "opcionals": [],
+      "exemple": "/api/laboratori/demografia/exemple",
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/laboratori/exemple",
+      "descripcio": "Hipòtesis plurianuals fictícies"
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/laboratori/fiscal/exemple",
+      "descripcio": "Hipòtesis fiscals fictícies"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/laboratori/fiscal/simula",
+      "descripcio": "Comparació fiscal",
+      "obligatoris": [
+        "base",
+        "anys",
+        "escenaris"
+      ],
+      "opcionals": [],
+      "exemple": "/api/laboratori/fiscal/exemple",
+      "experimental": false
+    },
+    {
+      "metode": "GET",
+      "ruta": "/api/laboratori/integrat/exemple",
+      "descripcio": "Hipòtesis integrades fictícies"
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/laboratori/integrat/simula",
+      "descripcio": "Comparació integrada",
+      "obligatoris": [
+        "demografia",
+        "fiscal",
+        "serveis"
+      ],
+      "opcionals": [],
+      "exemple": "/api/laboratori/integrat/exemple",
+      "experimental": false
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/laboratori/simula",
+      "descripcio": "Comparació plurianual",
+      "obligatoris": [
+        "base",
+        "anys",
+        "escenaris"
+      ],
+      "opcionals": [],
+      "exemple": "/api/laboratori/exemple",
+      "experimental": false
+    },
+    {
+      "metode": "POST",
+      "ruta": "/api/pressupost",
+      "descripcio": "Saldo fictici",
+      "obligatoris": [
+        "pib",
+        "ingressos",
+        "despeses"
+      ],
+      "opcionals": [],
+      "exemple": null,
+      "experimental": false
+    }
+  ]
+}

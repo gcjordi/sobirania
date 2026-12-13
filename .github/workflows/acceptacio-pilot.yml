@@ -8,6 +8,9 @@ on:
       - 'lab/acceptacio_pilot.py'
       - 'Dockerfile'
       - 'sobirania/__init__.py'
+      - 'sobirania/contracte.py'
+      - 'sobirania/contracte.json'
+      - 'sobirania/server.py'
       - 'requirements-generatiu.txt'
 permissions:
   contents: read

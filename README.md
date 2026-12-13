@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 license: agpl-3.0
 ---
-# SobiranIA · v0.7.0-rc.1
+# SobiranIA · v0.8.0-dev.1
 
 Candidat de consolidació, no publicat al pilot ni aprovat per a exposició pública. La porta de dependències continua bloquejada.
 
@@ -134,3 +134,5 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 [Registre de risc residual](docs/RISC_RESIDUAL.md): evidència històrica i comparació de troballes de seguretat. No implica acceptació de risc.
 
 [Paquet candidat verificable](docs/DISTRIBUCIO.md): manifest SHA-256, verificació contra commit font i procediment de reversió. No és un desplegament automàtic.
+
+[Contracte d'API experimental](docs/INTEROPERABILITAT.md): GET `/api/contracte`, catàleg JSON versionat. El candidat 0.7.0-rc.1 resta identificat al commit 5332af16f3cd4006e483164a19e7b4d9aabdd291. Aquesta nova branca de desenvolupament a main no està distribuïda.

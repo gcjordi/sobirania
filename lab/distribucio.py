@@ -29,6 +29,7 @@ FITXERS = [
     "docs/EXPEDIENTS.md",
     "docs/FISCAL.md",
     "docs/INTEGRAT.md",
+    "docs/INTEROPERABILITAT.md",
     "docs/ITINERARIS.md",
     "docs/LABORATORI_PAIS.md",
     "docs/LABORATORI_REAL.md",
@@ -47,6 +48,8 @@ FITXERS = [
     "sobirania/cobertura.json",
     "sobirania/cobertura.py",
     "sobirania/coneixement.py",
+    "sobirania/contracte.json",
+    "sobirania/contracte.py",
     "sobirania/coordinador.py",
     "sobirania/core.py",
     "sobirania/corpus.py",
@@ -97,7 +100,7 @@ def contingut(commit):
         if len(data)>MAX_FITXER:
             raise ValueError("Fitxer massa gran.")
         out[p]=data
-    v=re.fullmatch(r'(?s).*?__version__\s*=\s*[\'"]([0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?)[\'"]\s*',out["sobirania/__init__.py"].decode())
+    v=re.fullmatch(r'(?s).*?__version__\s*=\s*[\'"]([0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc|dev)\.[0-9]+)?)[\'"]\s*',out["sobirania/__init__.py"].decode())
     if not v:raise ValueError("Versió no reconeguda.")
     versio=v.group(1)
     if ("v"+versio).encode() not in out["README.md"] or versio.encode() not in out["web/index.html"]:

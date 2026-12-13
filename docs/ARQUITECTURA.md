@@ -24,3 +24,7 @@ Avaluar llengua en entrades i sortides (incloent textos curts, noms propis i ata
 ## Actualització v0.2.0
 
 S'ha incorporat l'adaptador generatiu opcional: recuperació lèxica → control d'idioma → inferència HTTP local → validació estructural, de referències i d'idioma → síntesi experimental o abstenció. No s'ha mesurat encara la qualitat del model real.
+
+## Interoperabilitat en desenvolupament
+
+[Contracte experimental 1.0](INTEROPERABILITAT.md): descoberta JSON de les operacions existents, sense accions externes ni exposició pública.
