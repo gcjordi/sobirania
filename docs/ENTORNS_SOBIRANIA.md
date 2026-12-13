@@ -40,3 +40,7 @@ Acceptació B2 al PILOT confirmada per captures. Promoció seqüencial autoritza
 ## Incidència de visor del segon Space
 
 Captura del titular a les 22:17 del 13/12/2026: SobiranIA private, RUNNING, però iframe gris amb icona de contingut bloquejat. RC.4 emmarcat_pilot() només reconeixia gcjordi/SobiranIA-PILOT i el servidor aplica DENY i CSP frame-ancestors 'none' fora d'aquest identificador. Causa probable i reproduïble per capçaleres; no s'han inspeccionat les capçaleres efectives del proxy allotjat. Es prepara RC.5 amb excepció exacta per als dos identificadors i proves positives/negatives. Cap desplegament ni obertura, no es considera superada la prova de fum.
+
+## Promoció seqüencial RC.5 iniciada
+
+Autorització explícita del titular per als dos entorns privats en ordre. [Acta RC.5](TRANSFERENCIA_PRIVADA_RC5.md): PILOT transferit i RUNNING amb integritat verificada; SobiranIA conserva RC.4. Porta visual del PILOT pendent abans de promoció. No cal nova autorització si aquesta porta se supera i es preserven les condicions.
