@@ -4,7 +4,7 @@ SobiranIA és un projecte cívic independent de codi obert (AGPL). Les contribuc
 
 ## Governança de mantenidor únic
 
-El titular i mantenidor responsable del repositori oficial és @gcjordi. Les contribucions de terceres persones requereixen la seva autorització explícita abans d'integrar-les. El mantenidor pot delegar el desenvolupament propi del projecte a eines assistides autoritzades, amb autonomia per crear commits, modificar main mitjançant fast-forward, executar CI i integrar canvis propis sense confirmació individual. Aquesta delegació no concedeix permisos a contribuïdors externs ni autoritza acceptar les seves propostes sense decisió del titular. Les proves verdes no substitueixen aquesta decisió per a contribucions externes. La publicació estable, els canvis de visibilitat, l'accés de tercers i els desplegaments segueixen les autoritzacions i portes específiques del projecte.
+El titular i mantenidor responsable del repositori oficial és @gcjordi. Les contribucions de terceres persones requereixen la seva autorització explícita abans d'integrar-les. El mantenidor pot delegar el desenvolupament propi del projecte a eines assistides autoritzades, amb autonomia per crear branques i commits, executar CI i integrar canvis propis mitjançant pull requests sense confirmació individual, subjecte a les proteccions i comprovacions obligatòries de la branca main. Aquesta delegació no concedeix permisos a contribuïdors externs ni autoritza acceptar les seves propostes sense decisió del titular. Les proves verdes no substitueixen aquesta decisió per a contribucions externes. La publicació estable, els canvis de visibilitat, l'accés de tercers i els desplegaments segueixen les autoritzacions i portes específiques del projecte.
 
 ## Procediment
 
