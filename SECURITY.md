@@ -22,7 +22,7 @@ L'operador ha confirmat haver activat Private Vulnerability Reporting i Immutabl
 
 ## Estat RC.5
 
-La pre-release tècnica de codi font v0.8.0-rc.5 ja està publicada i és immutable. Ambdós Spaces continuen privats. Aquesta actualització no amplia l'autorització de proves sobre l'allotjament. El titular no ha autoritzat notificacions de prova ni contacte extern. [Decisió d'exposició](docs/DECISIO_EXPOSICIO_RC5.md).
+La pre-release tècnica de codi font v0.8.0-rc.5 ja està publicada i és immutable. Ambdós Spaces continuen privats. Aquesta actualització no amplia l'autorització de proves sobre l'allotjament. El titular no ha autoritzat notificacions de prova ni contacte extern. [Decisió d'exposició](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/DECISIO_EXPOSICIO_RC5.md).
 
 ## Obertura pública executada — 13/12/2026
 

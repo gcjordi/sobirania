@@ -74,7 +74,7 @@ Mandat aclarit pel titular: la protecció contra tercers no limita l'assistent a
 
 ## Estat vigent de les portes — RC.5 (13/12/2026)
 
-Aquesta taula actualitza els estats històrics anteriors; no rebaixa cap criteri obligatori per a distribució estable o exposició. [Tancament RC.5](TANCAMENT_RC5.md), [preflight](PREFLIGHT_RC_080_5.md) i [acceptació](TRANSFERENCIA_PRIVADA_RC5.md). Candidat font ccf74f5581bfaa3c154c5df60b8739b6fc29cf67. Últim nucli documental 49166664038 success. Ambdós Spaces RUNNING, privats, CPU Basic, sense canvi de permisos ni recursos.
+Aquesta taula actualitza els estats històrics anteriors; no rebaixa cap criteri obligatori per a distribució estable o exposició. [Tancament RC.5](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/TANCAMENT_RC5.md), [preflight](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/PREFLIGHT_RC_080_5.md) i [acceptació](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/TRANSFERENCIA_PRIVADA_RC5.md). Candidat font ccf74f5581bfaa3c154c5df60b8739b6fc29cf67. Últim nucli documental 49166664038 success. Ambdós Spaces RUNNING, privats, CPU Basic, sense canvi de permisos ni recursos.
 
 | Porta | Disposició actual |
 |---|---|
@@ -103,19 +103,19 @@ Deu captures del titular (22:36–22:37) dels Settings dels dos Spaces i contras
 
 ## Autorització de pre-release tècnica RC.5
 
-Autoritzada expressament pel titular, només distribució de codi font del candidat exacte i amb limitacions explícites. [Preparació](PUBLICACIO_PRERELEASE_RC5.md) i [notes](NOTES_PRERELEASE_RC5.md). Branca de preparació creada; publicació i tag pendents d'acció del titular. No modifica les portes per a release estable o exposició.
+Autoritzada expressament pel titular, només distribució de codi font del candidat exacte i amb limitacions explícites. [Preparació](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/PUBLICACIO_PRERELEASE_RC5.md) i [notes](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/NOTES_PRERELEASE_RC5.md). Branca de preparació creada; publicació i tag pendents d'acció del titular. No modifica les portes per a release estable o exposició.
 
 ## Publicació de la pre-release RC.5
 
-Publicada pel titular i verificada via API el 13/12/2026: prerelease=true, immutable=true, tag i digests dels assets correctes. Vegeu [acta de publicació](PUBLICACIO_PRERELEASE_RC5.md) i [release](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5). Tancada la distribució tècnica autoritzada. Ambdós Spaces privats; B5 del proveïdor, revisions independents, exposició i release estable continuen pendents.
+Publicada pel titular i verificada via API el 13/12/2026: prerelease=true, immutable=true, tag i digests dels assets correctes. Vegeu [acta de publicació](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/PUBLICACIO_PRERELEASE_RC5.md) i [release](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5). Tancada la distribució tècnica autoritzada. Ambdós Spaces privats; B5 del proveïdor, revisions independents, exposició i release estable continuen pendents.
 
 ## Decisió d'exposició RC.5
 
-[Informe de decisió pública](DECISIO_EXPOSICIO_RC5.md): revisió de documentació pública del proveïdor i requisits de privacitat, riscos residuals i opcions de distribució. El titular no vol contactar amb tercers ni sol·licitar auditories externes; no s'acrediten revisions independents. Distribució de codi publicada, exposició dels Spaces no autoritzada ni executada. Cal definir responsable i contacte efectiu i resoldre les condicions aplicables abans de l'exposició. No es modifica el candidat immutable ni s'afegeixen costos.
+[Informe de decisió pública](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/DECISIO_EXPOSICIO_RC5.md): revisió de documentació pública del proveïdor i requisits de privacitat, riscos residuals i opcions de distribució. El titular no vol contactar amb tercers ni sol·licitar auditories externes; no s'acrediten revisions independents. Distribució de codi publicada, exposició dels Spaces no autoritzada ni executada. Cal definir responsable i contacte efectiu i resoldre les condicions aplicables abans de l'exposició. No es modifica el candidat immutable ni s'afegeixen costos.
 
 ## Identificació del responsable — 13/12/2026
 
-El titular confirma la titularitat personal i autoritza publicar el nom i contacte indicats a [Privacitat i transparència](AVIS_PRIVACITAT.md). Subcontrol d'identificació i designació de contacte completat; no s'ha enviat cap missatge ni comprovat el lliurament de correu. La informació és pública al repositori, no desplegada al visor. Resten base jurídica, rols/transferències, retenció, procediment de drets, garanties d'allotjament i disposició de les portes internes. No s'autoritza obertura del Space ni es declara conformitat. No es modifica el candidat immutable.
+El titular confirma la titularitat personal i autoritza publicar el nom i contacte indicats a [Privacitat i transparència](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/AVIS_PRIVACITAT.md). Subcontrol d'identificació i designació de contacte completat; no s'ha enviat cap missatge ni comprovat el lliurament de correu. La informació és pública al repositori, no desplegada al visor. Resten base jurídica, rols/transferències, retenció, procediment de drets, garanties d'allotjament i disposició de les portes internes. No s'autoritza obertura del Space ni es declara conformitat. No es modifica el candidat immutable.
 
 ## Accés des de la interfície RC.5
 
@@ -123,11 +123,11 @@ Verificat al fitxer web/index.html del commit immutable ccf74f5581bfaa3c154c5df6
 
 ## Continuïtat Docker i requisits restants
 
-El titular confirma conservar Docker. Vegeu [contrast del DPA i proposta operativa pròpia](DECISIO_EXPOSICIO_RC5.md). DPA públic localitzat, però aplicabilitat a PRO/Docker Spaces no acreditada. Bases i retenció pròpies proposades, no adoptades; procediment de drets preparat pendent d'implantació. No s'ha contactat amb tercers ni autoritzat l'obertura del Space. La pre-release immutable continua intacta.
+El titular confirma conservar Docker. Vegeu [contrast del DPA i proposta operativa pròpia](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/DECISIO_EXPOSICIO_RC5.md). DPA públic localitzat, però aplicabilitat a PRO/Docker Spaces no acreditada. Bases i retenció pròpies proposades, no adoptades; procediment de drets preparat pendent d'implantació. No s'ha contactat amb tercers ni autoritzat l'obertura del Space. La pre-release immutable continua intacta.
 
 ## Autorització de demostració pública acotada
 
-El titular autoritza l'obertura de SobiranIA RC.5 com a demo experimental amb dades fictícies, PILOT privat, Docker/CPU Basic i sense costos nous. La presumpció contractual del titular no és evidència de compliment. Les revisions independents i garanties no acreditades es conserven com a limitacions; no s'autoritza release estable ni producció. Vegeu [decisió i protocol de comprovació](DECISIO_EXPOSICIO_RC5.md). El connector no permet el canvi de visibilitat; pendent d'execució manual. No es declara obert fins a verificar-ho.
+El titular autoritza l'obertura de SobiranIA RC.5 com a demo experimental amb dades fictícies, PILOT privat, Docker/CPU Basic i sense costos nous. La presumpció contractual del titular no és evidència de compliment. Les revisions independents i garanties no acreditades es conserven com a limitacions; no s'autoritza release estable ni producció. Vegeu [decisió i protocol de comprovació](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/DECISIO_EXPOSICIO_RC5.md). El connector no permet el canvi de visibilitat; pendent d'execució manual. No es declara obert fins a verificar-ho.
 
 ## Obertura pública executada — 13/12/2026
 
