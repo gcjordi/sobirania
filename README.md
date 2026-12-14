@@ -12,7 +12,7 @@ license: agpl-3.0
 
 **Primera pre-release tècnica publicada el 13/12/2026:** [v0.8.0-rc.5 — Technical Preview](https://github.com/gcjordi/sobirania/releases/tag/v0.8.0-rc.5), immutable, commit `ccf74f5581bfaa3c154c5df60b8739b6fc29cf67`. El paquet original i el checksum estan disponibles als assets de la release. RC.5 corregeix el bloqueig del visor dels dos Spaces i ha superat les nou validacions de CI (373 proves unitàries), amb acceptació funcional dins l'abast documentat. La [demostració pública SobiranIA](https://huggingface.co/spaces/gcjordi/SobiranIA) està oberta (visibilitat i runtime verificats per API); PILOT continua privat. No és una release estable ni un servei de producció. El transport mTLS només s'ha provat al laboratori, exclòs de la distribució operativa.
 
-[Descarrega el paquet verificat](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/sobirania-v0.8.0-rc.5.zip) · [SHA256SUMS](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/SHA256SUMS.txt) · [Notes i limitacions](docs/NOTES_PRERELEASE_RC5.md).
+[Descarrega el paquet verificat](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/sobirania-v0.8.0-rc.5.zip) · [SHA256SUMS](https://github.com/gcjordi/sobirania/releases/download/v0.8.0-rc.5/SHA256SUMS.txt) · [Notes i limitacions](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/NOTES_PRERELEASE_RC5.md).
 
 Infraestructura cognitiva oberta per explorar el disseny de la República Catalana digital. Iniciativa cívica independent, sense autoritat administrativa ni afiliació institucional implícita.
 
@@ -101,7 +101,7 @@ Controls de frontera HTTP, concurrència acotada i mode documental estricte conf
 
 ## Pilot privat
 
-Els dos Spaces SobiranIA-PILOT (privat) i [SobiranIA (demostració pública)](https://huggingface.co/spaces/gcjordi/SobiranIA) tenen la RC.5 desplegada a Hugging Face amb CPU Basic, sense GPU ni motor generatiu habilitat. Acceptació funcional prevista i prova de fum completades; limitació lingüística residual documentada. GitHub és la font de veritat. Vegeu [entorns](docs/ENTORNS_SOBIRANIA.md), [acta RC.5](docs/TRANSFERENCIA_PRIVADA_RC5.md) i [decisió d'exposició](docs/DECISIO_EXPOSICIO_RC5.md). Les revisions independents, la informació de privacitat i les garanties operatives del proveïdor continuen pendents. És una demostració pública experimental, no un servei institucional ni de producció.
+Els dos Spaces SobiranIA-PILOT (privat) i [SobiranIA (demostració pública)](https://huggingface.co/spaces/gcjordi/SobiranIA) tenen la RC.5 desplegada a Hugging Face amb CPU Basic, sense GPU ni motor generatiu habilitat. Acceptació funcional prevista i prova de fum completades; limitació lingüística residual documentada. GitHub és la font de veritat. Vegeu [entorns](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/ENTORNS_SOBIRANIA.md), [acta RC.5](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/TRANSFERENCIA_PRIVADA_RC5.md) i [decisió d'exposició](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/DECISIO_EXPOSICIO_RC5.md). Les revisions independents, la informació de privacitat i les garanties operatives del proveïdor continuen pendents. És una demostració pública experimental, no un servei institucional ni de producció.
 
 La revisió v0.5.2 corregeix l'encaminament GET/HEAD quan l'URL del visor conté paràmetres. Els paràmetres no es processen ni es registren; es conserva la llista tancada de rutes.
 
@@ -131,7 +131,7 @@ Edició documental 2: 16 fitxes i 19 preguntes, incloses quatre fitxes de l'àmb
 
 [Accessibilitat](docs/ACCESSIBILITAT.md): navegació per teclat, estructura de taules i proves automatitzades parcials del candidat. No és una declaració de conformitat.
 
-[Privacitat i transparència — responsable i contacte](docs/AVIS_PRIVACITAT.md) · [Nota tècnica de privacitat](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). La demostració allotjada està oberta; la informació no acredita compliment jurídic.
+[Privacitat i transparència — responsable i contacte](https://github.com/gcjordi/sobirania/blob/b446e44962c56a3160b1183a57c08433ac03f3a1/docs/AVIS_PRIVACITAT.md) · [Nota tècnica de privacitat](docs/PRIVACITAT.md) · [Comunicació responsable de vulnerabilitats](SECURITY.md). La demostració allotjada està oberta; la informació no acredita compliment jurídic.
 
 [Registre de risc residual](docs/RISC_RESIDUAL.md): evidència històrica i comparació de troballes de seguretat. No implica acceptació de risc.
 
