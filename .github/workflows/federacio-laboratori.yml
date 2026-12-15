@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - run: docker build -t sobirania-federacio:prova .
@@ -26,7 +26,7 @@ jobs:
           set -o pipefail
           docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges -v "$GITHUB_WORKSPACE/lab:/app/lab:ro" sobirania-federacio:prova python -m lab.federacio_mtls | tee resultats-federacio.txt
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: resultat-federacio-local
           path: resultats-federacio.txt
